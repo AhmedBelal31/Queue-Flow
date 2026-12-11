@@ -33,5 +33,10 @@ public class ProviderConfiguration
             .WithOne(s => s.Provider)
             .HasForeignKey(s => s.ProviderId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasMany(p => p.Employees)
+            .WithOne(e => e.Provider)
+            .HasForeignKey(e => e.ProviderId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

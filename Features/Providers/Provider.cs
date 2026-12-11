@@ -1,4 +1,5 @@
-﻿using QueueFlow.Features.Services;
+﻿using QueueFlow.Features.Employees;
+using QueueFlow.Features.Services;
 
 namespace QueueFlow.Features.Providers;
 
@@ -20,5 +21,8 @@ public class Provider
 
     // Navigation Property
     public ICollection<Service> Services { get; set; } = new List<Service>();
+
+    public ICollection<Employee> Employees { get; set; }
+        = new List<Employee>();
 
 }
