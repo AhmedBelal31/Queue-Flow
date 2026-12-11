@@ -2,7 +2,7 @@
 
 
 
-public class UpdateProviderRequest
+public  class UpdateProviderRequest
 {
     public string Name { get; set; } = string.Empty;
 
@@ -10,5 +10,5 @@ public class UpdateProviderRequest
 
     public string PhoneNumber { get; set; } = string.Empty;
 
-    public string Email { get; set; } = string.Empty;
+    public string Address { get; set; } = string.Empty;
 }
