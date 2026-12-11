@@ -165,3 +165,4 @@ C:\CS\dotnet_projects\QueueFlow\QueueFlow\obj\Debug\net11.0\refint\QueueFlow.dll
 C:\CS\dotnet_projects\QueueFlow\QueueFlow\obj\Debug\net11.0\QueueFlow.pdb
 C:\CS\dotnet_projects\QueueFlow\QueueFlow\obj\Debug\net11.0\QueueFlow.genruntimeconfig.cache
 C:\CS\dotnet_projects\QueueFlow\QueueFlow\obj\Debug\net11.0\ref\QueueFlow.dll
+C:\CS\dotnet_projects\QueueFlow\QueueFlow\obj\Debug\net11.0\QueueFlow.sourcelink.json
