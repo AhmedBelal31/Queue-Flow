@@ -17,6 +17,9 @@
 
     <ItemGroup>
       <Folder Include="Extensions\" />
+      <Folder Include="Features\Appointments\DTOs\" />
+      <Folder Include="Features\Customers\DTOs\" />
+      <Folder Include="Features\Employees\DTOs\" />
       <Folder Include="Middleware\" />
     </ItemGroup>
 
