@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using QueueFlow.Features.Providers.Data.Entity;
 
 namespace QueueFlow.Features.Providers;
 

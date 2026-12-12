@@ -1,4 +1,5 @@
 ﻿
+using QueueFlow.Features.Providers.Data.Entity;
 using QueueFlow.Features.Providers.DTOs;
 
 namespace QueueFlow.Features.Providers.Mappings;

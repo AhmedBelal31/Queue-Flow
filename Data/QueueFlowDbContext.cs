@@ -4,6 +4,7 @@ using QueueFlow.Features.Services;
 using QueueFlow.Features.Customers;
 using QueueFlow.Features.Employees;
 using QueueFlow.Features.Appointments;
+using QueueFlow.Features.Providers.Data.Entity;
 
 namespace QueueFlow.Data;
 

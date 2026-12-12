@@ -5,18 +5,37 @@ using QueueFlow.Features.Providers.DTOs;
 using QueueFlow.Features.Providers.Services;
 using System.Collections.Generic;
 
+
+
 [ApiController]
 [Route("api/[controller]")]
 public class ProvidersController(IProviderService providerService) : ControllerBase
 {
-    [HttpGet]
-    public async Task<ActionResult<List<ProviderResponse>>> GetAll(
+    [HttpPost]
+    public async Task<ActionResult<ProviderResponse>> Create(
+        CreateProviderRequest request,
         CancellationToken cancellationToken)
     {
-        var providers = await providerService.GetAllAsync(
+        var result = await providerService.CreateAsync(
+            request,
             cancellationToken);
 
-        return Ok(providers);
+        return CreatedAtAction(
+            nameof(GetById),
+            new { id = result.Id },
+            result);
+    }
+
+    [HttpGet]
+    public async Task<ActionResult<PagedResponse<ProviderResponse>>> GetAll(
+        [FromQuery] ProviderQueryParameters parameters,
+        CancellationToken cancellationToken)
+    {
+        var result = await providerService.GetAllAsync(
+            parameters,
+            cancellationToken);
+
+        return Ok(result);
     }
 
     [HttpGet("{id:guid}")]
@@ -32,22 +51,6 @@ public class ProvidersController(IProviderService providerService) : ControllerB
             return NotFound();
 
         return Ok(provider);
-    }
-
-
-    [HttpPost]
-    public async Task<ActionResult<ProviderResponse>> Create(
-        CreateProviderRequest request,
-        CancellationToken cancellationToken)
-    {
-        var result = await providerService.CreateAsync(
-            request,
-            cancellationToken);
-
-        return CreatedAtAction(
-            nameof(GetById),
-            new { id = result.Id },
-            result);
     }
 
     [HttpPut("{id:guid}")]
@@ -66,8 +69,7 @@ public class ProvidersController(IProviderService providerService) : ControllerB
 
         return Ok(provider);
     }
-    
-    
+
     [HttpDelete("{id:guid}")]
     public async Task<IActionResult> Delete(
         Guid id,

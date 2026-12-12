@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("QueueFlow")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+642f3000e8f708fd2a9eac0f3504a759cf8a2350")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+60e7dbc4f4d13f7b6d599393ed78af6cb21d987d")]
 [assembly: System.Reflection.AssemblyProductAttribute("QueueFlow")]
 [assembly: System.Reflection.AssemblyTitleAttribute("QueueFlow")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

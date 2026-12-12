@@ -1,5 +1,6 @@
 ﻿using QueueFlow.Features.Appointments;
 using QueueFlow.Features.Providers;
+using QueueFlow.Features.Providers.Data.Entity;
 
 namespace QueueFlow.Features.Services;
 
