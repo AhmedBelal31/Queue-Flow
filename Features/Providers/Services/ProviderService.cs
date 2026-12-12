@@ -1,23 +1,19 @@
-﻿using Microsoft.EntityFrameworkCore;
-using QueueFlow.Features.Providers.Data.Entity;
+﻿using QueueFlow.Features.Providers.Data.Entity;
 using QueueFlow.Features.Providers.Extensions;
+using QueueFlow.Data;
+using Microsoft.EntityFrameworkCore;
+using QueueFlow.Features.Providers.DTOs;
+using QueueFlow.Features.Providers.Mappings;
 
 namespace QueueFlow.Features.Providers.Services;
 
-using QueueFlow.Data;
-using QueueFlow.Features.Providers.DTOs;
-using QueueFlow.Features.Providers.Mappings;
-
-
-using Microsoft.EntityFrameworkCore;
-using QueueFlow.Data;
-using QueueFlow.Features.Providers;
-using QueueFlow.Features.Providers.DTOs;
-using QueueFlow.Features.Providers.Mappings;
 
 
 
-public class ProviderService(QueueFlowDbContext context) : IProviderService
+
+public class ProviderService(
+    QueueFlowDbContext context,
+    ILogger<ProviderService> logger) : IProviderService
 {
     public async Task<ProviderResponse> CreateAsync(
         CreateProviderRequest request,
@@ -33,17 +29,15 @@ public class ProviderService(QueueFlowDbContext context) : IProviderService
             CreatedAt = DateTime.UtcNow
         };
 
-        await context.Providers.AddAsync(
-            provider,
-            cancellationToken);
-
+        await context.Providers.AddAsync(provider, cancellationToken);
         await context.SaveChangesAsync(cancellationToken);
+
+        logger.LogInformation(
+            "Provider created successfully. ProviderId: {ProviderId}",
+            provider.Id);
 
         return provider.ToResponse();
     }
-
-   
-
 
     public async Task<PagedResponse<ProviderResponse>> GetAllAsync(
         ProviderQueryParameters parameters,
@@ -59,15 +53,26 @@ public class ProviderService(QueueFlowDbContext context) : IProviderService
 
         var totalCount = await query.CountAsync(cancellationToken);
 
-        var providers = await query
+        var items = await query
             .ApplySorting(parameters.SortBy, parameters.SortDescending)
             .Skip((pageNumber - 1) * pageSize)
             .Take(pageSize)
+            .Select(p => new ProviderResponse
+            {
+                Id = p.Id,
+                Name = p.Name,
+                Description = p.Description,
+                PhoneNumber = p.PhoneNumber,
+                Address = p.Address,
+                CreatedAt = p.CreatedAt
+            })
             .ToListAsync(cancellationToken);
 
-        var items = providers
-            .Select(p => p.ToResponse())
-            .ToList();
+        logger.LogDebug(
+            "Retrieved providers. Page: {PageNumber}, PageSize: {PageSize}, TotalCount: {TotalCount}",
+            pageNumber,
+            pageSize,
+            totalCount);
 
         return new PagedResponse<ProviderResponse>
         {
@@ -80,8 +85,6 @@ public class ProviderService(QueueFlowDbContext context) : IProviderService
         };
     }
 
-
-
     public async Task<ProviderResponse?> GetByIdAsync(
         Guid id,
         CancellationToken cancellationToken = default)
@@ -92,7 +95,16 @@ public class ProviderService(QueueFlowDbContext context) : IProviderService
                 p => p.Id == id,
                 cancellationToken);
 
-        return provider?.ToResponse();
+        if (provider is null)
+        {
+            logger.LogDebug(
+                "Provider not found. ProviderId: {ProviderId}",
+                id);
+
+            return null;
+        }
+
+        return provider.ToResponse();
     }
 
     public async Task<ProviderResponse?> UpdateAsync(
@@ -106,7 +118,13 @@ public class ProviderService(QueueFlowDbContext context) : IProviderService
                 cancellationToken);
 
         if (provider is null)
+        {
+            logger.LogDebug(
+                "Cannot update provider because it was not found. ProviderId: {ProviderId}",
+                id);
+
             return null;
+        }
 
         provider.Name = request.Name;
         provider.Description = request.Description;
@@ -114,6 +132,10 @@ public class ProviderService(QueueFlowDbContext context) : IProviderService
         provider.Address = request.Address;
 
         await context.SaveChangesAsync(cancellationToken);
+
+        logger.LogInformation(
+            "Provider updated successfully. ProviderId: {ProviderId}",
+            provider.Id);
 
         return provider.ToResponse();
     }
@@ -128,11 +150,21 @@ public class ProviderService(QueueFlowDbContext context) : IProviderService
                 cancellationToken);
 
         if (provider is null)
+        {
+            logger.LogDebug(
+                "Cannot delete provider because it was not found. ProviderId: {ProviderId}",
+                id);
+
             return false;
+        }
 
         context.Providers.Remove(provider);
 
         await context.SaveChangesAsync(cancellationToken);
+
+        logger.LogInformation(
+            "Provider deleted successfully. ProviderId: {ProviderId}",
+            id);
 
         return true;
     }

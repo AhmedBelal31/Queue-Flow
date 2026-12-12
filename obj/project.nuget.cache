@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "XJGbUB3p1h8=",
+  "dgSpecHash": "I6JxGkfDPik=",
   "success": true,
   "projectFilePath": "C:\\CS\\dotnet_projects\\QueueFlow\\QueueFlow\\QueueFlow.csproj",
   "expectedPackageFiles": [
@@ -37,6 +37,15 @@
     "C:\\Users\\ahmed\\.nuget\\packages\\microsoft.visualstudio.solutionpersistence\\1.0.52\\microsoft.visualstudio.solutionpersistence.1.0.52.nupkg.sha512",
     "C:\\Users\\ahmed\\.nuget\\packages\\mono.texttemplating\\3.0.0\\mono.texttemplating.3.0.0.nupkg.sha512",
     "C:\\Users\\ahmed\\.nuget\\packages\\scalar.aspnetcore\\3.5.0\\scalar.aspnetcore.3.5.0.nupkg.sha512",
+    "C:\\Users\\ahmed\\.nuget\\packages\\serilog\\4.4.2\\serilog.4.4.2.nupkg.sha512",
+    "C:\\Users\\ahmed\\.nuget\\packages\\serilog.aspnetcore\\11.0.1\\serilog.aspnetcore.11.0.1.nupkg.sha512",
+    "C:\\Users\\ahmed\\.nuget\\packages\\serilog.extensions.hosting\\11.0.1\\serilog.extensions.hosting.11.0.1.nupkg.sha512",
+    "C:\\Users\\ahmed\\.nuget\\packages\\serilog.extensions.logging\\11.0.1\\serilog.extensions.logging.11.0.1.nupkg.sha512",
+    "C:\\Users\\ahmed\\.nuget\\packages\\serilog.formatting.compact\\3.1.0\\serilog.formatting.compact.3.1.0.nupkg.sha512",
+    "C:\\Users\\ahmed\\.nuget\\packages\\serilog.settings.configuration\\11.0.1\\serilog.settings.configuration.11.0.1.nupkg.sha512",
+    "C:\\Users\\ahmed\\.nuget\\packages\\serilog.sinks.console\\6.1.2\\serilog.sinks.console.6.1.2.nupkg.sha512",
+    "C:\\Users\\ahmed\\.nuget\\packages\\serilog.sinks.debug\\3.0.1\\serilog.sinks.debug.3.0.1.nupkg.sha512",
+    "C:\\Users\\ahmed\\.nuget\\packages\\serilog.sinks.file\\8.0.0\\serilog.sinks.file.8.0.0.nupkg.sha512",
     "C:\\Users\\ahmed\\.nuget\\packages\\system.codedom\\6.0.0\\system.codedom.6.0.0.nupkg.sha512",
     "C:\\Users\\ahmed\\.nuget\\packages\\system.composition\\10.0.1\\system.composition.10.0.1.nupkg.sha512",
     "C:\\Users\\ahmed\\.nuget\\packages\\system.composition.attributedmodel\\10.0.1\\system.composition.attributedmodel.10.0.1.nupkg.sha512",
