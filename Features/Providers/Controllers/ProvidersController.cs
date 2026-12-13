@@ -1,15 +1,15 @@
-﻿namespace QueueFlow.Features.Providers.Controllers;
-
+﻿
 using Microsoft.AspNetCore.Mvc;
+using QueueFlow.Common.Exceptions;
 using QueueFlow.Features.Providers.DTOs;
 using QueueFlow.Features.Providers.Services;
-using System.Collections.Generic;
 
-
+namespace QueueFlow.Features.Providers.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class ProvidersController(IProviderService providerService) : ControllerBase
+public class ProvidersController(IProviderService providerService)
+    : ControllerBase
 {
     [HttpPost]
     public async Task<ActionResult<ProviderResponse>> Create(
@@ -47,9 +47,6 @@ public class ProvidersController(IProviderService providerService) : ControllerB
             id,
             cancellationToken);
 
-        if (provider is null)
-            return NotFound();
-
         return Ok(provider);
     }
 
@@ -64,9 +61,6 @@ public class ProvidersController(IProviderService providerService) : ControllerB
             request,
             cancellationToken);
 
-        if (provider is null)
-            return NotFound();
-
         return Ok(provider);
     }
 
@@ -75,12 +69,9 @@ public class ProvidersController(IProviderService providerService) : ControllerB
         Guid id,
         CancellationToken cancellationToken)
     {
-        var deleted = await providerService.DeleteAsync(
+        await providerService.DeleteAsync(
             id,
             cancellationToken);
-
-        if (!deleted)
-            return NotFound();
 
         return NoContent();
     }

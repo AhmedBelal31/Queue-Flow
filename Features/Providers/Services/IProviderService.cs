@@ -1,9 +1,7 @@
-﻿namespace QueueFlow.Features.Providers.Services;
+﻿using QueueFlow.Features.Providers.DTOs;
 
-using QueueFlow.Features.Providers.DTOs;
+namespace QueueFlow.Features.Providers.Services;
 
-
-using QueueFlow.Features.Providers.DTOs;
 
 
 public interface IProviderService
@@ -16,16 +14,16 @@ public interface IProviderService
         ProviderQueryParameters parameters,
         CancellationToken cancellationToken = default);
 
-    Task<ProviderResponse?> GetByIdAsync(
+    Task<ProviderResponse> GetByIdAsync(
         Guid id,
         CancellationToken cancellationToken = default);
 
-    Task<ProviderResponse?> UpdateAsync(
+    Task<ProviderResponse> UpdateAsync(
         Guid id,
         UpdateProviderRequest request,
         CancellationToken cancellationToken = default);
 
-    Task<bool> DeleteAsync(
+    Task DeleteAsync(
         Guid id,
         CancellationToken cancellationToken = default);
 }

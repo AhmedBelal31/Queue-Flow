@@ -1,7 +1,9 @@
-﻿using QueueFlow.Features.Providers.Data.Entity;
+﻿using Microsoft.AspNetCore.Authorization;
+using QueueFlow.Features.Providers.Data.Entity;
 using QueueFlow.Features.Providers.Extensions;
 using QueueFlow.Data;
 using Microsoft.EntityFrameworkCore;
+using QueueFlow.Common.Exceptions;
 using QueueFlow.Features.Providers.DTOs;
 using QueueFlow.Features.Providers.Mappings;
 
@@ -85,7 +87,7 @@ public class ProviderService(
         };
     }
 
-    public async Task<ProviderResponse?> GetByIdAsync(
+    public async Task<ProviderResponse> GetByIdAsync(
         Guid id,
         CancellationToken cancellationToken = default)
     {
@@ -97,17 +99,13 @@ public class ProviderService(
 
         if (provider is null)
         {
-            logger.LogDebug(
-                "Provider not found. ProviderId: {ProviderId}",
-                id);
-
-            return null;
+            throw new NotFoundException(
+                $"Provider with ID '{id}' was not found.");
         }
 
         return provider.ToResponse();
     }
-
-    public async Task<ProviderResponse?> UpdateAsync(
+    public async Task<ProviderResponse> UpdateAsync(
         Guid id,
         UpdateProviderRequest request,
         CancellationToken cancellationToken = default)
@@ -119,11 +117,8 @@ public class ProviderService(
 
         if (provider is null)
         {
-            logger.LogDebug(
-                "Cannot update provider because it was not found. ProviderId: {ProviderId}",
-                id);
-
-            return null;
+            throw new NotFoundException(
+                $"Provider with ID '{id}' was not found.");
         }
 
         provider.Name = request.Name;
@@ -140,7 +135,7 @@ public class ProviderService(
         return provider.ToResponse();
     }
 
-    public async Task<bool> DeleteAsync(
+    public async Task DeleteAsync(
         Guid id,
         CancellationToken cancellationToken = default)
     {
@@ -151,11 +146,8 @@ public class ProviderService(
 
         if (provider is null)
         {
-            logger.LogDebug(
-                "Cannot delete provider because it was not found. ProviderId: {ProviderId}",
-                id);
-
-            return false;
+            throw new NotFoundException(
+                $"Provider with ID '{id}' was not found.");
         }
 
         context.Providers.Remove(provider);
@@ -165,7 +157,5 @@ public class ProviderService(
         logger.LogInformation(
             "Provider deleted successfully. ProviderId: {ProviderId}",
             id);
-
-        return true;
     }
 }

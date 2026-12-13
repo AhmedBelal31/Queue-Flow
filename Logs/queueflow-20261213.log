@@ -1,0 +1,10 @@
+2026-12-13 11:19:15.441 +02:00 [INF] HTTP GET /scalar/v1 responded 200 in 360.4308 ms
+2026-12-13 11:19:15.539 +02:00 [INF] HTTP GET /scalar/scalar.aspnetcore.js responded 200 in 23.5274 ms
+2026-12-13 11:19:15.744 +02:00 [INF] HTTP GET /scalar/scalar.js responded 200 in 175.3025 ms
+2026-12-13 11:19:16.457 +02:00 [INF] HTTP GET /scalar/favicon.svg responded 200 in 0.6736 ms
+2026-12-13 11:19:16.650 +02:00 [INF] HTTP GET /openapi/v1.json responded 200 in 448.8343 ms
+2026-12-13 11:19:30.078 +02:00 [INF] HTTP GET /api/Providers responded 200 in 2832.9181 ms
+2026-12-13 11:19:50.150 +02:00 [INF] HTTP GET /api/Providers responded 200 in 129.1007 ms
+2026-12-13 11:19:54.383 +02:00 [INF] HTTP GET /api/Providers responded 200 in 27.2827 ms
+2026-12-13 11:20:07.714 +02:00 [INF] HTTP PUT /api/Providers/23 responded 404 in 0.0669 ms
+2026-12-13 11:20:31.766 +02:00 [INF] HTTP POST /api/Providers responded 400 in 45.9585 ms

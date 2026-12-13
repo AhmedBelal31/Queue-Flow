@@ -11,7 +11,10 @@
           "Microsoft.AspNetCore.OpenApi": "10.0.14",
           "Microsoft.EntityFrameworkCore.Design": "11.0.1",
           "Microsoft.EntityFrameworkCore.SqlServer": "11.0.1",
-          "Scalar.AspNetCore": "3.5.0"
+          "Scalar.AspNetCore": "3.5.0",
+          "Serilog.AspNetCore": "11.0.1",
+          "Serilog.Settings.Configuration": "11.0.1",
+          "Serilog.Sinks.File": "8.0.0"
         },
         "runtime": {
           "QueueFlow.dll": {}
@@ -739,6 +742,119 @@
           }
         }
       },
+      "Serilog/4.4.2": {
+        "runtime": {
+          "lib/net10.0/Serilog.dll": {
+            "assemblyVersion": "4.4.0.0",
+            "fileVersion": "4.4.0.0",
+            "localPath": "Serilog.dll"
+          }
+        }
+      },
+      "Serilog.AspNetCore/11.0.1": {
+        "dependencies": {
+          "Serilog": "4.4.2",
+          "Serilog.Extensions.Hosting": "11.0.1",
+          "Serilog.Formatting.Compact": "3.1.0",
+          "Serilog.Settings.Configuration": "11.0.1",
+          "Serilog.Sinks.Console": "6.1.2",
+          "Serilog.Sinks.Debug": "3.0.1",
+          "Serilog.Sinks.File": "8.0.0"
+        },
+        "runtime": {
+          "lib/net11.0/Serilog.AspNetCore.dll": {
+            "assemblyVersion": "11.0.1.0",
+            "fileVersion": "11.0.1.0",
+            "localPath": "Serilog.AspNetCore.dll"
+          }
+        }
+      },
+      "Serilog.Extensions.Hosting/11.0.1": {
+        "dependencies": {
+          "Serilog": "4.4.2",
+          "Serilog.Extensions.Logging": "11.0.1"
+        },
+        "runtime": {
+          "lib/net11.0/Serilog.Extensions.Hosting.dll": {
+            "assemblyVersion": "11.0.1.0",
+            "fileVersion": "11.0.1.0",
+            "localPath": "Serilog.Extensions.Hosting.dll"
+          }
+        }
+      },
+      "Serilog.Extensions.Logging/11.0.1": {
+        "dependencies": {
+          "Serilog": "4.4.2"
+        },
+        "runtime": {
+          "lib/net11.0/Serilog.Extensions.Logging.dll": {
+            "assemblyVersion": "11.0.1.0",
+            "fileVersion": "11.0.1.0",
+            "localPath": "Serilog.Extensions.Logging.dll"
+          }
+        }
+      },
+      "Serilog.Formatting.Compact/3.1.0": {
+        "dependencies": {
+          "Serilog": "4.4.2"
+        },
+        "runtime": {
+          "lib/net10.0/Serilog.Formatting.Compact.dll": {
+            "assemblyVersion": "3.1.0.0",
+            "fileVersion": "3.1.0.0",
+            "localPath": "Serilog.Formatting.Compact.dll"
+          }
+        }
+      },
+      "Serilog.Settings.Configuration/11.0.1": {
+        "dependencies": {
+          "Microsoft.Extensions.DependencyModel": "11.0.1",
+          "Serilog": "4.4.2"
+        },
+        "runtime": {
+          "lib/net11.0/Serilog.Settings.Configuration.dll": {
+            "assemblyVersion": "11.0.1.0",
+            "fileVersion": "11.0.1.0",
+            "localPath": "Serilog.Settings.Configuration.dll"
+          }
+        }
+      },
+      "Serilog.Sinks.Console/6.1.2": {
+        "dependencies": {
+          "Serilog": "4.4.2"
+        },
+        "runtime": {
+          "lib/net10.0/Serilog.Sinks.Console.dll": {
+            "assemblyVersion": "6.1.2.0",
+            "fileVersion": "6.1.2.0",
+            "localPath": "Serilog.Sinks.Console.dll"
+          }
+        }
+      },
+      "Serilog.Sinks.Debug/3.0.1": {
+        "dependencies": {
+          "Serilog": "4.4.2"
+        },
+        "runtime": {
+          "lib/net10.0/Serilog.Sinks.Debug.dll": {
+            "assemblyVersion": "3.0.1.0",
+            "fileVersion": "3.0.1.0",
+            "localPath": "Serilog.Sinks.Debug.dll"
+          }
+        }
+      },
+      "Serilog.Sinks.File/8.0.0": {
+        "dependencies": {
+          "Serilog": "4.4.2"
+        },
+        "runtime": {
+          "lib/net10.0/Serilog.Sinks.File.dll": {
+            "assemblyVersion": "8.0.0.0",
+            "fileVersion": "8.0.0.0",
+            "localPath": "Serilog.Sinks.File.dll"
+          }
+        }
+      },
       "System.CodeDom/6.0.0": {
         "runtime": {
           "lib/net6.0/System.CodeDom.dll": {
@@ -1071,6 +1187,69 @@
       "sha512": "sha512-TXn70YMPW6eQ4W6Nai2BI9Al8RVkiP5BFg1+OF80HUyTNG03dn+cQnrvNCKvbmBhu7mLDtie0U2aktiCLLwjXw==",
       "path": "scalar.aspnetcore/3.5.0",
       "hashPath": "scalar.aspnetcore.3.5.0.nupkg.sha512"
+    },
+    "Serilog/4.4.2": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-EHiwlKBDv4JwehMjA9PAFyWVLAuWaxQIwj22mDsBuNC4CQlSWNld7G4b/zI945Im/sgcW+IcBzljCGg8D9kkng==",
+      "path": "serilog/4.4.2",
+      "hashPath": "serilog.4.4.2.nupkg.sha512"
+    },
+    "Serilog.AspNetCore/11.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-C4sHw3vqTFF4SO+1gtzWnNasc5HuE3y6xX3FdGJc582aZvm2CKR5Rvtv2RG/vlzsnslp82IbLvNsiK8QAhsg8w==",
+      "path": "serilog.aspnetcore/11.0.1",
+      "hashPath": "serilog.aspnetcore.11.0.1.nupkg.sha512"
+    },
+    "Serilog.Extensions.Hosting/11.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-eaujW9NF3vVNcarouq0FbwjOpAVtEMj9tzBKJxFspgLtXej+oJLoI9GfsCrmyGWzzDwjUXBf7iq+QNEJOw+APw==",
+      "path": "serilog.extensions.hosting/11.0.1",
+      "hashPath": "serilog.extensions.hosting.11.0.1.nupkg.sha512"
+    },
+    "Serilog.Extensions.Logging/11.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-yOHX3lLRqGeajJAGxP4/fYXhRAvKt3nLY8L5LX6GXIvTdn0vJExDuK0XKRBI5gvfPUphNLKCCeq7XGYL32f6/Q==",
+      "path": "serilog.extensions.logging/11.0.1",
+      "hashPath": "serilog.extensions.logging.11.0.1.nupkg.sha512"
+    },
+    "Serilog.Formatting.Compact/3.1.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-DMUL2wEglRkI5weJvub5WXnk+2qPxDG/KHg3jmrvOT8LxXEZkXJNFSPkdkJKeMXIfYrfsTAZKCHjAD1GQuenfw==",
+      "path": "serilog.formatting.compact/3.1.0",
+      "hashPath": "serilog.formatting.compact.3.1.0.nupkg.sha512"
+    },
+    "Serilog.Settings.Configuration/11.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-8tWxCjN8dxRhYAcM0XSIVldSroleNAj9lssuK8MyFJwWRDYSZp0cnsavuR/KoGDy4+xN0y5k4AxEWuEi/pvvuw==",
+      "path": "serilog.settings.configuration/11.0.1",
+      "hashPath": "serilog.settings.configuration.11.0.1.nupkg.sha512"
+    },
+    "Serilog.Sinks.Console/6.1.2": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-+TfoBGhzjA8nfC2zvhOC44RuHPHjqNzSQcmlamH0G12T5gu0uRjg3xqwbD4BbYwMkXisK89IVowBnj4R++klwQ==",
+      "path": "serilog.sinks.console/6.1.2",
+      "hashPath": "serilog.sinks.console.6.1.2.nupkg.sha512"
+    },
+    "Serilog.Sinks.Debug/3.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-NLdYA9uzcfvHSKNq86/ytj9DhxTPsiIfZe6VBpX1fPbSXDJgMC9BBBacx94SquuDiiVOa7rWBBHmYajZELbj2A==",
+      "path": "serilog.sinks.debug/3.0.1",
+      "hashPath": "serilog.sinks.debug.3.0.1.nupkg.sha512"
+    },
+    "Serilog.Sinks.File/8.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-qqLAP6BHLoOLsrwC/zsAFu/D60EyCUNyeYKtXkfF1nP6wVcJIlWRrE8hSZhpjeRrHgpL53lB+BSd1iKgITJ6AA==",
+      "path": "serilog.sinks.file/8.0.0",
+      "hashPath": "serilog.sinks.file.8.0.0.nupkg.sha512"
     },
     "System.CodeDom/6.0.0": {
       "type": "package",

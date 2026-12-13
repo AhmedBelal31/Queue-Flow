@@ -2613,6 +2613,7 @@
       "Microsoft.EntityFrameworkCore.SqlServer >= 11.0.1",
       "Scalar.AspNetCore >= 3.5.0",
       "Serilog.AspNetCore >= 11.0.1",
+      "Serilog.Settings.Configuration >= 11.0.1",
       "Serilog.Sinks.File >= 8.0.0"
     ]
   },
@@ -2687,6 +2688,10 @@
             "version": "[3.5.0, )"
           },
           "Serilog.AspNetCore": {
+            "target": "Package",
+            "version": "[11.0.1, )"
+          },
+          "Serilog.Settings.Configuration": {
             "target": "Package",
             "version": "[11.0.1, )"
           },

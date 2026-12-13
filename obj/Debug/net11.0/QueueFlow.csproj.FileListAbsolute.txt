@@ -167,3 +167,12 @@ C:\CS\dotnet_projects\QueueFlow\QueueFlow\obj\Debug\net11.0\QueueFlow.genruntime
 C:\CS\dotnet_projects\QueueFlow\QueueFlow\obj\Debug\net11.0\ref\QueueFlow.dll
 C:\CS\dotnet_projects\QueueFlow\QueueFlow\obj\Debug\net11.0\QueueFlow.sourcelink.json
 C:\CS\dotnet_projects\QueueFlow\QueueFlow\bin\Debug\net11.0\Scalar.AspNetCore.dll
+C:\CS\dotnet_projects\QueueFlow\QueueFlow\bin\Debug\net11.0\Serilog.dll
+C:\CS\dotnet_projects\QueueFlow\QueueFlow\bin\Debug\net11.0\Serilog.AspNetCore.dll
+C:\CS\dotnet_projects\QueueFlow\QueueFlow\bin\Debug\net11.0\Serilog.Extensions.Hosting.dll
+C:\CS\dotnet_projects\QueueFlow\QueueFlow\bin\Debug\net11.0\Serilog.Extensions.Logging.dll
+C:\CS\dotnet_projects\QueueFlow\QueueFlow\bin\Debug\net11.0\Serilog.Formatting.Compact.dll
+C:\CS\dotnet_projects\QueueFlow\QueueFlow\bin\Debug\net11.0\Serilog.Settings.Configuration.dll
+C:\CS\dotnet_projects\QueueFlow\QueueFlow\bin\Debug\net11.0\Serilog.Sinks.Console.dll
+C:\CS\dotnet_projects\QueueFlow\QueueFlow\bin\Debug\net11.0\Serilog.Sinks.Debug.dll
+C:\CS\dotnet_projects\QueueFlow\QueueFlow\bin\Debug\net11.0\Serilog.Sinks.File.dll

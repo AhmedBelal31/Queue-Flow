@@ -1,0 +1,1112 @@
+2026-12-12 15:00:50.703 +02:00 [INF] QueueFlow logging test
+2026-12-12 15:00:50.736 +02:00 [INF] QueueFlow logging test
+2026-12-12 15:00:50.768 +02:00 [DBG] Registered model binder providers, in the following order: ["Microsoft.AspNetCore.Mvc.ModelBinding.Binders.BinderTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ServicesModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.BodyModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.HeaderModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FloatingPointTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.EnumTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.DateTimeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.SimpleTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.TryParseModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.CancellationTokenModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ByteArrayModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FormFileModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FormCollectionModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.KeyValuePairModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.DictionaryModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ArrayModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.CollectionModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ComplexObjectModelBinderProvider"]
+2026-12-12 15:00:50.810 +02:00 [DBG] Hosting starting
+2026-12-12 15:00:50.851 +02:00 [DBG] Middleware configuration started with options: {AllowedHosts = *, AllowEmptyHosts = True, IncludeFailureMessage = True}
+2026-12-12 15:00:50.854 +02:00 [DBG] Wildcard detected, all requests with hosts will be allowed.
+2026-12-12 15:00:50.878 +02:00 [INF] Now listening on: http://localhost:5133
+2026-12-12 15:00:50.880 +02:00 [DBG] Loaded hosting startup assembly QueueFlow
+2026-12-12 15:00:50.881 +02:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-12 15:00:50.883 +02:00 [INF] Hosting environment: Development
+2026-12-12 15:00:50.884 +02:00 [INF] Content root path: C:\CS\dotnet_projects\QueueFlow\QueueFlow
+2026-12-12 15:00:50.886 +02:00 [DBG] Hosting started
+2026-12-12 15:00:57.368 +02:00 [DBG] Connection id "0HNQO9VRADHC0" accepted.
+2026-12-12 15:00:57.370 +02:00 [DBG] Connection id "0HNQO9VRADHC0" started.
+2026-12-12 15:00:57.409 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5133/api/Providers?PageNumber=1&PageSize=3 - null null
+2026-12-12 15:00:57.449 +02:00 [DBG] 1 candidate(s) found for the request path '/api/Providers'
+2026-12-12 15:00:57.457 +02:00 [DBG] Endpoint 'QueueFlow.Features.Providers.Controllers.ProvidersController.GetAll (QueueFlow)' with route pattern 'api/Providers' is valid for the request path '/api/Providers'
+2026-12-12 15:00:57.461 +02:00 [DBG] Request matched endpoint 'QueueFlow.Features.Providers.Controllers.ProvidersController.GetAll (QueueFlow)'
+2026-12-12 15:00:57.476 +02:00 [INF] Executing endpoint 'QueueFlow.Features.Providers.Controllers.ProvidersController.GetAll (QueueFlow)'
+2026-12-12 15:00:57.528 +02:00 [INF] Route matched with {action = "GetAll", controller = "Providers"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[QueueFlow.Features.Providers.DTOs.PagedResponse`1[QueueFlow.Features.Providers.DTOs.ProviderResponse]]] GetAll(QueueFlow.Features.Providers.DTOs.ProviderQueryParameters, System.Threading.CancellationToken) on controller QueueFlow.Features.Providers.Controllers.ProvidersController (QueueFlow).
+2026-12-12 15:00:57.537 +02:00 [DBG] Execution plan of authorization filters (in the following order): ["None"]
+2026-12-12 15:00:57.549 +02:00 [DBG] Execution plan of resource filters (in the following order): ["None"]
+2026-12-12 15:00:57.555 +02:00 [DBG] Execution plan of action filters (in the following order): ["Microsoft.AspNetCore.Mvc.ModelBinding.UnsupportedContentTypeFilter (Order: -3000)","Microsoft.AspNetCore.Mvc.Infrastructure.ModelStateInvalidFilter (Order: -2000)"]
+2026-12-12 15:00:57.559 +02:00 [DBG] Execution plan of exception filters (in the following order): ["None"]
+2026-12-12 15:00:57.562 +02:00 [DBG] Execution plan of result filters (in the following order): ["Microsoft.AspNetCore.Mvc.Infrastructure.ClientErrorResultFilter (Order: -2000)"]
+2026-12-12 15:00:57.573 +02:00 [DBG] Executing controller factory for controller QueueFlow.Features.Providers.Controllers.ProvidersController (QueueFlow)
+2026-12-12 15:00:57.710 +02:00 [DBG] An 'IServiceProvider' was created for internal use by Entity Framework.
+2026-12-12 15:00:57.725 +02:00 [DBG] Executed controller factory for controller QueueFlow.Features.Providers.Controllers.ProvidersController (QueueFlow)
+2026-12-12 15:00:57.734 +02:00 [DBG] Attempting to bind parameter 'parameters' of type 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters' ...
+2026-12-12 15:00:57.738 +02:00 [DBG] Attempting to bind parameter 'parameters' of type 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters' using the name '' in request data ...
+2026-12-12 15:00:57.744 +02:00 [DBG] Attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.PageNumber' of type 'System.Int32' using the name 'PageNumber' in request data ...
+2026-12-12 15:00:57.748 +02:00 [DBG] Done attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.PageNumber' of type 'System.Int32'.
+2026-12-12 15:00:57.751 +02:00 [DBG] Attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.PageSize' of type 'System.Int32' using the name 'PageSize' in request data ...
+2026-12-12 15:00:57.754 +02:00 [DBG] Done attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.PageSize' of type 'System.Int32'.
+2026-12-12 15:00:57.756 +02:00 [DBG] Attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.Search' of type 'System.String' using the name 'Search' in request data ...
+2026-12-12 15:00:57.761 +02:00 [DBG] Could not find a value in the request with name 'Search' for binding property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.Search' of type 'System.String'.
+2026-12-12 15:00:57.764 +02:00 [DBG] Done attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.Search' of type 'System.String'.
+2026-12-12 15:00:57.767 +02:00 [DBG] Attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.IsActive' of type 'System.Nullable`1[System.Boolean]' using the name 'IsActive' in request data ...
+2026-12-12 15:00:57.770 +02:00 [DBG] Could not find a value in the request with name 'IsActive' for binding property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.IsActive' of type 'System.Nullable`1[System.Boolean]'.
+2026-12-12 15:00:57.774 +02:00 [DBG] Done attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.IsActive' of type 'System.Nullable`1[System.Boolean]'.
+2026-12-12 15:00:57.777 +02:00 [DBG] Attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.SortBy' of type 'System.String' using the name 'SortBy' in request data ...
+2026-12-12 15:00:57.780 +02:00 [DBG] Could not find a value in the request with name 'SortBy' for binding property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.SortBy' of type 'System.String'.
+2026-12-12 15:00:57.782 +02:00 [DBG] Done attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.SortBy' of type 'System.String'.
+2026-12-12 15:00:57.785 +02:00 [DBG] Attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.SortDescending' of type 'System.Boolean' using the name 'SortDescending' in request data ...
+2026-12-12 15:00:57.790 +02:00 [DBG] Could not find a value in the request with name 'SortDescending' for binding property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.SortDescending' of type 'System.Boolean'.
+2026-12-12 15:00:57.794 +02:00 [DBG] Done attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.SortDescending' of type 'System.Boolean'.
+2026-12-12 15:00:57.797 +02:00 [DBG] Done attempting to bind parameter 'parameters' of type 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters'.
+2026-12-12 15:00:57.799 +02:00 [DBG] Done attempting to bind parameter 'parameters' of type 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters'.
+2026-12-12 15:00:57.801 +02:00 [DBG] Attempting to validate the bound parameter 'parameters' of type 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters' ...
+2026-12-12 15:00:57.810 +02:00 [DBG] Done attempting to validate the bound parameter 'parameters' of type 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters'.
+2026-12-12 15:00:57.812 +02:00 [DBG] Attempting to bind parameter 'cancellationToken' of type 'System.Threading.CancellationToken' ...
+2026-12-12 15:00:57.815 +02:00 [DBG] Done attempting to bind parameter 'cancellationToken' of type 'System.Threading.CancellationToken'.
+2026-12-12 15:00:57.817 +02:00 [DBG] Attempting to validate the bound parameter 'cancellationToken' of type 'System.Threading.CancellationToken' ...
+2026-12-12 15:00:57.820 +02:00 [DBG] Done attempting to validate the bound parameter 'cancellationToken' of type 'System.Threading.CancellationToken'.
+2026-12-12 15:00:57.828 +02:00 [INF] Executing action method QueueFlow.Features.Providers.Controllers.ProvidersController.GetAll (QueueFlow) - Validation state: "Valid"
+2026-12-12 15:00:58.745 +02:00 [DBG] Entity Framework Core 11.0.1 initialized 'QueueFlowDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer:11.0.1' with options: EngineType=SqlServer 
+2026-12-12 15:00:58.783 +02:00 [DBG] Compiling query expression: 
+'DbSet<Provider>()
+    .AsNoTracking()
+    .Count()'
+2026-12-12 15:00:59.039 +02:00 [DBG] Generated query execution expression: 
+'queryContext => ShapedQueryCompilingExpressionVisitor.SingleAsync<int>(
+    asyncEnumerable: SingleQueryingEnumerable.Create<int>(
+        relationalQueryContext: (RelationalQueryContext)queryContext, 
+        relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+            Projection Mapping:
+                EmptyProjectionMember -> 0
+            SELECT COUNT(*)
+            FROM Providers AS p) | Resolver: c => new RelationalCommandCache(
+            c.Dependencies.MemoryCache, 
+            c.RelationalDependencies.QuerySqlGeneratorFactory, 
+            c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+            Projection Mapping:
+                EmptyProjectionMember -> 0
+            SELECT COUNT(*)
+            FROM Providers AS p, 
+            False, 
+            MultipleParameters
+        )].GetRelationalCommandTemplate(parameters), 
+        readerColumns: null, 
+        shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+        {
+            int? value1;
+            value1 = dataReader.IsDBNull(0) ? default(int?) : (int?)dataReader.GetInt32(0);
+            return (int)value1;
+        }, 
+        contextType: QueueFlow.Data.QueueFlowDbContext, 
+        standAloneStateManager: False, 
+        detailedErrorsEnabled: False, 
+        threadSafetyChecksEnabled: True), 
+    cancellationToken: queryContext.CancellationToken)'
+2026-12-12 15:00:59.075 +02:00 [DBG] Creating DbConnection.
+2026-12-12 15:00:59.100 +02:00 [DBG] Created DbConnection. (22ms).
+2026-12-12 15:00:59.104 +02:00 [DBG] Opening connection to database 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:00:59.270 +02:00 [DBG] Opened connection to database 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:00:59.276 +02:00 [DBG] Creating DbCommand for 'ExecuteReader'.
+2026-12-12 15:00:59.285 +02:00 [DBG] Created DbCommand for 'ExecuteReader' (5ms).
+2026-12-12 15:00:59.289 +02:00 [DBG] Initialized DbCommand for 'ExecuteReader' (13ms).
+2026-12-12 15:00:59.297 +02:00 [DBG] Executing DbCommand [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Providers] AS [p]
+2026-12-12 15:00:59.350 +02:00 [INF] Executed DbCommand (53ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Providers] AS [p]
+2026-12-12 15:00:59.374 +02:00 [DBG] Closing data reader to 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:00:59.382 +02:00 [DBG] A data reader for 'QueueFlowDb' on server '.\SQLEXPRESS' is being disposed after spending 24ms reading results.
+2026-12-12 15:00:59.388 +02:00 [DBG] Closing connection to database 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:00:59.396 +02:00 [DBG] Closed connection to database 'QueueFlowDb' on server '.\SQLEXPRESS' (8ms).
+2026-12-12 15:00:59.413 +02:00 [DBG] Compiling query expression: 
+'DbSet<Provider>()
+    .AsNoTracking()
+    .OrderByDescending(p => p.CreatedAt)
+    .ThenBy(p => p.Id)
+    .Skip(@p)
+    .Take(@p1)
+    .Select(p => new ProviderResponse{ 
+        Id = p.Id, 
+        Name = p.Name, 
+        Description = p.Description, 
+        PhoneNumber = p.PhoneNumber, 
+        Address = p.Address, 
+        CreatedAt = p.CreatedAt 
+    }
+    )'
+2026-12-12 15:00:59.446 +02:00 [DBG] Generated query execution expression: 
+'queryContext => SingleQueryingEnumerable.Create<ProviderResponse>(
+    relationalQueryContext: (RelationalQueryContext)queryContext, 
+    relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+        Projection Mapping:
+            Id -> 0
+            Name -> 1
+            Description -> 2
+            PhoneNumber -> 3
+            Address -> 4
+            CreatedAt -> 5
+        SELECT p.Id, p.Name, p.Description, p.PhoneNumber, p.Address, p.CreatedAt
+        FROM Providers AS p
+        ORDER BY p.CreatedAt DESC, p.Id ASC
+        OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY) | Resolver: c => new RelationalCommandCache(
+        c.Dependencies.MemoryCache, 
+        c.RelationalDependencies.QuerySqlGeneratorFactory, 
+        c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+        Projection Mapping:
+            Id -> 0
+            Name -> 1
+            Description -> 2
+            PhoneNumber -> 3
+            Address -> 4
+            CreatedAt -> 5
+        SELECT p.Id, p.Name, p.Description, p.PhoneNumber, p.Address, p.CreatedAt
+        FROM Providers AS p
+        ORDER BY p.CreatedAt DESC, p.Id ASC
+        OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY, 
+        False, 
+        MultipleParameters
+    )].GetRelationalCommandTemplate(parameters), 
+    readerColumns: null, 
+    shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+    {
+        Guid? value1;
+        string value2;
+        string value3;
+        string value4;
+        string value5;
+        DateTime? value6;
+        value1 = (Guid?)dataReader.GetGuid(0);
+        value2 = dataReader.GetString(1);
+        value3 = dataReader.GetString(2);
+        value4 = dataReader.GetString(3);
+        value5 = dataReader.GetString(4);
+        value6 = (DateTime?)dataReader.GetDateTime(5);
+        return new ProviderResponse{ 
+            Id = (Guid)value1, 
+            Name = value2, 
+            Description = value3, 
+            PhoneNumber = value4, 
+            Address = value5, 
+            CreatedAt = (DateTime)value6 
+        }
+        ;
+    }, 
+    contextType: QueueFlow.Data.QueueFlowDbContext, 
+    standAloneStateManager: False, 
+    detailedErrorsEnabled: False, 
+    threadSafetyChecksEnabled: True)'
+2026-12-12 15:00:59.458 +02:00 [DBG] Opening connection to database 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:00:59.461 +02:00 [DBG] Opened connection to database 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:00:59.463 +02:00 [DBG] Creating DbCommand for 'ExecuteReader'.
+2026-12-12 15:00:59.464 +02:00 [DBG] Created DbCommand for 'ExecuteReader' (1ms).
+2026-12-12 15:00:59.469 +02:00 [DBG] Initialized DbCommand for 'ExecuteReader' (6ms).
+2026-12-12 15:00:59.475 +02:00 [DBG] Executing DbCommand [Parameters=[@p='?' (DbType = Int32), @p1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [p].[Id], [p].[Name], [p].[Description], [p].[PhoneNumber], [p].[Address], [p].[CreatedAt]
+FROM [Providers] AS [p]
+ORDER BY [p].[CreatedAt] DESC, [p].[Id]
+OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY
+2026-12-12 15:00:59.498 +02:00 [INF] Executed DbCommand (26ms) [Parameters=[@p='?' (DbType = Int32), @p1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [p].[Id], [p].[Name], [p].[Description], [p].[PhoneNumber], [p].[Address], [p].[CreatedAt]
+FROM [Providers] AS [p]
+ORDER BY [p].[CreatedAt] DESC, [p].[Id]
+OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY
+2026-12-12 15:00:59.505 +02:00 [DBG] Closing data reader to 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:00:59.508 +02:00 [DBG] A data reader for 'QueueFlowDb' on server '.\SQLEXPRESS' is being disposed after spending 8ms reading results.
+2026-12-12 15:00:59.510 +02:00 [DBG] Closing connection to database 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:00:59.512 +02:00 [DBG] Closed connection to database 'QueueFlowDb' on server '.\SQLEXPRESS' (1ms).
+2026-12-12 15:00:59.514 +02:00 [DBG] Retrieved providers. Page: 1, PageSize: 3, TotalCount: 6
+2026-12-12 15:00:59.520 +02:00 [INF] Executed action method QueueFlow.Features.Providers.Controllers.ProvidersController.GetAll (QueueFlow), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 1685.2223ms.
+2026-12-12 15:00:59.529 +02:00 [DBG] List of registered output formatters, in the following order: ["Microsoft.AspNetCore.Mvc.Formatters.HttpNoContentOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.StringOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.StreamOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonOutputFormatter"]
+2026-12-12 15:00:59.536 +02:00 [DBG] Attempting to select an output formatter based on Accept header '["text/plain","application/json","text/json"]'.
+2026-12-12 15:00:59.540 +02:00 [DBG] Selected output formatter 'Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonOutputFormatter' and content type 'application/json' to write the response.
+2026-12-12 15:00:59.543 +02:00 [INF] Executing OkObjectResult, writing value of type 'QueueFlow.Features.Providers.DTOs.PagedResponse`1[[QueueFlow.Features.Providers.DTOs.ProviderResponse, QueueFlow, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-12 15:00:59.575 +02:00 [INF] Executed action QueueFlow.Features.Providers.Controllers.ProvidersController.GetAll (QueueFlow) in 2006.4378ms
+2026-12-12 15:00:59.577 +02:00 [INF] Executed endpoint 'QueueFlow.Features.Providers.Controllers.ProvidersController.GetAll (QueueFlow)'
+2026-12-12 15:00:59.581 +02:00 [INF] HTTP GET /api/Providers responded 200 in 2104.9933 ms
+2026-12-12 15:00:59.586 +02:00 [DBG] Connection id "0HNQO9VRADHC0" completed keep alive response.
+2026-12-12 15:00:59.590 +02:00 [DBG] 'QueueFlowDbContext' disposed.
+2026-12-12 15:00:59.597 +02:00 [DBG] Disposing connection to database 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:00:59.600 +02:00 [DBG] Disposed connection to database '' on server '' (3ms).
+2026-12-12 15:00:59.603 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5133/api/Providers?PageNumber=1&PageSize=3 - 200 null application/json; charset=utf-8 2206.2895ms
+2026-12-12 15:02:27.610 +02:00 [INF] Application is shutting down...
+2026-12-12 15:02:27.612 +02:00 [DBG] Hosting stopping
+2026-12-12 15:02:27.626 +02:00 [DBG] Connection id "0HNQO9VRADHC0" disconnecting.
+2026-12-12 15:02:27.628 +02:00 [DBG] Connection id "0HNQO9VRADHC0" stopped.
+2026-12-12 15:02:27.630 +02:00 [DBG] Connection id "0HNQO9VRADHC0" sending FIN because: "The Socket transport's send loop completed gracefully."
+2026-12-12 15:02:27.633 +02:00 [DBG] Hosting stopped
+2026-12-12 15:05:21.176 +02:00 [DBG] Registered model binder providers, in the following order: ["Microsoft.AspNetCore.Mvc.ModelBinding.Binders.BinderTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ServicesModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.BodyModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.HeaderModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FloatingPointTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.EnumTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.DateTimeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.SimpleTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.TryParseModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.CancellationTokenModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ByteArrayModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FormFileModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FormCollectionModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.KeyValuePairModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.DictionaryModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ArrayModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.CollectionModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ComplexObjectModelBinderProvider"]
+2026-12-12 15:05:21.418 +02:00 [DBG] Hosting starting
+2026-12-12 15:05:21.536 +02:00 [DBG] Middleware configuration started with options: {AllowedHosts = *, AllowEmptyHosts = True, IncludeFailureMessage = True}
+2026-12-12 15:05:21.540 +02:00 [DBG] Wildcard detected, all requests with hosts will be allowed.
+2026-12-12 15:05:21.564 +02:00 [INF] Now listening on: http://localhost:5133
+2026-12-12 15:05:21.566 +02:00 [DBG] Loaded hosting startup assembly QueueFlow
+2026-12-12 15:05:21.567 +02:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-12 15:05:21.569 +02:00 [INF] Hosting environment: Development
+2026-12-12 15:05:21.573 +02:00 [INF] Content root path: C:\CS\dotnet_projects\QueueFlow\QueueFlow
+2026-12-12 15:05:21.575 +02:00 [DBG] Hosting started
+2026-12-12 15:05:22.835 +02:00 [DBG] Connection id "0HNQOA2AE3IV9" accepted.
+2026-12-12 15:05:22.837 +02:00 [DBG] Connection id "0HNQOA2AE3IV9" started.
+2026-12-12 15:05:22.871 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5133/api/Providers?PageNumber=1&PageSize=3 - null null
+2026-12-12 15:05:22.904 +02:00 [DBG] 1 candidate(s) found for the request path '/api/Providers'
+2026-12-12 15:05:22.909 +02:00 [DBG] Endpoint 'QueueFlow.Features.Providers.Controllers.ProvidersController.GetAll (QueueFlow)' with route pattern 'api/Providers' is valid for the request path '/api/Providers'
+2026-12-12 15:05:22.912 +02:00 [DBG] Request matched endpoint 'QueueFlow.Features.Providers.Controllers.ProvidersController.GetAll (QueueFlow)'
+2026-12-12 15:05:22.923 +02:00 [INF] Executing endpoint 'QueueFlow.Features.Providers.Controllers.ProvidersController.GetAll (QueueFlow)'
+2026-12-12 15:05:22.955 +02:00 [INF] Route matched with {action = "GetAll", controller = "Providers"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[QueueFlow.Features.Providers.DTOs.PagedResponse`1[QueueFlow.Features.Providers.DTOs.ProviderResponse]]] GetAll(QueueFlow.Features.Providers.DTOs.ProviderQueryParameters, System.Threading.CancellationToken) on controller QueueFlow.Features.Providers.Controllers.ProvidersController (QueueFlow).
+2026-12-12 15:05:22.960 +02:00 [DBG] Execution plan of authorization filters (in the following order): ["None"]
+2026-12-12 15:05:22.962 +02:00 [DBG] Execution plan of resource filters (in the following order): ["None"]
+2026-12-12 15:05:22.965 +02:00 [DBG] Execution plan of action filters (in the following order): ["Microsoft.AspNetCore.Mvc.ModelBinding.UnsupportedContentTypeFilter (Order: -3000)","Microsoft.AspNetCore.Mvc.Infrastructure.ModelStateInvalidFilter (Order: -2000)"]
+2026-12-12 15:05:22.967 +02:00 [DBG] Execution plan of exception filters (in the following order): ["None"]
+2026-12-12 15:05:22.970 +02:00 [DBG] Execution plan of result filters (in the following order): ["Microsoft.AspNetCore.Mvc.Infrastructure.ClientErrorResultFilter (Order: -2000)"]
+2026-12-12 15:05:22.974 +02:00 [DBG] Executing controller factory for controller QueueFlow.Features.Providers.Controllers.ProvidersController (QueueFlow)
+2026-12-12 15:05:23.083 +02:00 [DBG] An 'IServiceProvider' was created for internal use by Entity Framework.
+2026-12-12 15:05:23.097 +02:00 [DBG] Executed controller factory for controller QueueFlow.Features.Providers.Controllers.ProvidersController (QueueFlow)
+2026-12-12 15:05:23.105 +02:00 [DBG] Attempting to bind parameter 'parameters' of type 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters' ...
+2026-12-12 15:05:23.108 +02:00 [DBG] Attempting to bind parameter 'parameters' of type 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters' using the name '' in request data ...
+2026-12-12 15:05:23.115 +02:00 [DBG] Attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.PageNumber' of type 'System.Int32' using the name 'PageNumber' in request data ...
+2026-12-12 15:05:23.118 +02:00 [DBG] Done attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.PageNumber' of type 'System.Int32'.
+2026-12-12 15:05:23.122 +02:00 [DBG] Attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.PageSize' of type 'System.Int32' using the name 'PageSize' in request data ...
+2026-12-12 15:05:23.125 +02:00 [DBG] Done attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.PageSize' of type 'System.Int32'.
+2026-12-12 15:05:23.127 +02:00 [DBG] Attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.Search' of type 'System.String' using the name 'Search' in request data ...
+2026-12-12 15:05:23.130 +02:00 [DBG] Could not find a value in the request with name 'Search' for binding property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.Search' of type 'System.String'.
+2026-12-12 15:05:23.133 +02:00 [DBG] Done attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.Search' of type 'System.String'.
+2026-12-12 15:05:23.136 +02:00 [DBG] Attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.IsActive' of type 'System.Nullable`1[System.Boolean]' using the name 'IsActive' in request data ...
+2026-12-12 15:05:23.139 +02:00 [DBG] Could not find a value in the request with name 'IsActive' for binding property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.IsActive' of type 'System.Nullable`1[System.Boolean]'.
+2026-12-12 15:05:23.142 +02:00 [DBG] Done attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.IsActive' of type 'System.Nullable`1[System.Boolean]'.
+2026-12-12 15:05:23.145 +02:00 [DBG] Attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.SortBy' of type 'System.String' using the name 'SortBy' in request data ...
+2026-12-12 15:05:23.149 +02:00 [DBG] Could not find a value in the request with name 'SortBy' for binding property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.SortBy' of type 'System.String'.
+2026-12-12 15:05:23.152 +02:00 [DBG] Done attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.SortBy' of type 'System.String'.
+2026-12-12 15:05:23.154 +02:00 [DBG] Attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.SortDescending' of type 'System.Boolean' using the name 'SortDescending' in request data ...
+2026-12-12 15:05:23.157 +02:00 [DBG] Could not find a value in the request with name 'SortDescending' for binding property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.SortDescending' of type 'System.Boolean'.
+2026-12-12 15:05:23.160 +02:00 [DBG] Done attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.SortDescending' of type 'System.Boolean'.
+2026-12-12 15:05:23.165 +02:00 [DBG] Done attempting to bind parameter 'parameters' of type 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters'.
+2026-12-12 15:05:23.167 +02:00 [DBG] Done attempting to bind parameter 'parameters' of type 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters'.
+2026-12-12 15:05:23.170 +02:00 [DBG] Attempting to validate the bound parameter 'parameters' of type 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters' ...
+2026-12-12 15:05:23.180 +02:00 [DBG] Done attempting to validate the bound parameter 'parameters' of type 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters'.
+2026-12-12 15:05:23.182 +02:00 [DBG] Attempting to bind parameter 'cancellationToken' of type 'System.Threading.CancellationToken' ...
+2026-12-12 15:05:23.185 +02:00 [DBG] Done attempting to bind parameter 'cancellationToken' of type 'System.Threading.CancellationToken'.
+2026-12-12 15:05:23.187 +02:00 [DBG] Attempting to validate the bound parameter 'cancellationToken' of type 'System.Threading.CancellationToken' ...
+2026-12-12 15:05:23.192 +02:00 [DBG] Done attempting to validate the bound parameter 'cancellationToken' of type 'System.Threading.CancellationToken'.
+2026-12-12 15:05:23.204 +02:00 [INF] Executing action method QueueFlow.Features.Providers.Controllers.ProvidersController.GetAll (QueueFlow) - Validation state: "Valid"
+2026-12-12 15:05:24.284 +02:00 [DBG] Entity Framework Core 11.0.1 initialized 'QueueFlowDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer:11.0.1' with options: EngineType=SqlServer 
+2026-12-12 15:05:24.336 +02:00 [DBG] Compiling query expression: 
+'DbSet<Provider>()
+    .AsNoTracking()
+    .Count()'
+2026-12-12 15:05:24.690 +02:00 [DBG] Generated query execution expression: 
+'queryContext => ShapedQueryCompilingExpressionVisitor.SingleAsync<int>(
+    asyncEnumerable: SingleQueryingEnumerable.Create<int>(
+        relationalQueryContext: (RelationalQueryContext)queryContext, 
+        relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+            Projection Mapping:
+                EmptyProjectionMember -> 0
+            SELECT COUNT(*)
+            FROM Providers AS p) | Resolver: c => new RelationalCommandCache(
+            c.Dependencies.MemoryCache, 
+            c.RelationalDependencies.QuerySqlGeneratorFactory, 
+            c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+            Projection Mapping:
+                EmptyProjectionMember -> 0
+            SELECT COUNT(*)
+            FROM Providers AS p, 
+            False, 
+            MultipleParameters
+        )].GetRelationalCommandTemplate(parameters), 
+        readerColumns: null, 
+        shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+        {
+            int? value1;
+            value1 = dataReader.IsDBNull(0) ? default(int?) : (int?)dataReader.GetInt32(0);
+            return (int)value1;
+        }, 
+        contextType: QueueFlow.Data.QueueFlowDbContext, 
+        standAloneStateManager: False, 
+        detailedErrorsEnabled: False, 
+        threadSafetyChecksEnabled: True), 
+    cancellationToken: queryContext.CancellationToken)'
+2026-12-12 15:05:24.744 +02:00 [DBG] Creating DbConnection.
+2026-12-12 15:05:24.773 +02:00 [DBG] Created DbConnection. (26ms).
+2026-12-12 15:05:24.780 +02:00 [DBG] Opening connection to database 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:05:25.030 +02:00 [DBG] Opened connection to database 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:05:25.040 +02:00 [DBG] Creating DbCommand for 'ExecuteReader'.
+2026-12-12 15:05:25.050 +02:00 [DBG] Created DbCommand for 'ExecuteReader' (7ms).
+2026-12-12 15:05:25.054 +02:00 [DBG] Initialized DbCommand for 'ExecuteReader' (14ms).
+2026-12-12 15:05:25.066 +02:00 [DBG] Executing DbCommand [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Providers] AS [p]
+2026-12-12 15:05:25.131 +02:00 [INF] Executed DbCommand (66ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Providers] AS [p]
+2026-12-12 15:05:25.166 +02:00 [DBG] Closing data reader to 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:05:25.179 +02:00 [DBG] A data reader for 'QueueFlowDb' on server '.\SQLEXPRESS' is being disposed after spending 33ms reading results.
+2026-12-12 15:05:25.188 +02:00 [DBG] Closing connection to database 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:05:25.201 +02:00 [DBG] Closed connection to database 'QueueFlowDb' on server '.\SQLEXPRESS' (12ms).
+2026-12-12 15:05:25.228 +02:00 [DBG] Compiling query expression: 
+'DbSet<Provider>()
+    .AsNoTracking()
+    .OrderByDescending(p => p.CreatedAt)
+    .ThenBy(p => p.Id)
+    .Skip(@p)
+    .Take(@p1)
+    .Select(p => new ProviderResponse{ 
+        Id = p.Id, 
+        Name = p.Name, 
+        Description = p.Description, 
+        PhoneNumber = p.PhoneNumber, 
+        Address = p.Address, 
+        CreatedAt = p.CreatedAt 
+    }
+    )'
+2026-12-12 15:05:25.276 +02:00 [DBG] Generated query execution expression: 
+'queryContext => SingleQueryingEnumerable.Create<ProviderResponse>(
+    relationalQueryContext: (RelationalQueryContext)queryContext, 
+    relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+        Projection Mapping:
+            Id -> 0
+            Name -> 1
+            Description -> 2
+            PhoneNumber -> 3
+            Address -> 4
+            CreatedAt -> 5
+        SELECT p.Id, p.Name, p.Description, p.PhoneNumber, p.Address, p.CreatedAt
+        FROM Providers AS p
+        ORDER BY p.CreatedAt DESC, p.Id ASC
+        OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY) | Resolver: c => new RelationalCommandCache(
+        c.Dependencies.MemoryCache, 
+        c.RelationalDependencies.QuerySqlGeneratorFactory, 
+        c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+        Projection Mapping:
+            Id -> 0
+            Name -> 1
+            Description -> 2
+            PhoneNumber -> 3
+            Address -> 4
+            CreatedAt -> 5
+        SELECT p.Id, p.Name, p.Description, p.PhoneNumber, p.Address, p.CreatedAt
+        FROM Providers AS p
+        ORDER BY p.CreatedAt DESC, p.Id ASC
+        OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY, 
+        False, 
+        MultipleParameters
+    )].GetRelationalCommandTemplate(parameters), 
+    readerColumns: null, 
+    shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+    {
+        Guid? value1;
+        string value2;
+        string value3;
+        string value4;
+        string value5;
+        DateTime? value6;
+        value1 = (Guid?)dataReader.GetGuid(0);
+        value2 = dataReader.GetString(1);
+        value3 = dataReader.GetString(2);
+        value4 = dataReader.GetString(3);
+        value5 = dataReader.GetString(4);
+        value6 = (DateTime?)dataReader.GetDateTime(5);
+        return new ProviderResponse{ 
+            Id = (Guid)value1, 
+            Name = value2, 
+            Description = value3, 
+            PhoneNumber = value4, 
+            Address = value5, 
+            CreatedAt = (DateTime)value6 
+        }
+        ;
+    }, 
+    contextType: QueueFlow.Data.QueueFlowDbContext, 
+    standAloneStateManager: False, 
+    detailedErrorsEnabled: False, 
+    threadSafetyChecksEnabled: True)'
+2026-12-12 15:05:25.294 +02:00 [DBG] Opening connection to database 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:05:25.299 +02:00 [DBG] Opened connection to database 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:05:25.302 +02:00 [DBG] Creating DbCommand for 'ExecuteReader'.
+2026-12-12 15:05:25.304 +02:00 [DBG] Created DbCommand for 'ExecuteReader' (1ms).
+2026-12-12 15:05:25.311 +02:00 [DBG] Initialized DbCommand for 'ExecuteReader' (9ms).
+2026-12-12 15:05:25.319 +02:00 [DBG] Executing DbCommand [Parameters=[@p='?' (DbType = Int32), @p1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [p].[Id], [p].[Name], [p].[Description], [p].[PhoneNumber], [p].[Address], [p].[CreatedAt]
+FROM [Providers] AS [p]
+ORDER BY [p].[CreatedAt] DESC, [p].[Id]
+OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY
+2026-12-12 15:05:25.343 +02:00 [INF] Executed DbCommand (28ms) [Parameters=[@p='?' (DbType = Int32), @p1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [p].[Id], [p].[Name], [p].[Description], [p].[PhoneNumber], [p].[Address], [p].[CreatedAt]
+FROM [Providers] AS [p]
+ORDER BY [p].[CreatedAt] DESC, [p].[Id]
+OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY
+2026-12-12 15:05:25.356 +02:00 [DBG] Closing data reader to 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:05:25.360 +02:00 [DBG] A data reader for 'QueueFlowDb' on server '.\SQLEXPRESS' is being disposed after spending 12ms reading results.
+2026-12-12 15:05:25.363 +02:00 [DBG] Closing connection to database 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:05:25.365 +02:00 [DBG] Closed connection to database 'QueueFlowDb' on server '.\SQLEXPRESS' (2ms).
+2026-12-12 15:05:25.369 +02:00 [DBG] Retrieved providers. Page: 1, PageSize: 3, TotalCount: 6
+2026-12-12 15:05:25.377 +02:00 [INF] Executed action method QueueFlow.Features.Providers.Controllers.ProvidersController.GetAll (QueueFlow), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 2164.3237ms.
+2026-12-12 15:05:25.388 +02:00 [DBG] List of registered output formatters, in the following order: ["Microsoft.AspNetCore.Mvc.Formatters.HttpNoContentOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.StringOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.StreamOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonOutputFormatter"]
+2026-12-12 15:05:25.398 +02:00 [DBG] Attempting to select an output formatter based on Accept header '["text/plain","application/json","text/json"]'.
+2026-12-12 15:05:25.404 +02:00 [DBG] Selected output formatter 'Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonOutputFormatter' and content type 'application/json' to write the response.
+2026-12-12 15:05:25.408 +02:00 [INF] Executing OkObjectResult, writing value of type 'QueueFlow.Features.Providers.DTOs.PagedResponse`1[[QueueFlow.Features.Providers.DTOs.ProviderResponse, QueueFlow, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-12 15:05:25.452 +02:00 [INF] Executed action QueueFlow.Features.Providers.Controllers.ProvidersController.GetAll (QueueFlow) in 2475.4841ms
+2026-12-12 15:05:25.455 +02:00 [INF] Executed endpoint 'QueueFlow.Features.Providers.Controllers.ProvidersController.GetAll (QueueFlow)'
+2026-12-12 15:05:25.463 +02:00 [INF] HTTP GET /api/Providers responded 200 in 2536.7309 ms
+2026-12-12 15:05:25.468 +02:00 [DBG] Connection id "0HNQOA2AE3IV9" completed keep alive response.
+2026-12-12 15:05:25.475 +02:00 [DBG] 'QueueFlowDbContext' disposed.
+2026-12-12 15:05:25.482 +02:00 [DBG] Disposing connection to database 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:05:25.487 +02:00 [DBG] Disposed connection to database '' on server '' (5ms).
+2026-12-12 15:05:25.491 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5133/api/Providers?PageNumber=1&PageSize=3 - 200 null application/json; charset=utf-8 2630.5041ms
+2026-12-12 15:05:41.959 +02:00 [INF] Application is shutting down...
+2026-12-12 15:05:41.960 +02:00 [DBG] Hosting stopping
+2026-12-12 15:05:41.966 +02:00 [DBG] Connection id "0HNQOA2AE3IV9" disconnecting.
+2026-12-12 15:05:41.969 +02:00 [DBG] Connection id "0HNQOA2AE3IV9" stopped.
+2026-12-12 15:05:41.971 +02:00 [DBG] Connection id "0HNQOA2AE3IV9" sending FIN because: "The Socket transport's send loop completed gracefully."
+2026-12-12 15:05:41.977 +02:00 [DBG] Hosting stopped
+2026-12-12 15:05:43.380 +02:00 [DBG] Registered model binder providers, in the following order: ["Microsoft.AspNetCore.Mvc.ModelBinding.Binders.BinderTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ServicesModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.BodyModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.HeaderModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FloatingPointTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.EnumTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.DateTimeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.SimpleTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.TryParseModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.CancellationTokenModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ByteArrayModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FormFileModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FormCollectionModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.KeyValuePairModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.DictionaryModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ArrayModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.CollectionModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ComplexObjectModelBinderProvider"]
+2026-12-12 15:05:43.461 +02:00 [DBG] Hosting starting
+2026-12-12 15:05:43.496 +02:00 [DBG] Middleware configuration started with options: {AllowedHosts = *, AllowEmptyHosts = True, IncludeFailureMessage = True}
+2026-12-12 15:05:43.499 +02:00 [DBG] Wildcard detected, all requests with hosts will be allowed.
+2026-12-12 15:05:43.515 +02:00 [INF] Now listening on: http://localhost:5133
+2026-12-12 15:05:43.517 +02:00 [DBG] Loaded hosting startup assembly QueueFlow
+2026-12-12 15:05:43.519 +02:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-12 15:05:43.520 +02:00 [INF] Hosting environment: Development
+2026-12-12 15:05:43.520 +02:00 [INF] Content root path: C:\CS\dotnet_projects\QueueFlow\QueueFlow
+2026-12-12 15:05:43.522 +02:00 [DBG] Hosting started
+2026-12-12 15:05:53.779 +02:00 [DBG] Connection id "0HNQOA2JL6VRT" accepted.
+2026-12-12 15:05:53.782 +02:00 [DBG] Connection id "0HNQOA2JL6VRT" started.
+2026-12-12 15:05:53.817 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5133/api/Providers?PageNumber=1&PageSize=3 - null null
+2026-12-12 15:05:53.855 +02:00 [DBG] 1 candidate(s) found for the request path '/api/Providers'
+2026-12-12 15:05:53.863 +02:00 [DBG] Endpoint 'QueueFlow.Features.Providers.Controllers.ProvidersController.GetAll (QueueFlow)' with route pattern 'api/Providers' is valid for the request path '/api/Providers'
+2026-12-12 15:05:53.867 +02:00 [DBG] Request matched endpoint 'QueueFlow.Features.Providers.Controllers.ProvidersController.GetAll (QueueFlow)'
+2026-12-12 15:05:53.881 +02:00 [INF] Executing endpoint 'QueueFlow.Features.Providers.Controllers.ProvidersController.GetAll (QueueFlow)'
+2026-12-12 15:05:53.917 +02:00 [INF] Route matched with {action = "GetAll", controller = "Providers"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[QueueFlow.Features.Providers.DTOs.PagedResponse`1[QueueFlow.Features.Providers.DTOs.ProviderResponse]]] GetAll(QueueFlow.Features.Providers.DTOs.ProviderQueryParameters, System.Threading.CancellationToken) on controller QueueFlow.Features.Providers.Controllers.ProvidersController (QueueFlow).
+2026-12-12 15:05:53.923 +02:00 [DBG] Execution plan of authorization filters (in the following order): ["None"]
+2026-12-12 15:05:53.929 +02:00 [DBG] Execution plan of resource filters (in the following order): ["None"]
+2026-12-12 15:05:53.932 +02:00 [DBG] Execution plan of action filters (in the following order): ["Microsoft.AspNetCore.Mvc.ModelBinding.UnsupportedContentTypeFilter (Order: -3000)","Microsoft.AspNetCore.Mvc.Infrastructure.ModelStateInvalidFilter (Order: -2000)"]
+2026-12-12 15:05:53.935 +02:00 [DBG] Execution plan of exception filters (in the following order): ["None"]
+2026-12-12 15:05:53.939 +02:00 [DBG] Execution plan of result filters (in the following order): ["Microsoft.AspNetCore.Mvc.Infrastructure.ClientErrorResultFilter (Order: -2000)"]
+2026-12-12 15:05:53.944 +02:00 [DBG] Executing controller factory for controller QueueFlow.Features.Providers.Controllers.ProvidersController (QueueFlow)
+2026-12-12 15:05:54.073 +02:00 [DBG] An 'IServiceProvider' was created for internal use by Entity Framework.
+2026-12-12 15:05:54.092 +02:00 [DBG] Executed controller factory for controller QueueFlow.Features.Providers.Controllers.ProvidersController (QueueFlow)
+2026-12-12 15:05:54.101 +02:00 [DBG] Attempting to bind parameter 'parameters' of type 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters' ...
+2026-12-12 15:05:54.105 +02:00 [DBG] Attempting to bind parameter 'parameters' of type 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters' using the name '' in request data ...
+2026-12-12 15:05:54.111 +02:00 [DBG] Attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.PageNumber' of type 'System.Int32' using the name 'PageNumber' in request data ...
+2026-12-12 15:05:54.115 +02:00 [DBG] Done attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.PageNumber' of type 'System.Int32'.
+2026-12-12 15:05:54.119 +02:00 [DBG] Attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.PageSize' of type 'System.Int32' using the name 'PageSize' in request data ...
+2026-12-12 15:05:54.122 +02:00 [DBG] Done attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.PageSize' of type 'System.Int32'.
+2026-12-12 15:05:54.125 +02:00 [DBG] Attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.Search' of type 'System.String' using the name 'Search' in request data ...
+2026-12-12 15:05:54.128 +02:00 [DBG] Could not find a value in the request with name 'Search' for binding property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.Search' of type 'System.String'.
+2026-12-12 15:05:54.132 +02:00 [DBG] Done attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.Search' of type 'System.String'.
+2026-12-12 15:05:54.135 +02:00 [DBG] Attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.IsActive' of type 'System.Nullable`1[System.Boolean]' using the name 'IsActive' in request data ...
+2026-12-12 15:05:54.138 +02:00 [DBG] Could not find a value in the request with name 'IsActive' for binding property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.IsActive' of type 'System.Nullable`1[System.Boolean]'.
+2026-12-12 15:05:54.141 +02:00 [DBG] Done attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.IsActive' of type 'System.Nullable`1[System.Boolean]'.
+2026-12-12 15:05:54.144 +02:00 [DBG] Attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.SortBy' of type 'System.String' using the name 'SortBy' in request data ...
+2026-12-12 15:05:54.147 +02:00 [DBG] Could not find a value in the request with name 'SortBy' for binding property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.SortBy' of type 'System.String'.
+2026-12-12 15:05:54.150 +02:00 [DBG] Done attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.SortBy' of type 'System.String'.
+2026-12-12 15:05:54.153 +02:00 [DBG] Attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.SortDescending' of type 'System.Boolean' using the name 'SortDescending' in request data ...
+2026-12-12 15:05:54.155 +02:00 [DBG] Could not find a value in the request with name 'SortDescending' for binding property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.SortDescending' of type 'System.Boolean'.
+2026-12-12 15:05:54.160 +02:00 [DBG] Done attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.SortDescending' of type 'System.Boolean'.
+2026-12-12 15:05:54.163 +02:00 [DBG] Done attempting to bind parameter 'parameters' of type 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters'.
+2026-12-12 15:05:54.165 +02:00 [DBG] Done attempting to bind parameter 'parameters' of type 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters'.
+2026-12-12 15:05:54.167 +02:00 [DBG] Attempting to validate the bound parameter 'parameters' of type 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters' ...
+2026-12-12 15:05:54.175 +02:00 [DBG] Done attempting to validate the bound parameter 'parameters' of type 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters'.
+2026-12-12 15:05:54.177 +02:00 [DBG] Attempting to bind parameter 'cancellationToken' of type 'System.Threading.CancellationToken' ...
+2026-12-12 15:05:54.180 +02:00 [DBG] Done attempting to bind parameter 'cancellationToken' of type 'System.Threading.CancellationToken'.
+2026-12-12 15:05:54.182 +02:00 [DBG] Attempting to validate the bound parameter 'cancellationToken' of type 'System.Threading.CancellationToken' ...
+2026-12-12 15:05:54.184 +02:00 [DBG] Done attempting to validate the bound parameter 'cancellationToken' of type 'System.Threading.CancellationToken'.
+2026-12-12 15:05:54.193 +02:00 [INF] Executing action method QueueFlow.Features.Providers.Controllers.ProvidersController.GetAll (QueueFlow) - Validation state: "Valid"
+2026-12-12 15:05:55.215 +02:00 [DBG] Entity Framework Core 11.0.1 initialized 'QueueFlowDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer:11.0.1' with options: EngineType=SqlServer 
+2026-12-12 15:05:55.265 +02:00 [DBG] Compiling query expression: 
+'DbSet<Provider>()
+    .AsNoTracking()
+    .Count()'
+2026-12-12 15:05:55.577 +02:00 [DBG] Generated query execution expression: 
+'queryContext => ShapedQueryCompilingExpressionVisitor.SingleAsync<int>(
+    asyncEnumerable: SingleQueryingEnumerable.Create<int>(
+        relationalQueryContext: (RelationalQueryContext)queryContext, 
+        relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+            Projection Mapping:
+                EmptyProjectionMember -> 0
+            SELECT COUNT(*)
+            FROM Providers AS p) | Resolver: c => new RelationalCommandCache(
+            c.Dependencies.MemoryCache, 
+            c.RelationalDependencies.QuerySqlGeneratorFactory, 
+            c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+            Projection Mapping:
+                EmptyProjectionMember -> 0
+            SELECT COUNT(*)
+            FROM Providers AS p, 
+            False, 
+            MultipleParameters
+        )].GetRelationalCommandTemplate(parameters), 
+        readerColumns: null, 
+        shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+        {
+            int? value1;
+            value1 = dataReader.IsDBNull(0) ? default(int?) : (int?)dataReader.GetInt32(0);
+            return (int)value1;
+        }, 
+        contextType: QueueFlow.Data.QueueFlowDbContext, 
+        standAloneStateManager: False, 
+        detailedErrorsEnabled: False, 
+        threadSafetyChecksEnabled: True), 
+    cancellationToken: queryContext.CancellationToken)'
+2026-12-12 15:05:55.620 +02:00 [DBG] Creating DbConnection.
+2026-12-12 15:05:55.651 +02:00 [DBG] Created DbConnection. (29ms).
+2026-12-12 15:05:55.658 +02:00 [DBG] Opening connection to database 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:05:55.847 +02:00 [DBG] Opened connection to database 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:05:55.853 +02:00 [DBG] Creating DbCommand for 'ExecuteReader'.
+2026-12-12 15:05:55.863 +02:00 [DBG] Created DbCommand for 'ExecuteReader' (5ms).
+2026-12-12 15:05:55.868 +02:00 [DBG] Initialized DbCommand for 'ExecuteReader' (15ms).
+2026-12-12 15:05:55.880 +02:00 [DBG] Executing DbCommand [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Providers] AS [p]
+2026-12-12 15:05:55.937 +02:00 [INF] Executed DbCommand (59ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Providers] AS [p]
+2026-12-12 15:05:55.970 +02:00 [DBG] Closing data reader to 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:05:55.980 +02:00 [DBG] A data reader for 'QueueFlowDb' on server '.\SQLEXPRESS' is being disposed after spending 31ms reading results.
+2026-12-12 15:05:55.987 +02:00 [DBG] Closing connection to database 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:05:55.999 +02:00 [DBG] Closed connection to database 'QueueFlowDb' on server '.\SQLEXPRESS' (11ms).
+2026-12-12 15:05:56.024 +02:00 [DBG] Compiling query expression: 
+'DbSet<Provider>()
+    .AsNoTracking()
+    .OrderByDescending(p => p.CreatedAt)
+    .ThenBy(p => p.Id)
+    .Skip(@p)
+    .Take(@p1)
+    .Select(p => new ProviderResponse{ 
+        Id = p.Id, 
+        Name = p.Name, 
+        Description = p.Description, 
+        PhoneNumber = p.PhoneNumber, 
+        Address = p.Address, 
+        CreatedAt = p.CreatedAt 
+    }
+    )'
+2026-12-12 15:05:56.073 +02:00 [DBG] Generated query execution expression: 
+'queryContext => SingleQueryingEnumerable.Create<ProviderResponse>(
+    relationalQueryContext: (RelationalQueryContext)queryContext, 
+    relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+        Projection Mapping:
+            Id -> 0
+            Name -> 1
+            Description -> 2
+            PhoneNumber -> 3
+            Address -> 4
+            CreatedAt -> 5
+        SELECT p.Id, p.Name, p.Description, p.PhoneNumber, p.Address, p.CreatedAt
+        FROM Providers AS p
+        ORDER BY p.CreatedAt DESC, p.Id ASC
+        OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY) | Resolver: c => new RelationalCommandCache(
+        c.Dependencies.MemoryCache, 
+        c.RelationalDependencies.QuerySqlGeneratorFactory, 
+        c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+        Projection Mapping:
+            Id -> 0
+            Name -> 1
+            Description -> 2
+            PhoneNumber -> 3
+            Address -> 4
+            CreatedAt -> 5
+        SELECT p.Id, p.Name, p.Description, p.PhoneNumber, p.Address, p.CreatedAt
+        FROM Providers AS p
+        ORDER BY p.CreatedAt DESC, p.Id ASC
+        OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY, 
+        False, 
+        MultipleParameters
+    )].GetRelationalCommandTemplate(parameters), 
+    readerColumns: null, 
+    shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+    {
+        Guid? value1;
+        string value2;
+        string value3;
+        string value4;
+        string value5;
+        DateTime? value6;
+        value1 = (Guid?)dataReader.GetGuid(0);
+        value2 = dataReader.GetString(1);
+        value3 = dataReader.GetString(2);
+        value4 = dataReader.GetString(3);
+        value5 = dataReader.GetString(4);
+        value6 = (DateTime?)dataReader.GetDateTime(5);
+        return new ProviderResponse{ 
+            Id = (Guid)value1, 
+            Name = value2, 
+            Description = value3, 
+            PhoneNumber = value4, 
+            Address = value5, 
+            CreatedAt = (DateTime)value6 
+        }
+        ;
+    }, 
+    contextType: QueueFlow.Data.QueueFlowDbContext, 
+    standAloneStateManager: False, 
+    detailedErrorsEnabled: False, 
+    threadSafetyChecksEnabled: True)'
+2026-12-12 15:05:56.091 +02:00 [DBG] Opening connection to database 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:05:56.096 +02:00 [DBG] Opened connection to database 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:05:56.099 +02:00 [DBG] Creating DbCommand for 'ExecuteReader'.
+2026-12-12 15:05:56.101 +02:00 [DBG] Created DbCommand for 'ExecuteReader' (1ms).
+2026-12-12 15:05:56.108 +02:00 [DBG] Initialized DbCommand for 'ExecuteReader' (8ms).
+2026-12-12 15:05:56.114 +02:00 [DBG] Executing DbCommand [Parameters=[@p='?' (DbType = Int32), @p1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [p].[Id], [p].[Name], [p].[Description], [p].[PhoneNumber], [p].[Address], [p].[CreatedAt]
+FROM [Providers] AS [p]
+ORDER BY [p].[CreatedAt] DESC, [p].[Id]
+OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY
+2026-12-12 15:05:56.135 +02:00 [INF] Executed DbCommand (25ms) [Parameters=[@p='?' (DbType = Int32), @p1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [p].[Id], [p].[Name], [p].[Description], [p].[PhoneNumber], [p].[Address], [p].[CreatedAt]
+FROM [Providers] AS [p]
+ORDER BY [p].[CreatedAt] DESC, [p].[Id]
+OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY
+2026-12-12 15:05:56.145 +02:00 [DBG] Closing data reader to 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:05:56.148 +02:00 [DBG] A data reader for 'QueueFlowDb' on server '.\SQLEXPRESS' is being disposed after spending 9ms reading results.
+2026-12-12 15:05:56.151 +02:00 [DBG] Closing connection to database 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:05:56.154 +02:00 [DBG] Closed connection to database 'QueueFlowDb' on server '.\SQLEXPRESS' (3ms).
+2026-12-12 15:05:56.157 +02:00 [DBG] Retrieved providers. Page: 1, PageSize: 3, TotalCount: 6
+2026-12-12 15:05:56.165 +02:00 [INF] Executed action method QueueFlow.Features.Providers.Controllers.ProvidersController.GetAll (QueueFlow), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 1965.8436ms.
+2026-12-12 15:05:56.176 +02:00 [DBG] List of registered output formatters, in the following order: ["Microsoft.AspNetCore.Mvc.Formatters.HttpNoContentOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.StringOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.StreamOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonOutputFormatter"]
+2026-12-12 15:05:56.186 +02:00 [DBG] Attempting to select an output formatter based on Accept header '["text/plain","application/json","text/json"]'.
+2026-12-12 15:05:56.191 +02:00 [DBG] Selected output formatter 'Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonOutputFormatter' and content type 'application/json' to write the response.
+2026-12-12 15:05:56.193 +02:00 [INF] Executing OkObjectResult, writing value of type 'QueueFlow.Features.Providers.DTOs.PagedResponse`1[[QueueFlow.Features.Providers.DTOs.ProviderResponse, QueueFlow, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-12 15:05:56.235 +02:00 [INF] Executed action QueueFlow.Features.Providers.Controllers.ProvidersController.GetAll (QueueFlow) in 2288.9014ms
+2026-12-12 15:05:56.238 +02:00 [INF] Executed endpoint 'QueueFlow.Features.Providers.Controllers.ProvidersController.GetAll (QueueFlow)'
+2026-12-12 15:05:56.244 +02:00 [INF] HTTP GET /api/Providers responded 200 in 2361.1103 ms
+2026-12-12 15:05:56.251 +02:00 [DBG] Connection id "0HNQOA2JL6VRT" completed keep alive response.
+2026-12-12 15:05:56.258 +02:00 [DBG] 'QueueFlowDbContext' disposed.
+2026-12-12 15:05:56.266 +02:00 [DBG] Disposing connection to database 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:05:56.270 +02:00 [DBG] Disposed connection to database '' on server '' (3ms).
+2026-12-12 15:05:56.273 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5133/api/Providers?PageNumber=1&PageSize=3 - 200 null application/json; charset=utf-8 2465.904ms
+2026-12-12 15:06:36.098 +02:00 [INF] Application is shutting down...
+2026-12-12 15:06:36.100 +02:00 [DBG] Hosting stopping
+2026-12-12 15:06:36.104 +02:00 [DBG] Connection id "0HNQOA2JL6VRT" disconnecting.
+2026-12-12 15:06:36.106 +02:00 [DBG] Connection id "0HNQOA2JL6VRT" stopped.
+2026-12-12 15:06:36.107 +02:00 [DBG] Connection id "0HNQOA2JL6VRT" sending FIN because: "The Socket transport's send loop completed gracefully."
+2026-12-12 15:06:36.111 +02:00 [DBG] Hosting stopped
+2026-12-12 15:07:13.134 +02:00 [DBG] Registered model binder providers, in the following order: ["Microsoft.AspNetCore.Mvc.ModelBinding.Binders.BinderTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ServicesModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.BodyModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.HeaderModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FloatingPointTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.EnumTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.DateTimeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.SimpleTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.TryParseModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.CancellationTokenModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ByteArrayModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FormFileModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FormCollectionModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.KeyValuePairModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.DictionaryModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ArrayModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.CollectionModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ComplexObjectModelBinderProvider"]
+2026-12-12 15:07:13.211 +02:00 [DBG] Hosting starting
+2026-12-12 15:07:13.244 +02:00 [DBG] Middleware configuration started with options: {AllowedHosts = *, AllowEmptyHosts = True, IncludeFailureMessage = True}
+2026-12-12 15:07:13.247 +02:00 [DBG] Wildcard detected, all requests with hosts will be allowed.
+2026-12-12 15:07:13.263 +02:00 [INF] Now listening on: http://localhost:5133
+2026-12-12 15:07:13.264 +02:00 [DBG] Loaded hosting startup assembly QueueFlow
+2026-12-12 15:07:13.266 +02:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-12 15:07:13.267 +02:00 [INF] Hosting environment: Development
+2026-12-12 15:07:13.268 +02:00 [INF] Content root path: C:\CS\dotnet_projects\QueueFlow\QueueFlow
+2026-12-12 15:07:13.269 +02:00 [DBG] Hosting started
+2026-12-12 15:07:16.523 +02:00 [DBG] Connection id "0HNQOA3CAA8PU" accepted.
+2026-12-12 15:07:16.525 +02:00 [DBG] Connection id "0HNQOA3CAA8PU" started.
+2026-12-12 15:07:16.560 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5133/api/Providers?PageNumber=1&PageSize=3 - null null
+2026-12-12 15:07:16.594 +02:00 [DBG] 1 candidate(s) found for the request path '/api/Providers'
+2026-12-12 15:07:16.601 +02:00 [DBG] Endpoint 'QueueFlow.Features.Providers.Controllers.ProvidersController.GetAll (QueueFlow)' with route pattern 'api/Providers' is valid for the request path '/api/Providers'
+2026-12-12 15:07:16.604 +02:00 [DBG] Request matched endpoint 'QueueFlow.Features.Providers.Controllers.ProvidersController.GetAll (QueueFlow)'
+2026-12-12 15:07:16.618 +02:00 [INF] Executing endpoint 'QueueFlow.Features.Providers.Controllers.ProvidersController.GetAll (QueueFlow)'
+2026-12-12 15:07:16.654 +02:00 [INF] Route matched with {action = "GetAll", controller = "Providers"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[QueueFlow.Features.Providers.DTOs.PagedResponse`1[QueueFlow.Features.Providers.DTOs.ProviderResponse]]] GetAll(QueueFlow.Features.Providers.DTOs.ProviderQueryParameters, System.Threading.CancellationToken) on controller QueueFlow.Features.Providers.Controllers.ProvidersController (QueueFlow).
+2026-12-12 15:07:16.662 +02:00 [DBG] Execution plan of authorization filters (in the following order): ["None"]
+2026-12-12 15:07:16.665 +02:00 [DBG] Execution plan of resource filters (in the following order): ["None"]
+2026-12-12 15:07:16.668 +02:00 [DBG] Execution plan of action filters (in the following order): ["Microsoft.AspNetCore.Mvc.ModelBinding.UnsupportedContentTypeFilter (Order: -3000)","Microsoft.AspNetCore.Mvc.Infrastructure.ModelStateInvalidFilter (Order: -2000)"]
+2026-12-12 15:07:16.671 +02:00 [DBG] Execution plan of exception filters (in the following order): ["None"]
+2026-12-12 15:07:16.675 +02:00 [DBG] Execution plan of result filters (in the following order): ["Microsoft.AspNetCore.Mvc.Infrastructure.ClientErrorResultFilter (Order: -2000)"]
+2026-12-12 15:07:16.680 +02:00 [DBG] Executing controller factory for controller QueueFlow.Features.Providers.Controllers.ProvidersController (QueueFlow)
+2026-12-12 15:07:16.796 +02:00 [DBG] An 'IServiceProvider' was created for internal use by Entity Framework.
+2026-12-12 15:07:16.810 +02:00 [DBG] Executed controller factory for controller QueueFlow.Features.Providers.Controllers.ProvidersController (QueueFlow)
+2026-12-12 15:07:16.819 +02:00 [DBG] Attempting to bind parameter 'parameters' of type 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters' ...
+2026-12-12 15:07:16.823 +02:00 [DBG] Attempting to bind parameter 'parameters' of type 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters' using the name '' in request data ...
+2026-12-12 15:07:16.828 +02:00 [DBG] Attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.PageNumber' of type 'System.Int32' using the name 'PageNumber' in request data ...
+2026-12-12 15:07:16.833 +02:00 [DBG] Done attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.PageNumber' of type 'System.Int32'.
+2026-12-12 15:07:16.836 +02:00 [DBG] Attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.PageSize' of type 'System.Int32' using the name 'PageSize' in request data ...
+2026-12-12 15:07:16.839 +02:00 [DBG] Done attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.PageSize' of type 'System.Int32'.
+2026-12-12 15:07:16.842 +02:00 [DBG] Attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.Search' of type 'System.String' using the name 'Search' in request data ...
+2026-12-12 15:07:16.846 +02:00 [DBG] Could not find a value in the request with name 'Search' for binding property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.Search' of type 'System.String'.
+2026-12-12 15:07:16.849 +02:00 [DBG] Done attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.Search' of type 'System.String'.
+2026-12-12 15:07:16.852 +02:00 [DBG] Attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.IsActive' of type 'System.Nullable`1[System.Boolean]' using the name 'IsActive' in request data ...
+2026-12-12 15:07:16.855 +02:00 [DBG] Could not find a value in the request with name 'IsActive' for binding property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.IsActive' of type 'System.Nullable`1[System.Boolean]'.
+2026-12-12 15:07:16.858 +02:00 [DBG] Done attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.IsActive' of type 'System.Nullable`1[System.Boolean]'.
+2026-12-12 15:07:16.860 +02:00 [DBG] Attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.SortBy' of type 'System.String' using the name 'SortBy' in request data ...
+2026-12-12 15:07:16.863 +02:00 [DBG] Could not find a value in the request with name 'SortBy' for binding property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.SortBy' of type 'System.String'.
+2026-12-12 15:07:16.866 +02:00 [DBG] Done attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.SortBy' of type 'System.String'.
+2026-12-12 15:07:16.869 +02:00 [DBG] Attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.SortDescending' of type 'System.Boolean' using the name 'SortDescending' in request data ...
+2026-12-12 15:07:16.872 +02:00 [DBG] Could not find a value in the request with name 'SortDescending' for binding property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.SortDescending' of type 'System.Boolean'.
+2026-12-12 15:07:16.875 +02:00 [DBG] Done attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.SortDescending' of type 'System.Boolean'.
+2026-12-12 15:07:16.878 +02:00 [DBG] Done attempting to bind parameter 'parameters' of type 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters'.
+2026-12-12 15:07:16.880 +02:00 [DBG] Done attempting to bind parameter 'parameters' of type 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters'.
+2026-12-12 15:07:16.883 +02:00 [DBG] Attempting to validate the bound parameter 'parameters' of type 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters' ...
+2026-12-12 15:07:16.890 +02:00 [DBG] Done attempting to validate the bound parameter 'parameters' of type 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters'.
+2026-12-12 15:07:16.892 +02:00 [DBG] Attempting to bind parameter 'cancellationToken' of type 'System.Threading.CancellationToken' ...
+2026-12-12 15:07:16.895 +02:00 [DBG] Done attempting to bind parameter 'cancellationToken' of type 'System.Threading.CancellationToken'.
+2026-12-12 15:07:16.897 +02:00 [DBG] Attempting to validate the bound parameter 'cancellationToken' of type 'System.Threading.CancellationToken' ...
+2026-12-12 15:07:16.900 +02:00 [DBG] Done attempting to validate the bound parameter 'cancellationToken' of type 'System.Threading.CancellationToken'.
+2026-12-12 15:07:16.907 +02:00 [INF] Executing action method QueueFlow.Features.Providers.Controllers.ProvidersController.GetAll (QueueFlow) - Validation state: "Valid"
+2026-12-12 15:07:17.907 +02:00 [DBG] Entity Framework Core 11.0.1 initialized 'QueueFlowDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer:11.0.1' with options: EngineType=SqlServer 
+2026-12-12 15:07:17.952 +02:00 [DBG] Compiling query expression: 
+'DbSet<Provider>()
+    .AsNoTracking()
+    .Count()'
+2026-12-12 15:07:18.273 +02:00 [DBG] Generated query execution expression: 
+'queryContext => ShapedQueryCompilingExpressionVisitor.SingleAsync<int>(
+    asyncEnumerable: SingleQueryingEnumerable.Create<int>(
+        relationalQueryContext: (RelationalQueryContext)queryContext, 
+        relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+            Projection Mapping:
+                EmptyProjectionMember -> 0
+            SELECT COUNT(*)
+            FROM Providers AS p) | Resolver: c => new RelationalCommandCache(
+            c.Dependencies.MemoryCache, 
+            c.RelationalDependencies.QuerySqlGeneratorFactory, 
+            c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+            Projection Mapping:
+                EmptyProjectionMember -> 0
+            SELECT COUNT(*)
+            FROM Providers AS p, 
+            False, 
+            MultipleParameters
+        )].GetRelationalCommandTemplate(parameters), 
+        readerColumns: null, 
+        shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+        {
+            int? value1;
+            value1 = dataReader.IsDBNull(0) ? default(int?) : (int?)dataReader.GetInt32(0);
+            return (int)value1;
+        }, 
+        contextType: QueueFlow.Data.QueueFlowDbContext, 
+        standAloneStateManager: False, 
+        detailedErrorsEnabled: False, 
+        threadSafetyChecksEnabled: True), 
+    cancellationToken: queryContext.CancellationToken)'
+2026-12-12 15:07:18.319 +02:00 [DBG] Creating DbConnection.
+2026-12-12 15:07:18.346 +02:00 [DBG] Created DbConnection. (24ms).
+2026-12-12 15:07:18.351 +02:00 [DBG] Opening connection to database 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:07:18.508 +02:00 [DBG] Opened connection to database 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:07:18.514 +02:00 [DBG] Creating DbCommand for 'ExecuteReader'.
+2026-12-12 15:07:18.521 +02:00 [DBG] Created DbCommand for 'ExecuteReader' (4ms).
+2026-12-12 15:07:18.525 +02:00 [DBG] Initialized DbCommand for 'ExecuteReader' (11ms).
+2026-12-12 15:07:18.534 +02:00 [DBG] Executing DbCommand [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Providers] AS [p]
+2026-12-12 15:07:18.597 +02:00 [INF] Executed DbCommand (66ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Providers] AS [p]
+2026-12-12 15:07:18.619 +02:00 [DBG] Closing data reader to 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:07:18.627 +02:00 [DBG] A data reader for 'QueueFlowDb' on server '.\SQLEXPRESS' is being disposed after spending 21ms reading results.
+2026-12-12 15:07:18.633 +02:00 [DBG] Closing connection to database 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:07:18.641 +02:00 [DBG] Closed connection to database 'QueueFlowDb' on server '.\SQLEXPRESS' (8ms).
+2026-12-12 15:07:18.660 +02:00 [DBG] Compiling query expression: 
+'DbSet<Provider>()
+    .AsNoTracking()
+    .OrderByDescending(p => p.CreatedAt)
+    .ThenBy(p => p.Id)
+    .Skip(@p)
+    .Take(@p1)
+    .Select(p => new ProviderResponse{ 
+        Id = p.Id, 
+        Name = p.Name, 
+        Description = p.Description, 
+        PhoneNumber = p.PhoneNumber, 
+        Address = p.Address, 
+        CreatedAt = p.CreatedAt 
+    }
+    )'
+2026-12-12 15:07:18.694 +02:00 [DBG] Generated query execution expression: 
+'queryContext => SingleQueryingEnumerable.Create<ProviderResponse>(
+    relationalQueryContext: (RelationalQueryContext)queryContext, 
+    relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+        Projection Mapping:
+            Id -> 0
+            Name -> 1
+            Description -> 2
+            PhoneNumber -> 3
+            Address -> 4
+            CreatedAt -> 5
+        SELECT p.Id, p.Name, p.Description, p.PhoneNumber, p.Address, p.CreatedAt
+        FROM Providers AS p
+        ORDER BY p.CreatedAt DESC, p.Id ASC
+        OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY) | Resolver: c => new RelationalCommandCache(
+        c.Dependencies.MemoryCache, 
+        c.RelationalDependencies.QuerySqlGeneratorFactory, 
+        c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+        Projection Mapping:
+            Id -> 0
+            Name -> 1
+            Description -> 2
+            PhoneNumber -> 3
+            Address -> 4
+            CreatedAt -> 5
+        SELECT p.Id, p.Name, p.Description, p.PhoneNumber, p.Address, p.CreatedAt
+        FROM Providers AS p
+        ORDER BY p.CreatedAt DESC, p.Id ASC
+        OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY, 
+        False, 
+        MultipleParameters
+    )].GetRelationalCommandTemplate(parameters), 
+    readerColumns: null, 
+    shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+    {
+        Guid? value1;
+        string value2;
+        string value3;
+        string value4;
+        string value5;
+        DateTime? value6;
+        value1 = (Guid?)dataReader.GetGuid(0);
+        value2 = dataReader.GetString(1);
+        value3 = dataReader.GetString(2);
+        value4 = dataReader.GetString(3);
+        value5 = dataReader.GetString(4);
+        value6 = (DateTime?)dataReader.GetDateTime(5);
+        return new ProviderResponse{ 
+            Id = (Guid)value1, 
+            Name = value2, 
+            Description = value3, 
+            PhoneNumber = value4, 
+            Address = value5, 
+            CreatedAt = (DateTime)value6 
+        }
+        ;
+    }, 
+    contextType: QueueFlow.Data.QueueFlowDbContext, 
+    standAloneStateManager: False, 
+    detailedErrorsEnabled: False, 
+    threadSafetyChecksEnabled: True)'
+2026-12-12 15:07:18.710 +02:00 [DBG] Opening connection to database 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:07:18.713 +02:00 [DBG] Opened connection to database 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:07:18.715 +02:00 [DBG] Creating DbCommand for 'ExecuteReader'.
+2026-12-12 15:07:18.716 +02:00 [DBG] Created DbCommand for 'ExecuteReader' (1ms).
+2026-12-12 15:07:18.721 +02:00 [DBG] Initialized DbCommand for 'ExecuteReader' (6ms).
+2026-12-12 15:07:18.727 +02:00 [DBG] Executing DbCommand [Parameters=[@p='?' (DbType = Int32), @p1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [p].[Id], [p].[Name], [p].[Description], [p].[PhoneNumber], [p].[Address], [p].[CreatedAt]
+FROM [Providers] AS [p]
+ORDER BY [p].[CreatedAt] DESC, [p].[Id]
+OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY
+2026-12-12 15:07:18.747 +02:00 [INF] Executed DbCommand (24ms) [Parameters=[@p='?' (DbType = Int32), @p1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [p].[Id], [p].[Name], [p].[Description], [p].[PhoneNumber], [p].[Address], [p].[CreatedAt]
+FROM [Providers] AS [p]
+ORDER BY [p].[CreatedAt] DESC, [p].[Id]
+OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY
+2026-12-12 15:07:18.759 +02:00 [DBG] Closing data reader to 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:07:18.762 +02:00 [DBG] A data reader for 'QueueFlowDb' on server '.\SQLEXPRESS' is being disposed after spending 11ms reading results.
+2026-12-12 15:07:18.765 +02:00 [DBG] Closing connection to database 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:07:18.768 +02:00 [DBG] Closed connection to database 'QueueFlowDb' on server '.\SQLEXPRESS' (2ms).
+2026-12-12 15:07:18.770 +02:00 [DBG] Retrieved providers. Page: 1, PageSize: 3, TotalCount: 6
+2026-12-12 15:07:18.777 +02:00 [INF] Executed action method QueueFlow.Features.Providers.Controllers.ProvidersController.GetAll (QueueFlow), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 1863.9773ms.
+2026-12-12 15:07:18.785 +02:00 [DBG] List of registered output formatters, in the following order: ["Microsoft.AspNetCore.Mvc.Formatters.HttpNoContentOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.StringOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.StreamOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonOutputFormatter"]
+2026-12-12 15:07:18.793 +02:00 [DBG] Attempting to select an output formatter based on Accept header '["text/plain","application/json","text/json"]'.
+2026-12-12 15:07:18.797 +02:00 [DBG] Selected output formatter 'Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonOutputFormatter' and content type 'application/json' to write the response.
+2026-12-12 15:07:18.799 +02:00 [INF] Executing OkObjectResult, writing value of type 'QueueFlow.Features.Providers.DTOs.PagedResponse`1[[QueueFlow.Features.Providers.DTOs.ProviderResponse, QueueFlow, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-12 15:07:18.829 +02:00 [INF] Executed action QueueFlow.Features.Providers.Controllers.ProvidersController.GetAll (QueueFlow) in 2147.7645ms
+2026-12-12 15:07:18.831 +02:00 [INF] Executed endpoint 'QueueFlow.Features.Providers.Controllers.ProvidersController.GetAll (QueueFlow)'
+2026-12-12 15:07:18.836 +02:00 [INF] HTTP GET /api/Providers responded 200 in 2216.7227 ms
+2026-12-12 15:07:18.841 +02:00 [DBG] Connection id "0HNQOA3CAA8PU" completed keep alive response.
+2026-12-12 15:07:18.845 +02:00 [DBG] 'QueueFlowDbContext' disposed.
+2026-12-12 15:07:18.852 +02:00 [DBG] Disposing connection to database 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:07:18.856 +02:00 [DBG] Disposed connection to database '' on server '' (4ms).
+2026-12-12 15:07:18.860 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5133/api/Providers?PageNumber=1&PageSize=3 - 200 null application/json; charset=utf-8 2311.4656ms
+2026-12-12 15:07:30.099 +02:00 [INF] Application is shutting down...
+2026-12-12 15:07:30.102 +02:00 [DBG] Hosting stopping
+2026-12-12 15:07:30.108 +02:00 [DBG] Connection id "0HNQOA3CAA8PU" disconnecting.
+2026-12-12 15:07:30.111 +02:00 [DBG] Connection id "0HNQOA3CAA8PU" stopped.
+2026-12-12 15:07:30.113 +02:00 [DBG] Connection id "0HNQOA3CAA8PU" sending FIN because: "The Socket transport's send loop completed gracefully."
+2026-12-12 15:07:30.117 +02:00 [DBG] Hosting stopped
+2026-12-12 15:07:34.425 +02:00 [DBG] Registered model binder providers, in the following order: ["Microsoft.AspNetCore.Mvc.ModelBinding.Binders.BinderTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ServicesModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.BodyModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.HeaderModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FloatingPointTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.EnumTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.DateTimeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.SimpleTypeModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.TryParseModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.CancellationTokenModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ByteArrayModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FormFileModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FormCollectionModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.KeyValuePairModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.DictionaryModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ArrayModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.CollectionModelBinderProvider","Microsoft.AspNetCore.Mvc.ModelBinding.Binders.ComplexObjectModelBinderProvider"]
+2026-12-12 15:07:34.504 +02:00 [DBG] Hosting starting
+2026-12-12 15:07:34.537 +02:00 [DBG] Middleware configuration started with options: {AllowedHosts = *, AllowEmptyHosts = True, IncludeFailureMessage = True}
+2026-12-12 15:07:34.540 +02:00 [DBG] Wildcard detected, all requests with hosts will be allowed.
+2026-12-12 15:07:34.556 +02:00 [INF] Now listening on: http://localhost:5133
+2026-12-12 15:07:34.558 +02:00 [DBG] Loaded hosting startup assembly QueueFlow
+2026-12-12 15:07:34.559 +02:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-12 15:07:34.560 +02:00 [INF] Hosting environment: Development
+2026-12-12 15:07:34.561 +02:00 [INF] Content root path: C:\CS\dotnet_projects\QueueFlow\QueueFlow
+2026-12-12 15:07:34.562 +02:00 [DBG] Hosting started
+2026-12-12 15:07:45.800 +02:00 [DBG] Connection id "0HNQOA3L1H0HA" accepted.
+2026-12-12 15:07:45.803 +02:00 [DBG] Connection id "0HNQOA3L1H0HA" started.
+2026-12-12 15:07:45.836 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5133/api/Providers?PageNumber=1&PageSize=3 - null null
+2026-12-12 15:07:45.866 +02:00 [DBG] 1 candidate(s) found for the request path '/api/Providers'
+2026-12-12 15:07:45.873 +02:00 [DBG] Endpoint 'QueueFlow.Features.Providers.Controllers.ProvidersController.GetAll (QueueFlow)' with route pattern 'api/Providers' is valid for the request path '/api/Providers'
+2026-12-12 15:07:45.876 +02:00 [DBG] Request matched endpoint 'QueueFlow.Features.Providers.Controllers.ProvidersController.GetAll (QueueFlow)'
+2026-12-12 15:07:45.888 +02:00 [INF] Executing endpoint 'QueueFlow.Features.Providers.Controllers.ProvidersController.GetAll (QueueFlow)'
+2026-12-12 15:07:45.925 +02:00 [INF] Route matched with {action = "GetAll", controller = "Providers"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[QueueFlow.Features.Providers.DTOs.PagedResponse`1[QueueFlow.Features.Providers.DTOs.ProviderResponse]]] GetAll(QueueFlow.Features.Providers.DTOs.ProviderQueryParameters, System.Threading.CancellationToken) on controller QueueFlow.Features.Providers.Controllers.ProvidersController (QueueFlow).
+2026-12-12 15:07:45.932 +02:00 [DBG] Execution plan of authorization filters (in the following order): ["None"]
+2026-12-12 15:07:45.937 +02:00 [DBG] Execution plan of resource filters (in the following order): ["None"]
+2026-12-12 15:07:45.940 +02:00 [DBG] Execution plan of action filters (in the following order): ["Microsoft.AspNetCore.Mvc.ModelBinding.UnsupportedContentTypeFilter (Order: -3000)","Microsoft.AspNetCore.Mvc.Infrastructure.ModelStateInvalidFilter (Order: -2000)"]
+2026-12-12 15:07:45.943 +02:00 [DBG] Execution plan of exception filters (in the following order): ["None"]
+2026-12-12 15:07:45.945 +02:00 [DBG] Execution plan of result filters (in the following order): ["Microsoft.AspNetCore.Mvc.Infrastructure.ClientErrorResultFilter (Order: -2000)"]
+2026-12-12 15:07:45.952 +02:00 [DBG] Executing controller factory for controller QueueFlow.Features.Providers.Controllers.ProvidersController (QueueFlow)
+2026-12-12 15:07:46.077 +02:00 [DBG] An 'IServiceProvider' was created for internal use by Entity Framework.
+2026-12-12 15:07:46.095 +02:00 [DBG] Executed controller factory for controller QueueFlow.Features.Providers.Controllers.ProvidersController (QueueFlow)
+2026-12-12 15:07:46.103 +02:00 [DBG] Attempting to bind parameter 'parameters' of type 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters' ...
+2026-12-12 15:07:46.107 +02:00 [DBG] Attempting to bind parameter 'parameters' of type 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters' using the name '' in request data ...
+2026-12-12 15:07:46.113 +02:00 [DBG] Attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.PageNumber' of type 'System.Int32' using the name 'PageNumber' in request data ...
+2026-12-12 15:07:46.117 +02:00 [DBG] Done attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.PageNumber' of type 'System.Int32'.
+2026-12-12 15:07:46.120 +02:00 [DBG] Attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.PageSize' of type 'System.Int32' using the name 'PageSize' in request data ...
+2026-12-12 15:07:46.123 +02:00 [DBG] Done attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.PageSize' of type 'System.Int32'.
+2026-12-12 15:07:46.126 +02:00 [DBG] Attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.Search' of type 'System.String' using the name 'Search' in request data ...
+2026-12-12 15:07:46.131 +02:00 [DBG] Could not find a value in the request with name 'Search' for binding property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.Search' of type 'System.String'.
+2026-12-12 15:07:46.133 +02:00 [DBG] Done attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.Search' of type 'System.String'.
+2026-12-12 15:07:46.136 +02:00 [DBG] Attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.IsActive' of type 'System.Nullable`1[System.Boolean]' using the name 'IsActive' in request data ...
+2026-12-12 15:07:46.139 +02:00 [DBG] Could not find a value in the request with name 'IsActive' for binding property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.IsActive' of type 'System.Nullable`1[System.Boolean]'.
+2026-12-12 15:07:46.143 +02:00 [DBG] Done attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.IsActive' of type 'System.Nullable`1[System.Boolean]'.
+2026-12-12 15:07:46.145 +02:00 [DBG] Attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.SortBy' of type 'System.String' using the name 'SortBy' in request data ...
+2026-12-12 15:07:46.148 +02:00 [DBG] Could not find a value in the request with name 'SortBy' for binding property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.SortBy' of type 'System.String'.
+2026-12-12 15:07:46.151 +02:00 [DBG] Done attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.SortBy' of type 'System.String'.
+2026-12-12 15:07:46.154 +02:00 [DBG] Attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.SortDescending' of type 'System.Boolean' using the name 'SortDescending' in request data ...
+2026-12-12 15:07:46.158 +02:00 [DBG] Could not find a value in the request with name 'SortDescending' for binding property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.SortDescending' of type 'System.Boolean'.
+2026-12-12 15:07:46.161 +02:00 [DBG] Done attempting to bind property 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters.SortDescending' of type 'System.Boolean'.
+2026-12-12 15:07:46.164 +02:00 [DBG] Done attempting to bind parameter 'parameters' of type 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters'.
+2026-12-12 15:07:46.166 +02:00 [DBG] Done attempting to bind parameter 'parameters' of type 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters'.
+2026-12-12 15:07:46.169 +02:00 [DBG] Attempting to validate the bound parameter 'parameters' of type 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters' ...
+2026-12-12 15:07:46.177 +02:00 [DBG] Done attempting to validate the bound parameter 'parameters' of type 'QueueFlow.Features.Providers.DTOs.ProviderQueryParameters'.
+2026-12-12 15:07:46.179 +02:00 [DBG] Attempting to bind parameter 'cancellationToken' of type 'System.Threading.CancellationToken' ...
+2026-12-12 15:07:46.182 +02:00 [DBG] Done attempting to bind parameter 'cancellationToken' of type 'System.Threading.CancellationToken'.
+2026-12-12 15:07:46.184 +02:00 [DBG] Attempting to validate the bound parameter 'cancellationToken' of type 'System.Threading.CancellationToken' ...
+2026-12-12 15:07:46.187 +02:00 [DBG] Done attempting to validate the bound parameter 'cancellationToken' of type 'System.Threading.CancellationToken'.
+2026-12-12 15:07:46.196 +02:00 [INF] Executing action method QueueFlow.Features.Providers.Controllers.ProvidersController.GetAll (QueueFlow) - Validation state: "Valid"
+2026-12-12 15:07:47.256 +02:00 [DBG] Entity Framework Core 11.0.1 initialized 'QueueFlowDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer:11.0.1' with options: EngineType=SqlServer 
+2026-12-12 15:07:47.312 +02:00 [DBG] Compiling query expression: 
+'DbSet<Provider>()
+    .AsNoTracking()
+    .Count()'
+2026-12-12 15:07:47.654 +02:00 [DBG] Generated query execution expression: 
+'queryContext => ShapedQueryCompilingExpressionVisitor.SingleAsync<int>(
+    asyncEnumerable: SingleQueryingEnumerable.Create<int>(
+        relationalQueryContext: (RelationalQueryContext)queryContext, 
+        relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+            Projection Mapping:
+                EmptyProjectionMember -> 0
+            SELECT COUNT(*)
+            FROM Providers AS p) | Resolver: c => new RelationalCommandCache(
+            c.Dependencies.MemoryCache, 
+            c.RelationalDependencies.QuerySqlGeneratorFactory, 
+            c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+            Projection Mapping:
+                EmptyProjectionMember -> 0
+            SELECT COUNT(*)
+            FROM Providers AS p, 
+            False, 
+            MultipleParameters
+        )].GetRelationalCommandTemplate(parameters), 
+        readerColumns: null, 
+        shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+        {
+            int? value1;
+            value1 = dataReader.IsDBNull(0) ? default(int?) : (int?)dataReader.GetInt32(0);
+            return (int)value1;
+        }, 
+        contextType: QueueFlow.Data.QueueFlowDbContext, 
+        standAloneStateManager: False, 
+        detailedErrorsEnabled: False, 
+        threadSafetyChecksEnabled: True), 
+    cancellationToken: queryContext.CancellationToken)'
+2026-12-12 15:07:47.709 +02:00 [DBG] Creating DbConnection.
+2026-12-12 15:07:47.746 +02:00 [DBG] Created DbConnection. (29ms).
+2026-12-12 15:07:47.755 +02:00 [DBG] Opening connection to database 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:07:47.953 +02:00 [DBG] Opened connection to database 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:07:47.960 +02:00 [DBG] Creating DbCommand for 'ExecuteReader'.
+2026-12-12 15:07:47.968 +02:00 [DBG] Created DbCommand for 'ExecuteReader' (5ms).
+2026-12-12 15:07:47.972 +02:00 [DBG] Initialized DbCommand for 'ExecuteReader' (12ms).
+2026-12-12 15:07:47.985 +02:00 [DBG] Executing DbCommand [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Providers] AS [p]
+2026-12-12 15:07:48.045 +02:00 [INF] Executed DbCommand (66ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Providers] AS [p]
+2026-12-12 15:07:48.073 +02:00 [DBG] Closing data reader to 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:07:48.084 +02:00 [DBG] A data reader for 'QueueFlowDb' on server '.\SQLEXPRESS' is being disposed after spending 28ms reading results.
+2026-12-12 15:07:48.091 +02:00 [DBG] Closing connection to database 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:07:48.101 +02:00 [DBG] Closed connection to database 'QueueFlowDb' on server '.\SQLEXPRESS' (10ms).
+2026-12-12 15:07:48.119 +02:00 [DBG] Compiling query expression: 
+'DbSet<Provider>()
+    .AsNoTracking()
+    .OrderByDescending(p => p.CreatedAt)
+    .ThenBy(p => p.Id)
+    .Skip(@p)
+    .Take(@p1)
+    .Select(p => new ProviderResponse{ 
+        Id = p.Id, 
+        Name = p.Name, 
+        Description = p.Description, 
+        PhoneNumber = p.PhoneNumber, 
+        Address = p.Address, 
+        CreatedAt = p.CreatedAt 
+    }
+    )'
+2026-12-12 15:07:48.163 +02:00 [DBG] Generated query execution expression: 
+'queryContext => SingleQueryingEnumerable.Create<ProviderResponse>(
+    relationalQueryContext: (RelationalQueryContext)queryContext, 
+    relationalCommandResolver: parameters => [LIFTABLE Constant: RelationalCommandCache.QueryExpression(
+        Projection Mapping:
+            Id -> 0
+            Name -> 1
+            Description -> 2
+            PhoneNumber -> 3
+            Address -> 4
+            CreatedAt -> 5
+        SELECT p.Id, p.Name, p.Description, p.PhoneNumber, p.Address, p.CreatedAt
+        FROM Providers AS p
+        ORDER BY p.CreatedAt DESC, p.Id ASC
+        OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY) | Resolver: c => new RelationalCommandCache(
+        c.Dependencies.MemoryCache, 
+        c.RelationalDependencies.QuerySqlGeneratorFactory, 
+        c.RelationalDependencies.RelationalParameterBasedSqlProcessorFactory, 
+        Projection Mapping:
+            Id -> 0
+            Name -> 1
+            Description -> 2
+            PhoneNumber -> 3
+            Address -> 4
+            CreatedAt -> 5
+        SELECT p.Id, p.Name, p.Description, p.PhoneNumber, p.Address, p.CreatedAt
+        FROM Providers AS p
+        ORDER BY p.CreatedAt DESC, p.Id ASC
+        OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY, 
+        False, 
+        MultipleParameters
+    )].GetRelationalCommandTemplate(parameters), 
+    readerColumns: null, 
+    shaper: (queryContext, dataReader, resultContext, resultCoordinator) => 
+    {
+        Guid? value1;
+        string value2;
+        string value3;
+        string value4;
+        string value5;
+        DateTime? value6;
+        value1 = (Guid?)dataReader.GetGuid(0);
+        value2 = dataReader.GetString(1);
+        value3 = dataReader.GetString(2);
+        value4 = dataReader.GetString(3);
+        value5 = dataReader.GetString(4);
+        value6 = (DateTime?)dataReader.GetDateTime(5);
+        return new ProviderResponse{ 
+            Id = (Guid)value1, 
+            Name = value2, 
+            Description = value3, 
+            PhoneNumber = value4, 
+            Address = value5, 
+            CreatedAt = (DateTime)value6 
+        }
+        ;
+    }, 
+    contextType: QueueFlow.Data.QueueFlowDbContext, 
+    standAloneStateManager: False, 
+    detailedErrorsEnabled: False, 
+    threadSafetyChecksEnabled: True)'
+2026-12-12 15:07:48.178 +02:00 [DBG] Opening connection to database 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:07:48.182 +02:00 [DBG] Opened connection to database 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:07:48.185 +02:00 [DBG] Creating DbCommand for 'ExecuteReader'.
+2026-12-12 15:07:48.187 +02:00 [DBG] Created DbCommand for 'ExecuteReader' (1ms).
+2026-12-12 15:07:48.194 +02:00 [DBG] Initialized DbCommand for 'ExecuteReader' (8ms).
+2026-12-12 15:07:48.201 +02:00 [DBG] Executing DbCommand [Parameters=[@p='?' (DbType = Int32), @p1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [p].[Id], [p].[Name], [p].[Description], [p].[PhoneNumber], [p].[Address], [p].[CreatedAt]
+FROM [Providers] AS [p]
+ORDER BY [p].[CreatedAt] DESC, [p].[Id]
+OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY
+2026-12-12 15:07:48.228 +02:00 [INF] Executed DbCommand (32ms) [Parameters=[@p='?' (DbType = Int32), @p1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [p].[Id], [p].[Name], [p].[Description], [p].[PhoneNumber], [p].[Address], [p].[CreatedAt]
+FROM [Providers] AS [p]
+ORDER BY [p].[CreatedAt] DESC, [p].[Id]
+OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY
+2026-12-12 15:07:48.238 +02:00 [DBG] Closing data reader to 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:07:48.241 +02:00 [DBG] A data reader for 'QueueFlowDb' on server '.\SQLEXPRESS' is being disposed after spending 8ms reading results.
+2026-12-12 15:07:48.244 +02:00 [DBG] Closing connection to database 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:07:48.246 +02:00 [DBG] Closed connection to database 'QueueFlowDb' on server '.\SQLEXPRESS' (2ms).
+2026-12-12 15:07:48.249 +02:00 [DBG] Retrieved providers. Page: 1, PageSize: 3, TotalCount: 6
+2026-12-12 15:07:48.257 +02:00 [INF] Executed action method QueueFlow.Features.Providers.Controllers.ProvidersController.GetAll (QueueFlow), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 2053.5915ms.
+2026-12-12 15:07:48.269 +02:00 [DBG] List of registered output formatters, in the following order: ["Microsoft.AspNetCore.Mvc.Formatters.HttpNoContentOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.StringOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.StreamOutputFormatter","Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonOutputFormatter"]
+2026-12-12 15:07:48.278 +02:00 [DBG] Attempting to select an output formatter based on Accept header '["text/plain","application/json","text/json"]'.
+2026-12-12 15:07:48.282 +02:00 [DBG] Selected output formatter 'Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonOutputFormatter' and content type 'application/json' to write the response.
+2026-12-12 15:07:48.284 +02:00 [INF] Executing OkObjectResult, writing value of type 'QueueFlow.Features.Providers.DTOs.PagedResponse`1[[QueueFlow.Features.Providers.DTOs.ProviderResponse, QueueFlow, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-12 15:07:48.328 +02:00 [INF] Executed action QueueFlow.Features.Providers.Controllers.ProvidersController.GetAll (QueueFlow) in 2374.02ms
+2026-12-12 15:07:48.330 +02:00 [INF] Executed endpoint 'QueueFlow.Features.Providers.Controllers.ProvidersController.GetAll (QueueFlow)'
+2026-12-12 15:07:48.336 +02:00 [INF] HTTP GET /api/Providers responded 200 in 2446.5819 ms
+2026-12-12 15:07:48.342 +02:00 [DBG] Connection id "0HNQOA3L1H0HA" completed keep alive response.
+2026-12-12 15:07:48.348 +02:00 [DBG] 'QueueFlowDbContext' disposed.
+2026-12-12 15:07:48.355 +02:00 [DBG] Disposing connection to database 'QueueFlowDb' on server '.\SQLEXPRESS'.
+2026-12-12 15:07:48.359 +02:00 [DBG] Disposed connection to database '' on server '' (4ms).
+2026-12-12 15:07:48.363 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5133/api/Providers?PageNumber=1&PageSize=3 - 200 null application/json; charset=utf-8 2537.1205ms
+2026-12-12 15:08:26.461 +02:00 [INF] Application is shutting down...
+2026-12-12 15:08:26.463 +02:00 [DBG] Hosting stopping
+2026-12-12 15:08:26.467 +02:00 [DBG] Connection id "0HNQOA3L1H0HA" disconnecting.
+2026-12-12 15:08:26.469 +02:00 [DBG] Connection id "0HNQOA3L1H0HA" stopped.
+2026-12-12 15:08:26.471 +02:00 [DBG] Connection id "0HNQOA3L1H0HA" sending FIN because: "The Socket transport's send loop completed gracefully."
+2026-12-12 15:08:26.475 +02:00 [DBG] Hosting stopped
