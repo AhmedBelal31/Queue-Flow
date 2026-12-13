@@ -7,9 +7,8 @@ using QueueFlow.Common.Exceptions;
 using QueueFlow.Features.Providers.DTOs;
 using QueueFlow.Features.Providers.Mappings;
 
+
 namespace QueueFlow.Features.Providers.Services;
-
-
 
 
 
@@ -21,6 +20,11 @@ public class ProviderService(
         CreateProviderRequest request,
         CancellationToken cancellationToken = default)
     {
+        await EnsurePhoneNumberIsAvailableAsync(
+            request.PhoneNumber,
+            null,
+            cancellationToken);
+
         var provider = new Provider
         {
             Name = request.Name,
@@ -31,7 +35,8 @@ public class ProviderService(
             CreatedAt = DateTime.UtcNow
         };
 
-        await context.Providers.AddAsync(provider, cancellationToken);
+        context.Providers.Add(provider);
+
         await context.SaveChangesAsync(cancellationToken);
 
         logger.LogInformation(
@@ -40,7 +45,7 @@ public class ProviderService(
 
         return provider.ToResponse();
     }
-
+  
     public async Task<PagedResponse<ProviderResponse>> GetAllAsync(
         ProviderQueryParameters parameters,
         CancellationToken cancellationToken = default)
@@ -105,21 +110,20 @@ public class ProviderService(
 
         return provider.ToResponse();
     }
+
     public async Task<ProviderResponse> UpdateAsync(
         Guid id,
         UpdateProviderRequest request,
         CancellationToken cancellationToken = default)
     {
-        var provider = await context.Providers
-            .FirstOrDefaultAsync(
-                p => p.Id == id,
-                cancellationToken);
+        var provider = await GetProviderOrThrowAsync(
+            id,
+            cancellationToken);
 
-        if (provider is null)
-        {
-            throw new NotFoundException(
-                $"Provider with ID '{id}' was not found.");
-        }
+        await EnsurePhoneNumberIsAvailableAsync(
+            request.PhoneNumber,
+            id,
+            cancellationToken);
 
         provider.Name = request.Name;
         provider.Description = request.Description;
@@ -139,16 +143,9 @@ public class ProviderService(
         Guid id,
         CancellationToken cancellationToken = default)
     {
-        var provider = await context.Providers
-            .FirstOrDefaultAsync(
-                p => p.Id == id,
-                cancellationToken);
-
-        if (provider is null)
-        {
-            throw new NotFoundException(
-                $"Provider with ID '{id}' was not found.");
-        }
+        var provider = await GetProviderOrThrowAsync(
+            id,
+            cancellationToken);
 
         context.Providers.Remove(provider);
 
@@ -157,5 +154,37 @@ public class ProviderService(
         logger.LogInformation(
             "Provider deleted successfully. ProviderId: {ProviderId}",
             id);
+    }
+
+    private async Task<Provider> GetProviderOrThrowAsync(
+        Guid id,
+        CancellationToken cancellationToken)
+    {
+        var provider = await context.Providers
+            .FirstOrDefaultAsync(
+                p => p.Id == id,
+                cancellationToken);
+
+        return provider ?? throw new NotFoundException(
+            $"Provider with ID '{id}' was not found.");
+    }
+
+    private async Task EnsurePhoneNumberIsAvailableAsync(
+        string phoneNumber,
+        Guid? excludedProviderId,
+        CancellationToken cancellationToken)
+    {
+        var phoneNumberExists = await context.Providers
+            .AnyAsync(
+                x => x.PhoneNumber == phoneNumber
+                     && (excludedProviderId == null ||
+                         x.Id != excludedProviderId),
+                cancellationToken);
+
+        if (phoneNumberExists)
+        {
+            throw new ConflictException(
+                "A provider with this phone number already exists.");
+        }
     }
 }

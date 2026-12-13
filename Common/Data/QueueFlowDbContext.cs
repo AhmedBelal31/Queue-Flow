@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using QueueFlow.Common.Database;
 using QueueFlow.Features.Providers;
 using QueueFlow.Features.Services;
 using QueueFlow.Features.Customers;
@@ -20,6 +21,46 @@ public class QueueFlowDbContext(DbContextOptions<QueueFlowDbContext> options) : 
 
     public DbSet<Appointment> Appointments => Set<Appointment>();
 
+    
+    public override async Task<int> SaveChangesAsync(
+        bool acceptAllChangesOnSuccess,
+        CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            return await base.SaveChangesAsync(
+                acceptAllChangesOnSuccess,
+                cancellationToken);
+        }
+        catch (DbUpdateException exception)
+        {
+            var mappedException =
+                DatabaseExceptionMapper.TryMap(exception);
+
+            if (mappedException is not null)
+                throw mappedException;
+
+            throw;
+        }
+    }
+
+    public override int SaveChanges(bool acceptAllChangesOnSuccess)
+    {
+        try
+        {
+            return base.SaveChanges(acceptAllChangesOnSuccess);
+        }
+        catch (DbUpdateException exception)
+        {
+            var mappedException =
+                DatabaseExceptionMapper.TryMap(exception);
+
+            if (mappedException is not null)
+                throw mappedException;
+
+            throw;
+        }
+    }
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfigurationsFromAssembly(
@@ -29,3 +70,31 @@ public class QueueFlowDbContext(DbContextOptions<QueueFlowDbContext> options) : 
         base.OnModelCreating(modelBuilder);
     }
 }
+
+/*
+ProviderService
+    |
+    v
+QueueFlowDbContext
+    |
+    v
+DatabaseExceptionMapper
+    |
+    |---- Known Database Error
+    |          |
+    |          v
+    |      AppException
+    |
+    |---- Unknown Database Error
+    |
+    v
+Original Exception
+    |
+    v
+GlobalExceptionHandler
+    |
+    v
+HTTP Response
+
+
+ */

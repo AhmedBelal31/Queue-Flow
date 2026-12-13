@@ -16,7 +16,7 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261211184336_AllTables";
+    public override string LastMigrationId => "20261213104050_AddUniquePhoneNumberIndex";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -127,7 +127,7 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("Employees");
             });
 
-        modelBuilder.Entity("QueueFlow.Features.Providers.Provider", b =>
+        modelBuilder.Entity("QueueFlow.Features.Providers.Data.Entity.Provider", b =>
             {
                 b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
@@ -162,6 +162,10 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("nvarchar(20)");
 
                 b.HasKey("Id");
+
+                b.HasIndex("PhoneNumber")
+                    .IsUnique()
+                    .HasDatabaseName("IX_Providers_PhoneNumber");
 
                 b.ToTable("Providers");
             });
@@ -230,7 +234,7 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("QueueFlow.Features.Employees.Employee", b =>
             {
-                b.HasOne("QueueFlow.Features.Providers.Provider", "Provider")
+                b.HasOne("QueueFlow.Features.Providers.Data.Entity.Provider", "Provider")
                     .WithMany("Employees")
                     .HasForeignKey("ProviderId")
                     .OnDelete(DeleteBehavior.Restrict)
@@ -241,7 +245,7 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("QueueFlow.Features.Services.Service", b =>
             {
-                b.HasOne("QueueFlow.Features.Providers.Provider", "Provider")
+                b.HasOne("QueueFlow.Features.Providers.Data.Entity.Provider", "Provider")
                     .WithMany("Services")
                     .HasForeignKey("ProviderId")
                     .OnDelete(DeleteBehavior.Restrict)
@@ -260,7 +264,7 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("Appointments");
             });
 
-        modelBuilder.Entity("QueueFlow.Features.Providers.Provider", b =>
+        modelBuilder.Entity("QueueFlow.Features.Providers.Data.Entity.Provider", b =>
             {
                 b.Navigation("Employees");
 

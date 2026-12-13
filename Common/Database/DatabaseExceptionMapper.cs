@@ -1,0 +1,58 @@
+﻿using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
+using QueueFlow.Common.Exceptions;
+
+namespace QueueFlow.Common.Database;
+
+
+
+
+public static class DatabaseExceptionMapper
+{
+    private static readonly Dictionary<string, string> UniqueConstraints = new()
+    {
+        ["IX_Providers_PhoneNumber"] =
+            "A provider with this phone number already exists.",
+
+        // Future examples:
+        // ["IX_Users_Email"] = "A user with this email already exists.",
+        // ["IX_Appointments_BookingNumber"] = "This booking number already exists."
+    };
+
+    public static AppException? TryMap(DbUpdateException exception)
+    {
+        var sqlException = FindSqlException(exception);
+
+        if (sqlException is null)
+            return null;
+
+        if (sqlException.Number is not (2601 or 2627))
+            return null;
+
+        foreach (var constraint in UniqueConstraints)
+        {
+            if (sqlException.Message.Contains(
+                    constraint.Key,
+                    StringComparison.OrdinalIgnoreCase))
+            {
+                return new ConflictException(constraint.Value);
+            }
+        }
+
+        return new ConflictException(
+            "A record with a duplicate unique value already exists.");
+    }
+
+    private static SqlException? FindSqlException(Exception? exception)
+    {
+        while (exception is not null)
+        {
+            if (exception is SqlException sqlException)
+                return sqlException;
+
+            exception = exception.InnerException;
+        }
+
+        return null;
+    }
+}

@@ -176,3 +176,5 @@ C:\CS\dotnet_projects\QueueFlow\QueueFlow\bin\Debug\net11.0\Serilog.Settings.Con
 C:\CS\dotnet_projects\QueueFlow\QueueFlow\bin\Debug\net11.0\Serilog.Sinks.Console.dll
 C:\CS\dotnet_projects\QueueFlow\QueueFlow\bin\Debug\net11.0\Serilog.Sinks.Debug.dll
 C:\CS\dotnet_projects\QueueFlow\QueueFlow\bin\Debug\net11.0\Serilog.Sinks.File.dll
+C:\CS\dotnet_projects\QueueFlow\QueueFlow\bin\Debug\net11.0\FluentValidation.dll
+C:\CS\dotnet_projects\QueueFlow\QueueFlow\bin\Debug\net11.0\FluentValidation.DependencyInjectionExtensions.dll

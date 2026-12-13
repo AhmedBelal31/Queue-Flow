@@ -23,6 +23,10 @@ public class ProviderConfiguration
         builder.Property(p => p.PhoneNumber)
             .HasMaxLength(20);
 
+        builder.HasIndex(p => p.PhoneNumber).IsUnique().HasDatabaseName("IX_Providers_PhoneNumber");
+        
+          
+
         builder.Property(p => p.Address)
             .HasMaxLength(250);
 

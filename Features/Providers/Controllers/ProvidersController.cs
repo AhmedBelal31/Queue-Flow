@@ -1,4 +1,5 @@
 ﻿
+using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 using QueueFlow.Common.Exceptions;
 using QueueFlow.Features.Providers.DTOs;
@@ -8,11 +9,12 @@ namespace QueueFlow.Features.Providers.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class ProvidersController(IProviderService providerService)
+public class ProvidersController(IProviderService providerService , IValidator<CreateProviderRequest> createValidator)
     : ControllerBase
 {
+    
     [HttpPost]
-    public async Task<ActionResult<ProviderResponse>> Create(
+    public async Task<IActionResult> Create(
         CreateProviderRequest request,
         CancellationToken cancellationToken)
     {
