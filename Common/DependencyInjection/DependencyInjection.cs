@@ -16,18 +16,23 @@ public static class DependencyInjection
 
         services.AddValidatorsFromAssemblyContaining<CreateProviderRequestValidator>();
 
-
-        services.AddOpenApi();
-        
+        services.AddOpenApi(options =>
+        {
+            options.AddDocumentTransformer((document, _, _) =>
+            {
+                document.Info.Title = "QueueFlow API";
+                document.Info.Version = "v1";
+                document.Info.Description =
+                    "REST API for QueueFlow — managing service providers, services, employees, customers, and appointments.";
+                return Task.CompletedTask;
+            });
+        });
 
         services.AddProblemDetails();
 
         services.AddExceptionHandler<GlobalExceptionHandler>();
 
         services.AddScoped<IProviderService, ProviderService>();
-
-        
-        services.AddValidatorsFromAssemblyContaining<CreateProviderRequestValidator>();
 
         services.AddScoped<ValidationFilter>();
 

@@ -1,14 +1,16 @@
 ﻿namespace QueueFlow.Common.Responses;
 
-
-public class ApiResponse
+public class ApiResponse<T>
 {
     public bool Success { get; init; }
 
     public string? Message { get; init; }
 
-    public object? Data { get; init; }
+    public T? Data { get; init; }
+}
 
+public class ApiResponse : ApiResponse<object?>
+{
     public static ApiResponse Ok(
         object? data,
         string? message = null)
