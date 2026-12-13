@@ -1,6 +1,6 @@
-using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using QueueFlow.Common.Extensions;
 using QueueFlow.Common.Responses;
 using QueueFlow.Features.Auth.DTOs;
 using QueueFlow.Features.Auth.Services;
@@ -85,14 +85,14 @@ public class AuthController(IAuthService authService) : ControllerBase
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound, "application/problem+json")]
     public async Task<ActionResult<CurrentUserResponse>> Me(CancellationToken cancellationToken)
     {
-        var userIdValue = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("sub");
+        var userId = User.GetUserId();
 
-        if (!Guid.TryParse(userIdValue, out var userId))
+        if (userId is null)
         {
             return Unauthorized();
         }
 
-        var result = await authService.GetCurrentUserAsync(userId, cancellationToken);
+        var result = await authService.GetCurrentUserAsync(userId.Value, cancellationToken);
         return Ok(result);
     }
 }

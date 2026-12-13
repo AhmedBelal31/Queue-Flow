@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using QueueFlow.Common.Extensions;
 using QueueFlow.Common.Responses;
 using QueueFlow.Features.Providers.DTOs;
 using QueueFlow.Features.Providers.Services;
@@ -124,6 +125,11 @@ public class ProvidersController(IProviderService providerService)
         [FromBody] UpdateProviderRequest request,
         CancellationToken cancellationToken)
     {
+        if (User.GetActorId() != id)
+        {
+            return Forbid();
+        }
+
         var provider = await providerService.UpdateAsync(
             id,
             request,
@@ -149,6 +155,11 @@ public class ProvidersController(IProviderService providerService)
         Guid id,
         CancellationToken cancellationToken)
     {
+        if (User.GetActorId() != id)
+        {
+            return Forbid();
+        }
+
         await providerService.DeleteAsync(
             id,
             cancellationToken);
