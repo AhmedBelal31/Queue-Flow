@@ -11,6 +11,7 @@ using QueueFlow.Common.Filters;
 using QueueFlow.Features.Auth.Entities;
 using QueueFlow.Features.Auth.Options;
 using QueueFlow.Features.Auth.Services;
+using QueueFlow.Features.Employees.Services;
 using QueueFlow.Features.Providers.Services;
 using QueueFlow.Features.Providers.Validators;
 
@@ -84,6 +85,7 @@ public static class DependencyInjection
         services.AddScoped<IAuthService, AuthService>();
 
         services.AddScoped<IProviderService, ProviderService>();
+        services.AddScoped<IEmployeeService, EmployeeService>();
 
         services.AddScoped<ValidationFilter>();
 
