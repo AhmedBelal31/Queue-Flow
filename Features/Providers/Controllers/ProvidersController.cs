@@ -40,7 +40,14 @@ public class ProvidersController(IProviderService providerService)
         [FromBody] CreateProviderRequest request,
         CancellationToken cancellationToken)
     {
+        var userId = User.GetUserId();
+        if (userId is null)
+        {
+            return Unauthorized();
+        }
+
         var result = await providerService.CreateAsync(
+            userId.Value,
             request,
             cancellationToken);
 

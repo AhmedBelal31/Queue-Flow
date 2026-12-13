@@ -1,4 +1,4 @@
-﻿using QueueFlow.Common.Responses;
+using QueueFlow.Common.Responses;
 using QueueFlow.Features.Providers.DTOs;
 
 namespace QueueFlow.Features.Providers.Services;
@@ -8,6 +8,7 @@ namespace QueueFlow.Features.Providers.Services;
 public interface IProviderService
 {
     Task<ProviderResponse> CreateAsync(
+        Guid userId,
         CreateProviderRequest request,
         CancellationToken cancellationToken = default);
 

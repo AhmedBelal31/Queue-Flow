@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using QueueFlow.Common.Exceptions;
 using QueueFlow.Common.Responses;
 using QueueFlow.Data;
@@ -17,6 +17,7 @@ public class ProviderService(
     ILogger<ProviderService> logger) : IProviderService
 {
     public async Task<ProviderResponse> CreateAsync(
+        Guid userId,
         CreateProviderRequest request,
         CancellationToken cancellationToken = default)
     {
@@ -27,6 +28,7 @@ public class ProviderService(
 
         var provider = new Provider
         {
+            UserId = userId,
             Name = request.Name,
             Description = request.Description,
             PhoneNumber = request.PhoneNumber,
