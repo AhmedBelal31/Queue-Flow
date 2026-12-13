@@ -34,6 +34,7 @@ public static class DependencyInjection
         services.AddControllers(options =>
         {
             options.Filters.AddService<ValidationFilter>();
+            options.Filters.Add<ApiResponseFilter>();
         });
 
         
