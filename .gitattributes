@@ -1,0 +1,9 @@
+* text=auto
+
+# Exclude build artifacts, logs, migrations, and generated scripts from GitHub language stats
+bin/** linguist-generated=true
+obj/** linguist-generated=true
+Logs/** linguist-generated=true
+Migrations/** linguist-generated=true
+*.js linguist-vendored
+*.http linguist-detectable=false
