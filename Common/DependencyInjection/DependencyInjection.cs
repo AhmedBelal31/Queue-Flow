@@ -1,7 +1,7 @@
 ﻿using QueueFlow.Common.Exceptions;
 using QueueFlow.Common.Filters;
-using QueueFlow.Features.Providers.Data.Validators;
 using QueueFlow.Features.Providers.Services;
+using QueueFlow.Features.Providers.Validators;
 
 namespace QueueFlow.Common.DependencyInjection;
 

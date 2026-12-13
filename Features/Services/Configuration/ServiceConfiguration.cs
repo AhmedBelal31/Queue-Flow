@@ -1,7 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using QueueFlow.Features.Services.Entities;
 
-namespace QueueFlow.Features.Services;
+namespace QueueFlow.Features.Services.Configuration;
 
 public class ServiceConfiguration
     : IEntityTypeConfiguration<Service>

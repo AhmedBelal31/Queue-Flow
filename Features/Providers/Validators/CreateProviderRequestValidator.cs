@@ -1,12 +1,12 @@
-﻿namespace QueueFlow.Features.Providers.Data.Validators;
-using FluentValidation;
+﻿using FluentValidation;
 using QueueFlow.Features.Providers.DTOs;
 
+namespace QueueFlow.Features.Providers.Validators;
 
-public sealed class UpdateProviderRequestValidator
-    : AbstractValidator<UpdateProviderRequest>
+public class CreateProviderRequestValidator
+    : AbstractValidator<CreateProviderRequest>
 {
-    public UpdateProviderRequestValidator()
+    public CreateProviderRequestValidator()
     {
         RuleFor(x => x.Name)
             .NotEmpty()

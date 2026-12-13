@@ -1,7 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using QueueFlow.Features.Customers.Entities;
 
-namespace QueueFlow.Features.Customers;
+namespace QueueFlow.Features.Customers.Configuration;
 
 public class CustomerConfiguration
     : IEntityTypeConfiguration<Customer>

@@ -1,4 +1,4 @@
-﻿namespace QueueFlow.Features.Providers.DTOs;
+﻿namespace QueueFlow.Common.Responses;
 
 
 public class PagedResponse<T>

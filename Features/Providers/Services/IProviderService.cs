@@ -1,4 +1,5 @@
-﻿using QueueFlow.Features.Providers.DTOs;
+﻿using QueueFlow.Common.Responses;
+using QueueFlow.Features.Providers.DTOs;
 
 namespace QueueFlow.Features.Providers.Services;
 

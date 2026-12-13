@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using QueueFlow.Common.Exceptions;
 
-namespace QueueFlow.Common.Database;
+namespace QueueFlow.Common.Data;
 
 
 

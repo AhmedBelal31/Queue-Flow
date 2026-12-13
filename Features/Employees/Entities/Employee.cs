@@ -1,8 +1,7 @@
-﻿using QueueFlow.Features.Appointments;
-using QueueFlow.Features.Providers;
-using QueueFlow.Features.Providers.Data.Entity;
+﻿using QueueFlow.Features.Appointments.Entities;
+using QueueFlow.Features.Providers.Entities;
 
-namespace QueueFlow.Features.Employees;
+namespace QueueFlow.Features.Employees.Entities;
 
 public class Employee
 {

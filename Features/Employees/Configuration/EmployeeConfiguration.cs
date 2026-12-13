@@ -1,7 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using QueueFlow.Features.Employees.Entities;
 
-namespace QueueFlow.Features.Employees;
+namespace QueueFlow.Features.Employees.Configuration;
 
 public class EmployeeConfiguration
     : IEntityTypeConfiguration<Employee>

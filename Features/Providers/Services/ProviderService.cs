@@ -1,10 +1,10 @@
-﻿using Microsoft.AspNetCore.Authorization;
-using QueueFlow.Features.Providers.Data.Entity;
-using QueueFlow.Features.Providers.Extensions;
-using QueueFlow.Data;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using QueueFlow.Common.Exceptions;
+using QueueFlow.Common.Responses;
+using QueueFlow.Data;
 using QueueFlow.Features.Providers.DTOs;
+using QueueFlow.Features.Providers.Entities;
+using QueueFlow.Features.Providers.Extensions;
 using QueueFlow.Features.Providers.Mappings;
 
 

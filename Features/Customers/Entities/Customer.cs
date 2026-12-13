@@ -1,6 +1,6 @@
-﻿using QueueFlow.Features.Appointments;
+﻿using QueueFlow.Features.Appointments.Entities;
 
-namespace QueueFlow.Features.Customers;
+namespace QueueFlow.Features.Customers.Entities;
 
 public class Customer
 {

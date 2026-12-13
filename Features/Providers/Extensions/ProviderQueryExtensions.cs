@@ -1,5 +1,5 @@
-﻿using QueueFlow.Features.Providers.Data.Entity;
-using QueueFlow.Features.Providers.DTOs;
+﻿using QueueFlow.Features.Providers.DTOs;
+using QueueFlow.Features.Providers.Entities;
 
 namespace QueueFlow.Features.Providers.Extensions;
 

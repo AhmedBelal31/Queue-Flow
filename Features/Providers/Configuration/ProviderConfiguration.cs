@@ -1,8 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using QueueFlow.Features.Providers.Data.Entity;
+using QueueFlow.Features.Providers.Entities;
 
-namespace QueueFlow.Features.Providers;
+namespace QueueFlow.Features.Providers.Configuration;
 
 public class ProviderConfiguration
     : IEntityTypeConfiguration<Provider>

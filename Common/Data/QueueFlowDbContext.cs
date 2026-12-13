@@ -1,11 +1,10 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using QueueFlow.Common.Database;
-using QueueFlow.Features.Providers;
-using QueueFlow.Features.Services;
-using QueueFlow.Features.Customers;
-using QueueFlow.Features.Employees;
-using QueueFlow.Features.Appointments;
-using QueueFlow.Features.Providers.Data.Entity;
+using QueueFlow.Common.Data;
+using QueueFlow.Features.Appointments.Entities;
+using QueueFlow.Features.Customers.Entities;
+using QueueFlow.Features.Employees.Entities;
+using QueueFlow.Features.Providers.Entities;
+using QueueFlow.Features.Services.Entities;
 
 namespace QueueFlow.Data;
 

@@ -1,8 +1,9 @@
-﻿using QueueFlow.Features.Customers;
-using QueueFlow.Features.Employees;
-using QueueFlow.Features.Services;
+﻿using QueueFlow.Features.Appointments.Enums;
+using QueueFlow.Features.Customers.Entities;
+using QueueFlow.Features.Employees.Entities;
+using QueueFlow.Features.Services.Entities;
 
-namespace QueueFlow.Features.Appointments;
+namespace QueueFlow.Features.Appointments.Entities;
 
 public class Appointment
 {

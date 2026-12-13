@@ -1,7 +1,7 @@
-﻿using QueueFlow.Features.Employees;
-using QueueFlow.Features.Services;
+﻿using QueueFlow.Features.Employees.Entities;
+using QueueFlow.Features.Services.Entities;
 
-namespace QueueFlow.Features.Providers.Data.Entity;
+namespace QueueFlow.Features.Providers.Entities;
 
 public class Provider
 {

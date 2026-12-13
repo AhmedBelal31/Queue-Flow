@@ -1,7 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using QueueFlow.Features.Appointments.Entities;
 
-namespace QueueFlow.Features.Appointments;
+namespace QueueFlow.Features.Appointments.Configuration;
 
 public class AppointmentConfiguration
     : IEntityTypeConfiguration<Appointment>

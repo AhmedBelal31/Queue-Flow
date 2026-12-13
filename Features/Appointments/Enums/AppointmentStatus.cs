@@ -1,4 +1,4 @@
-﻿namespace QueueFlow.Features.Appointments;
+﻿namespace QueueFlow.Features.Appointments.Enums;
 
 public enum AppointmentStatus
 {
