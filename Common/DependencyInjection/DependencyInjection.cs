@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi;
 using QueueFlow.Common.Exceptions;
 using QueueFlow.Common.Filters;
 using QueueFlow.Features.Auth.Entities;
@@ -53,6 +54,23 @@ public static class DependencyInjection
                 document.Info.Version = "v1";
                 document.Info.Description =
                     "REST API for QueueFlow — managing service providers, services, employees, customers, and appointments.";
+
+                document.Components ??= new OpenApiComponents();
+                document.Components.SecuritySchemes ??= new Dictionary<string, IOpenApiSecurityScheme>();
+                document.Components.SecuritySchemes["Bearer"] = new OpenApiSecurityScheme
+                {
+                    Type = SecuritySchemeType.Http,
+                    Scheme = "bearer",
+                    BearerFormat = "JWT",
+                    Description = "Enter your JWT token."
+                };
+
+                document.Security ??= [];
+                document.Security.Add(new OpenApiSecurityRequirement
+                {
+                    [new OpenApiSecuritySchemeReference("Bearer", document)] = []
+                });
+
                 return Task.CompletedTask;
             });
         });

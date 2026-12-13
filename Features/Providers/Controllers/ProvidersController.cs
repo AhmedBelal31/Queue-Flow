@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using QueueFlow.Common.Responses;
 using QueueFlow.Features.Providers.DTOs;
 using QueueFlow.Features.Providers.Services;
@@ -8,6 +9,7 @@ namespace QueueFlow.Features.Providers.Controllers;
 /// <summary>
 /// Manages service providers in QueueFlow.
 /// </summary>
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 [Tags("Providers")]
@@ -24,6 +26,7 @@ public class ProvidersController(IProviderService providerService)
     /// <param name="request">Provider details to create.</param>
     /// <param name="cancellationToken">Request cancellation token.</param>
     /// <returns>The newly created provider wrapped in an API response envelope.</returns>
+    [Authorize(Roles = "Provider")]
     [HttpPost]
     [EndpointName("CreateProvider")]
     [EndpointSummary("Create a new provider")]
@@ -106,6 +109,7 @@ public class ProvidersController(IProviderService providerService)
     /// <param name="request">Updated provider details.</param>
     /// <param name="cancellationToken">Request cancellation token.</param>
     /// <returns>The updated provider details.</returns>
+    [Authorize(Roles = "Provider")]
     [HttpPut("{id:guid}")]
     [EndpointName("UpdateProvider")]
     [EndpointSummary("Update an existing provider")]
@@ -134,6 +138,7 @@ public class ProvidersController(IProviderService providerService)
     /// <param name="id">Unique identifier (GUID) of the provider to delete.</param>
     /// <param name="cancellationToken">Request cancellation token.</param>
     /// <returns>No content when deletion succeeds.</returns>
+    [Authorize(Roles = "Provider")]
     [HttpDelete("{id:guid}")]
     [EndpointName("DeleteProvider")]
     [EndpointSummary("Delete a provider")]

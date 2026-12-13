@@ -73,23 +73,26 @@ public class AuthController(IAuthService authService) : ControllerBase
     }
 
     /// <summary>
-    /// Returns the authenticated user's claims from the JWT token.
+    /// Returns the authenticated user's profile from the database using the JWT token.
     /// </summary>
     [Authorize]
     [HttpGet("me")]
     [EndpointName("GetCurrentUser")]
     [EndpointSummary("Get current user")]
-    [EndpointDescription("Returns the userId, email, role, and actorId extracted from the caller's JWT token.")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
+    [EndpointDescription("Extracts the user ID from the JWT token and returns the user's account and profile data from the database.")]
+    [ProducesResponseType<ApiResponse<CurrentUserResponse>>(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-    public IActionResult Me()
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound, "application/problem+json")]
+    public async Task<ActionResult<CurrentUserResponse>> Me(CancellationToken cancellationToken)
     {
-        return Ok(new
+        var userIdValue = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("sub");
+
+        if (!Guid.TryParse(userIdValue, out var userId))
         {
-            UserId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("sub"),
-            Email = User.FindFirstValue(ClaimTypes.Email) ?? User.FindFirstValue("email"),
-            Role = User.FindFirstValue(ClaimTypes.Role),
-            ActorId = User.FindFirstValue("actorId")
-        });
+            return Unauthorized();
+        }
+
+        var result = await authService.GetCurrentUserAsync(userId, cancellationToken);
+        return Ok(result);
     }
 }

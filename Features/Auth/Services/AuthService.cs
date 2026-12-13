@@ -124,6 +124,55 @@ public class AuthService(
         return CreateAuthResponse(user, actorId);
     }
 
+    public async Task<CurrentUserResponse> GetCurrentUserAsync(
+        Guid userId,
+        CancellationToken cancellationToken = default)
+    {
+        var user = await context.Users
+            .AsNoTracking()
+            .FirstOrDefaultAsync(u => u.Id == userId, cancellationToken);
+
+        if (user is null || !user.IsActive)
+        {
+            throw new NotFoundException("User was not found.");
+        }
+
+        var (actorId, displayName, phoneNumber) = user.Role switch
+        {
+            UserRole.Customer => await context.Customers
+                .AsNoTracking()
+                .Where(c => c.UserId == user.Id)
+                .Select(c => new ValueTuple<Guid?, string?, string?>(c.Id, c.FullName, c.PhoneNumber))
+                .FirstOrDefaultAsync(cancellationToken),
+
+            UserRole.Provider => await context.Providers
+                .AsNoTracking()
+                .Where(p => p.UserId == user.Id)
+                .Select(p => new ValueTuple<Guid?, string?, string?>(p.Id, p.Name, p.PhoneNumber))
+                .FirstOrDefaultAsync(cancellationToken),
+
+            UserRole.Employee => await context.Employees
+                .AsNoTracking()
+                .Where(e => e.UserId == user.Id)
+                .Select(e => new ValueTuple<Guid?, string?, string?>(e.Id, e.FullName, null))
+                .FirstOrDefaultAsync(cancellationToken),
+
+            _ => (null, null, null)
+        };
+
+        return new CurrentUserResponse
+        {
+            UserId = user.Id,
+            ActorId = actorId,
+            Email = user.Email,
+            Role = user.Role.ToString(),
+            IsActive = user.IsActive,
+            CreatedAt = user.CreatedAt,
+            DisplayName = displayName,
+            PhoneNumber = phoneNumber
+        };
+    }
+
     private async Task EnsureEmailIsAvailableAsync(string normalizedEmail, CancellationToken cancellationToken)
     {
         var emailExists = await context.Users
