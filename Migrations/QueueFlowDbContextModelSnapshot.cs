@@ -16,7 +16,7 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261213104050_AddUniquePhoneNumberIndex";
+    public override string LastMigrationId => "20261213145412_AddAuthUsers";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -27,7 +27,7 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
 
         SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-        modelBuilder.Entity("QueueFlow.Features.Appointments.Appointment", b =>
+        modelBuilder.Entity("QueueFlow.Features.Appointments.Entities.Appointment", b =>
             {
                 b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
@@ -69,7 +69,43 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("Appointments");
             });
 
-        modelBuilder.Entity("QueueFlow.Features.Customers.Customer", b =>
+        modelBuilder.Entity("QueueFlow.Features.Auth.Entities.User", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("datetime2");
+
+                b.Property<string>("Email")
+                    .IsRequired()
+                    .HasMaxLength(200)
+                    .HasColumnType("nvarchar(200)");
+
+                b.Property<bool>("IsActive")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bit")
+                    .HasDefaultValue(true);
+
+                b.Property<string>("PasswordHash")
+                    .IsRequired()
+                    .HasMaxLength(500)
+                    .HasColumnType("nvarchar(500)");
+
+                b.Property<int>("Role")
+                    .HasColumnType("int");
+
+                b.HasKey("Id");
+
+                b.HasIndex("Email")
+                    .IsUnique()
+                    .HasDatabaseName("IX_Users_Email");
+
+                b.ToTable("Users");
+            });
+
+        modelBuilder.Entity("QueueFlow.Features.Customers.Entities.Customer", b =>
             {
                 b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
@@ -93,12 +129,17 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(20)
                     .HasColumnType("nvarchar(20)");
 
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uniqueidentifier");
+
                 b.HasKey("Id");
+
+                b.HasIndex("UserId");
 
                 b.ToTable("Customers");
             });
 
-        modelBuilder.Entity("QueueFlow.Features.Employees.Employee", b =>
+        modelBuilder.Entity("QueueFlow.Features.Employees.Entities.Employee", b =>
             {
                 b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
@@ -120,14 +161,19 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
                 b.Property<Guid>("ProviderId")
                     .HasColumnType("uniqueidentifier");
 
+                b.Property<Guid?>("UserId")
+                    .HasColumnType("uniqueidentifier");
+
                 b.HasKey("Id");
 
                 b.HasIndex("ProviderId");
 
+                b.HasIndex("UserId");
+
                 b.ToTable("Employees");
             });
 
-        modelBuilder.Entity("QueueFlow.Features.Providers.Data.Entity.Provider", b =>
+        modelBuilder.Entity("QueueFlow.Features.Providers.Entities.Provider", b =>
             {
                 b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
@@ -161,16 +207,21 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(20)
                     .HasColumnType("nvarchar(20)");
 
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uniqueidentifier");
+
                 b.HasKey("Id");
 
                 b.HasIndex("PhoneNumber")
                     .IsUnique()
                     .HasDatabaseName("IX_Providers_PhoneNumber");
 
+                b.HasIndex("UserId");
+
                 b.ToTable("Providers");
             });
 
-        modelBuilder.Entity("QueueFlow.Features.Services.Service", b =>
+        modelBuilder.Entity("QueueFlow.Features.Services.Entities.Service", b =>
             {
                 b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
@@ -206,20 +257,20 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("Services");
             });
 
-        modelBuilder.Entity("QueueFlow.Features.Appointments.Appointment", b =>
+        modelBuilder.Entity("QueueFlow.Features.Appointments.Entities.Appointment", b =>
             {
-                b.HasOne("QueueFlow.Features.Customers.Customer", "Customer")
+                b.HasOne("QueueFlow.Features.Customers.Entities.Customer", "Customer")
                     .WithMany("Appointments")
                     .HasForeignKey("CustomerId")
                     .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired();
 
-                b.HasOne("QueueFlow.Features.Employees.Employee", "ServedByEmployee")
+                b.HasOne("QueueFlow.Features.Employees.Entities.Employee", "ServedByEmployee")
                     .WithMany("Appointments")
                     .HasForeignKey("ServedByEmployeeId")
                     .OnDelete(DeleteBehavior.SetNull);
 
-                b.HasOne("QueueFlow.Features.Services.Service", "Service")
+                b.HasOne("QueueFlow.Features.Services.Entities.Service", "Service")
                     .WithMany("Appointments")
                     .HasForeignKey("ServiceId")
                     .OnDelete(DeleteBehavior.Restrict)
@@ -232,20 +283,48 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("Service");
             });
 
-        modelBuilder.Entity("QueueFlow.Features.Employees.Employee", b =>
+        modelBuilder.Entity("QueueFlow.Features.Customers.Entities.Customer", b =>
             {
-                b.HasOne("QueueFlow.Features.Providers.Data.Entity.Provider", "Provider")
+                b.HasOne("QueueFlow.Features.Auth.Entities.User", "User")
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("User");
+            });
+
+        modelBuilder.Entity("QueueFlow.Features.Employees.Entities.Employee", b =>
+            {
+                b.HasOne("QueueFlow.Features.Providers.Entities.Provider", "Provider")
                     .WithMany("Employees")
                     .HasForeignKey("ProviderId")
                     .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired();
 
+                b.HasOne("QueueFlow.Features.Auth.Entities.User", "User")
+                    .WithMany()
+                    .HasForeignKey("UserId");
+
                 b.Navigation("Provider");
+
+                b.Navigation("User");
             });
 
-        modelBuilder.Entity("QueueFlow.Features.Services.Service", b =>
+        modelBuilder.Entity("QueueFlow.Features.Providers.Entities.Provider", b =>
             {
-                b.HasOne("QueueFlow.Features.Providers.Data.Entity.Provider", "Provider")
+                b.HasOne("QueueFlow.Features.Auth.Entities.User", "User")
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("User");
+            });
+
+        modelBuilder.Entity("QueueFlow.Features.Services.Entities.Service", b =>
+            {
+                b.HasOne("QueueFlow.Features.Providers.Entities.Provider", "Provider")
                     .WithMany("Services")
                     .HasForeignKey("ProviderId")
                     .OnDelete(DeleteBehavior.Restrict)
@@ -254,24 +333,24 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("Provider");
             });
 
-        modelBuilder.Entity("QueueFlow.Features.Customers.Customer", b =>
+        modelBuilder.Entity("QueueFlow.Features.Customers.Entities.Customer", b =>
             {
                 b.Navigation("Appointments");
             });
 
-        modelBuilder.Entity("QueueFlow.Features.Employees.Employee", b =>
+        modelBuilder.Entity("QueueFlow.Features.Employees.Entities.Employee", b =>
             {
                 b.Navigation("Appointments");
             });
 
-        modelBuilder.Entity("QueueFlow.Features.Providers.Data.Entity.Provider", b =>
+        modelBuilder.Entity("QueueFlow.Features.Providers.Entities.Provider", b =>
             {
                 b.Navigation("Employees");
 
                 b.Navigation("Services");
             });
 
-        modelBuilder.Entity("QueueFlow.Features.Services.Service", b =>
+        modelBuilder.Entity("QueueFlow.Features.Services.Entities.Service", b =>
             {
                 b.Navigation("Appointments");
             });

@@ -1,4 +1,4 @@
-﻿using Microsoft.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using QueueFlow.Common.Exceptions;
 
@@ -13,6 +13,8 @@ public static class DatabaseExceptionMapper
     {
         ["IX_Providers_PhoneNumber"] =
             "A provider with this phone number already exists.",
+        ["IX_Users_Email"] =
+            "A user with this email already exists.",
 
         // Future examples:
         // ["IX_Users_Email"] = "A user with this email already exists.",

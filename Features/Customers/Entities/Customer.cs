@@ -1,10 +1,13 @@
-﻿using QueueFlow.Features.Appointments.Entities;
+using QueueFlow.Features.Appointments.Entities;
+using QueueFlow.Features.Auth.Entities;
 
 namespace QueueFlow.Features.Customers.Entities;
 
 public class Customer
 {
     public Guid Id { get; set; }
+
+    public Guid UserId { get; set; }
 
     public string FullName { get; set; } = string.Empty;
 
@@ -15,6 +18,8 @@ public class Customer
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
     // Navigation Property
+    public User User { get; set; } = null!;
+
     public ICollection<Appointment> Appointments { get; set; }
         = new List<Appointment>();
 }

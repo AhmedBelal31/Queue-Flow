@@ -1,0 +1,21 @@
+                    +----------------------------------+
+                    |              Users               |
+                    +----------------------------------+
+                    | Id (PK)                          |
+                    | Email (Unique)                   |
+                    | PasswordHash                     |
+                    | Role (Customer/Provider/Employee)|
+                    | IsActive                         |
+                    +----------------------------------+
+                       ^              ^              ^
+                       | UserId       | UserId       | UserId (nullable)
+        +--------------+---+    +-----+------------+ +--+------------------+
+        |    Customers     |    |    Providers     | |      Employees      |
+        +------------------+    +------------------+ +---------------------+
+        | Id (PK)          |    | Id (PK)          | | Id (PK)             |
+        | UserId (FK)      |    | UserId (FK)      | | UserId (FK, null)   |
+        | FullName         |    | Name             | | ProviderId (FK)     |
+        | PhoneNumber      |    | Description      | | FullName            |
+        | Email            |    | PhoneNumber      | | JobTitle            |
+        +------------------+    | Address          | +---------------------+
+                                +------------------+

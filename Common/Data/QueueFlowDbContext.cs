@@ -1,6 +1,7 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using QueueFlow.Common.Data;
 using QueueFlow.Features.Appointments.Entities;
+using QueueFlow.Features.Auth.Entities;
 using QueueFlow.Features.Customers.Entities;
 using QueueFlow.Features.Employees.Entities;
 using QueueFlow.Features.Providers.Entities;
@@ -10,6 +11,8 @@ namespace QueueFlow.Data;
 
 public class QueueFlowDbContext(DbContextOptions<QueueFlowDbContext> options) : DbContext(options)
 {
+    public DbSet<User> Users => Set<User>();
+
     public DbSet<Provider> Providers => Set<Provider>();
 
     public DbSet<Service> Services => Set<Service>();

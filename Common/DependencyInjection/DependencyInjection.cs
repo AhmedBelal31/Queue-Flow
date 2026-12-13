@@ -1,18 +1,47 @@
-﻿using QueueFlow.Common.Exceptions;
+using System.Text;
+using FluentValidation;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.IdentityModel.Tokens;
+using QueueFlow.Common.Exceptions;
 using QueueFlow.Common.Filters;
+using QueueFlow.Features.Auth.Entities;
+using QueueFlow.Features.Auth.Options;
+using QueueFlow.Features.Auth.Services;
 using QueueFlow.Features.Providers.Services;
 using QueueFlow.Features.Providers.Validators;
 
 namespace QueueFlow.Common.DependencyInjection;
 
-using FluentValidation;
-using Microsoft.Extensions.DependencyInjection;
-
 public static class DependencyInjection
 {
     public static IServiceCollection AddApplicationServices(
-        this IServiceCollection services)
+        this IServiceCollection services,
+        IConfiguration configuration)
     {
+        services.Configure<JwtOptions>(configuration.GetSection(JwtOptions.SectionName));
+
+        var jwtOptions = configuration.GetSection(JwtOptions.SectionName).Get<JwtOptions>()
+            ?? new JwtOptions();
+
+        services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+            .AddJwtBearer(options =>
+            {
+                options.TokenValidationParameters = new TokenValidationParameters
+                {
+                    ValidateIssuer = true,
+                    ValidateAudience = true,
+                    ValidateLifetime = true,
+                    ValidateIssuerSigningKey = true,
+                    ValidIssuer = jwtOptions.Issuer,
+                    ValidAudience = jwtOptions.Audience,
+                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtOptions.Key))
+                };
+            });
+
+        services.AddAuthorization();
 
         services.AddValidatorsFromAssemblyContaining<CreateProviderRequestValidator>();
 
@@ -31,6 +60,10 @@ public static class DependencyInjection
         services.AddProblemDetails();
 
         services.AddExceptionHandler<GlobalExceptionHandler>();
+
+        services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
+        services.AddScoped<ITokenService, JwtTokenService>();
+        services.AddScoped<IAuthService, AuthService>();
 
         services.AddScoped<IProviderService, ProviderService>();
 

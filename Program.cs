@@ -7,7 +7,7 @@ using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddApplicationServices();
+builder.Services.AddApplicationServices(builder.Configuration);
 
 builder.Services.AddDbContext<QueueFlowDbContext>(options =>
 {
@@ -61,6 +61,10 @@ if (app.Environment.IsDevelopment())
         options.WithTitle("QueueFlow API");
     });
 }
+
+app.UseAuthentication();
+
+app.UseAuthorization();
 
 app.MapControllers();
 

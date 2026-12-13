@@ -1,4 +1,5 @@
-﻿using QueueFlow.Features.Appointments.Entities;
+using QueueFlow.Features.Appointments.Entities;
+using QueueFlow.Features.Auth.Entities;
 using QueueFlow.Features.Providers.Entities;
 
 namespace QueueFlow.Features.Employees.Entities;
@@ -6,6 +7,8 @@ namespace QueueFlow.Features.Employees.Entities;
 public class Employee
 {
     public Guid Id { get; set; }
+
+    public Guid? UserId { get; set; }
 
     public Guid ProviderId { get; set; }
 
@@ -16,6 +19,8 @@ public class Employee
     public bool IsActive { get; set; } = true;
 
     // Navigation Properties
+    public User? User { get; set; }
+
     public Provider Provider { get; set; } = null!;
 
     public ICollection<Appointment> Appointments { get; set; }
