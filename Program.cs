@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using QueueFlow.Common.Data;
 using QueueFlow.Common.DependencyInjection;
 using QueueFlow.Data;
 using QueueFlow.Middleware;
@@ -55,6 +56,7 @@ app.UseSerilogRequestLogging();
 
 if (app.Environment.IsDevelopment())
 {
+    await DbSeeder.SeedAsync(app.Services);
     app.MapOpenApi();
     app.MapScalarApiReference(options =>
     {
