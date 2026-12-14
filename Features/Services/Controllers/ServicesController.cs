@@ -1,3 +1,4 @@
+using Asp.Versioning;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using QueueFlow.Common.Extensions;
@@ -12,7 +13,8 @@ namespace QueueFlow.Features.Services.Controllers;
 /// </summary>
 [Authorize]
 [ApiController]
-[Route("api/[controller]")]
+[ApiVersion(1.0)]
+[Route("api/v{version:apiVersion}/[controller]")]
 [Tags("Services")]
 [Produces("application/json")]
 public class ServicesController(IServicesService servicesService) : ControllerBase

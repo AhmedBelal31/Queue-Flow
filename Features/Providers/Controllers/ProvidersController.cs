@@ -1,3 +1,4 @@
+using Asp.Versioning;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using QueueFlow.Common.Extensions;
@@ -12,7 +13,8 @@ namespace QueueFlow.Features.Providers.Controllers;
 /// </summary>
 [Authorize]
 [ApiController]
-[Route("api/[controller]")]
+[ApiVersion(1.0)]
+[Route("api/v{version:apiVersion}/[controller]")]
 [Tags("Providers")]
 [Produces("application/json")]
 public class ProvidersController(IProviderService providerService)

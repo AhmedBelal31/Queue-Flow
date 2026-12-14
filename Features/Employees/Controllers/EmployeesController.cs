@@ -1,3 +1,4 @@
+using Asp.Versioning;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using QueueFlow.Common.Extensions;
@@ -12,7 +13,8 @@ namespace QueueFlow.Features.Employees.Controllers;
 /// </summary>
 [Authorize(Roles = "Provider")]
 [ApiController]
-[Route("api/[controller]")]
+[ApiVersion(1.0)]
+[Route("api/v{version:apiVersion}/[controller]")]
 [Tags("Employees")]
 [Produces("application/json")]
 public class EmployeesController(IEmployeeService employeeService) : ControllerBase
