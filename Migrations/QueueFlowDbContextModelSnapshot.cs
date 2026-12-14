@@ -16,7 +16,7 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261214095625_AddWorkingHours";
+    public override string LastMigrationId => "20261214141958_AddProviderHolidays";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -171,6 +171,32 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("UserId");
 
                 b.ToTable("Employees");
+            });
+
+        modelBuilder.Entity("QueueFlow.Features.Holidays.Entities.ProviderHoliday", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateOnly>("Date")
+                    .HasColumnType("date");
+
+                b.Property<Guid>("ProviderId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("Reason")
+                    .IsRequired()
+                    .HasMaxLength(200)
+                    .HasColumnType("nvarchar(200)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("ProviderId", "Date")
+                    .IsUnique()
+                    .HasDatabaseName("IX_ProviderHolidays_ProviderId_Date");
+
+                b.ToTable("ProviderHolidays");
             });
 
         modelBuilder.Entity("QueueFlow.Features.Providers.Entities.Provider", b =>
@@ -341,6 +367,17 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("User");
             });
 
+        modelBuilder.Entity("QueueFlow.Features.Holidays.Entities.ProviderHoliday", b =>
+            {
+                b.HasOne("QueueFlow.Features.Providers.Entities.Provider", "Provider")
+                    .WithMany("Holidays")
+                    .HasForeignKey("ProviderId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("Provider");
+            });
+
         modelBuilder.Entity("QueueFlow.Features.Providers.Entities.Provider", b =>
             {
                 b.HasOne("QueueFlow.Features.Auth.Entities.User", "User")
@@ -366,7 +403,7 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
         modelBuilder.Entity("QueueFlow.Features.WorkingHours.Entities.WorkingHour", b =>
             {
                 b.HasOne("QueueFlow.Features.Providers.Entities.Provider", "Provider")
-                    .WithMany()
+                    .WithMany("WorkingHours")
                     .HasForeignKey("ProviderId")
                     .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired();
@@ -388,7 +425,11 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
             {
                 b.Navigation("Employees");
 
+                b.Navigation("Holidays");
+
                 b.Navigation("Services");
+
+                b.Navigation("WorkingHours");
             });
 
         modelBuilder.Entity("QueueFlow.Features.Services.Entities.Service", b =>

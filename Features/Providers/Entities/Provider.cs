@@ -1,5 +1,6 @@
 using QueueFlow.Features.Auth.Entities;
 using QueueFlow.Features.Employees.Entities;
+using QueueFlow.Features.Holidays.Entities;
 using QueueFlow.Features.Services.Entities;
 using QueueFlow.Features.WorkingHours.Entities;
 
@@ -34,4 +35,7 @@ public class Provider
 
     public ICollection<WorkingHour> WorkingHours { get; set; }
         = new List<WorkingHour>();
+
+    public ICollection<ProviderHoliday> Holidays { get; set; }
+        = new List<ProviderHoliday>();
 }
