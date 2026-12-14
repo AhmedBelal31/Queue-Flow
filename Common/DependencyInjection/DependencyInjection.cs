@@ -2,6 +2,7 @@ using System.Text;
 using FluentValidation;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
@@ -97,6 +98,47 @@ public static class DependencyInjection
         {
             options.Filters.AddService<ValidationFilter>();
             options.Filters.Add<ApiResponseFilter>();
+        });
+
+        services.Configure<ApiBehaviorOptions>(options =>
+        {
+            options.InvalidModelStateResponseFactory = context =>
+            {
+                var errors = context.ModelState
+                    .Where(x => x.Value?.Errors.Count > 0)
+                    .ToDictionary(
+                        kvp => kvp.Key.TrimStart('$', '.'),
+                        kvp => kvp.Value!.Errors.Select(e =>
+                        {
+                            if (e.ErrorMessage.Contains("System.TimeOnly", StringComparison.OrdinalIgnoreCase))
+                                return "Invalid time format. Use HH:mm or HH:mm:ss (e.g. 09:00:00).";
+
+                            if (e.ErrorMessage.Contains("System.DateOnly", StringComparison.OrdinalIgnoreCase))
+                                return "Invalid date format. Use yyyy-MM-dd (e.g. 2026-05-01).";
+
+                            if (e.ErrorMessage.Contains("could not be converted", StringComparison.OrdinalIgnoreCase))
+                                return "Invalid value format.";
+
+                            return e.ErrorMessage;
+                        }).ToArray());
+
+                var problemDetails = new ProblemDetails
+                {
+                    Status = StatusCodes.Status400BadRequest,
+                    Title = "Bad Request",
+                    Detail = "One or more validation errors occurred.",
+                    Instance = context.HttpContext.Request.Path
+                };
+
+                problemDetails.Extensions["errorCode"] = "VALIDATION_ERROR";
+                problemDetails.Extensions["traceId"] = context.HttpContext.TraceIdentifier;
+                problemDetails.Extensions["errors"] = errors;
+
+                return new BadRequestObjectResult(problemDetails)
+                {
+                    ContentTypes = { "application/problem+json" }
+                };
+            };
         });
 
         
