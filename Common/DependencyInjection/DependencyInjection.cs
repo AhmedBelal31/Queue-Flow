@@ -15,6 +15,7 @@ using QueueFlow.Features.Employees.Services;
 using QueueFlow.Features.Providers.Services;
 using QueueFlow.Features.Providers.Validators;
 using QueueFlow.Features.Services.Services;
+using QueueFlow.Features.WorkingHours.Services;
 
 namespace QueueFlow.Common.DependencyInjection;
 
@@ -88,6 +89,7 @@ public static class DependencyInjection
         services.AddScoped<IProviderService, ProviderService>();
         services.AddScoped<IEmployeeService, EmployeeService>();
         services.AddScoped<IServicesService, ServicesService>();
+        services.AddScoped<IWorkingHoursService, WorkingHoursService>();
 
         services.AddScoped<ValidationFilter>();
 
