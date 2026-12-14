@@ -15,6 +15,8 @@ public static class DatabaseExceptionMapper
             "A provider with this phone number already exists.",
         ["IX_Users_Email"] =
             "A user with this email already exists.",
+        ["IX_WorkingHours_ProviderId_DayOfWeek"] =
+            "Working hours for this day already exist for this provider.",
 
         // Future examples:
         // ["IX_Users_Email"] = "A user with this email already exists.",

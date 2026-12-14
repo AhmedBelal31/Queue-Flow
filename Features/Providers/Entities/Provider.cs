@@ -1,6 +1,7 @@
 using QueueFlow.Features.Auth.Entities;
 using QueueFlow.Features.Employees.Entities;
 using QueueFlow.Features.Services.Entities;
+using QueueFlow.Features.WorkingHours.Entities;
 
 namespace QueueFlow.Features.Providers.Entities;
 
@@ -31,4 +32,6 @@ public class Provider
     public ICollection<Employee> Employees { get; set; }
         = new List<Employee>();
 
+    public ICollection<WorkingHour> WorkingHours { get; set; }
+        = new List<WorkingHour>();
 }

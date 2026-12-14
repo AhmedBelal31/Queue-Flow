@@ -16,7 +16,7 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261213145412_AddAuthUsers";
+    public override string LastMigrationId => "20261214095625_AddWorkingHours";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -257,6 +257,36 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("Services");
             });
 
+        modelBuilder.Entity("QueueFlow.Features.WorkingHours.Entities.WorkingHour", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<TimeOnly>("CloseTime")
+                    .HasColumnType("time");
+
+                b.Property<int>("DayOfWeek")
+                    .HasColumnType("int");
+
+                b.Property<bool>("IsClosed")
+                    .HasColumnType("bit");
+
+                b.Property<TimeOnly>("OpenTime")
+                    .HasColumnType("time");
+
+                b.Property<Guid>("ProviderId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("Id");
+
+                b.HasIndex("ProviderId", "DayOfWeek")
+                    .IsUnique()
+                    .HasDatabaseName("IX_WorkingHours_ProviderId_DayOfWeek");
+
+                b.ToTable("WorkingHours");
+            });
+
         modelBuilder.Entity("QueueFlow.Features.Appointments.Entities.Appointment", b =>
             {
                 b.HasOne("QueueFlow.Features.Customers.Entities.Customer", "Customer")
@@ -326,6 +356,17 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
             {
                 b.HasOne("QueueFlow.Features.Providers.Entities.Provider", "Provider")
                     .WithMany("Services")
+                    .HasForeignKey("ProviderId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("Provider");
+            });
+
+        modelBuilder.Entity("QueueFlow.Features.WorkingHours.Entities.WorkingHour", b =>
+            {
+                b.HasOne("QueueFlow.Features.Providers.Entities.Provider", "Provider")
+                    .WithMany()
                     .HasForeignKey("ProviderId")
                     .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired();
