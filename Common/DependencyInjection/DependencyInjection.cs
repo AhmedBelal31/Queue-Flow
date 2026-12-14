@@ -13,6 +13,7 @@ using QueueFlow.Features.Auth.Entities;
 using QueueFlow.Features.Auth.Options;
 using QueueFlow.Features.Auth.Services;
 using QueueFlow.Features.Employees.Services;
+using QueueFlow.Features.Holidays.Services;
 using QueueFlow.Features.Providers.Services;
 using QueueFlow.Features.Providers.Validators;
 using QueueFlow.Features.Services.Services;
@@ -91,6 +92,7 @@ public static class DependencyInjection
         services.AddScoped<IEmployeeService, EmployeeService>();
         services.AddScoped<IServicesService, ServicesService>();
         services.AddScoped<IWorkingHoursService, WorkingHoursService>();
+        services.AddScoped<IHolidayService, HolidayService>();
 
         services.AddScoped<ValidationFilter>();
 
