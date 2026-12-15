@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using QueueFlow.Common.Exceptions;
 using QueueFlow.Data;
+using QueueFlow.Features.Notifications.Services;
 using QueueFlow.Features.Queues.DTOs;
 using QueueFlow.Features.Queues.Entities;
 using QueueFlow.Features.Queues.Enums;
@@ -9,6 +10,7 @@ namespace QueueFlow.Features.Queues.Services;
 
 public class QueueService(
     QueueFlowDbContext context,
+    INotificationService notificationService,
     ILogger<QueueService> logger) : IQueueService
 {
     public async Task<QueueResponse> CreateAsync(
@@ -159,7 +161,15 @@ public class QueueService(
             queue.Id,
             status);
 
-        return MapToResponse(queue, queue.Service.Name);
+        var response = MapToResponse(queue, queue.Service.Name);
+
+        await notificationService.NotifyQueueGroupAsync(
+            queue.Id,
+            "QueueStatusChanged",
+            response,
+            cancellationToken);
+
+        return response;
     }
 
     public async Task DeleteAsync(

@@ -16,6 +16,8 @@ using QueueFlow.Features.Auth.Options;
 using QueueFlow.Features.Auth.Services;
 using QueueFlow.Features.Employees.Services;
 using QueueFlow.Features.Holidays.Services;
+using QueueFlow.Features.Notifications.Options;
+using QueueFlow.Features.Notifications.Services;
 using QueueFlow.Features.Providers.Services;
 using QueueFlow.Features.Providers.Validators;
 using QueueFlow.Features.Queues.Services;
@@ -32,6 +34,7 @@ public static class DependencyInjection
         IConfiguration configuration)
     {
         services.Configure<JwtOptions>(configuration.GetSection(JwtOptions.SectionName));
+        services.Configure<FirebaseOptions>(configuration.GetSection(FirebaseOptions.SectionName));
 
         var jwtOptions = configuration.GetSection(JwtOptions.SectionName).Get<JwtOptions>()
             ?? new JwtOptions();
@@ -49,9 +52,26 @@ public static class DependencyInjection
                     ValidAudience = jwtOptions.Audience,
                     IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtOptions.Key))
                 };
+
+                options.Events = new JwtBearerEvents
+                {
+                    OnMessageReceived = context =>
+                    {
+                        var accessToken = context.Request.Query["access_token"];
+                        var path = context.HttpContext.Request.Path;
+
+                        if (!string.IsNullOrEmpty(accessToken) && path.StartsWithSegments("/hubs/queue"))
+                        {
+                            context.Token = accessToken;
+                        }
+
+                        return Task.CompletedTask;
+                    }
+                };
             });
 
         services.AddAuthorization();
+        services.AddSignalR();
 
         services.AddValidatorsFromAssemblyContaining<CreateProviderRequestValidator>();
 
@@ -116,6 +136,8 @@ public static class DependencyInjection
         services.AddHostedService<TicketExpirationService>();
         services.AddScoped<IAppointmentService, AppointmentService>();
         services.AddHostedService<AppointmentHoldExpirationService>();
+        services.AddSingleton<IFcmPushService, FirebasePushService>();
+        services.AddScoped<INotificationService, NotificationService>();
 
         services.AddScoped<ValidationFilter>();
 

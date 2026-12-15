@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using QueueFlow.Common.Data;
 using QueueFlow.Common.DependencyInjection;
 using QueueFlow.Data;
+using QueueFlow.Features.Notifications.Hubs;
 using QueueFlow.Middleware;
 using Scalar.AspNetCore;
 using Serilog;
@@ -69,5 +70,6 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+app.MapHub<QueueHub>("/hubs/queue");
 
 app.Run();

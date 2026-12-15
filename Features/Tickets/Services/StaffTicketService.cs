@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using QueueFlow.Common.Exceptions;
 using QueueFlow.Data;
 using QueueFlow.Features.Appointments.Enums;
+using QueueFlow.Features.Notifications.Services;
 using QueueFlow.Features.Tickets.DTOs;
 using QueueFlow.Features.Tickets.Enums;
 using QueueFlow.Features.Tickets.Mappings;
@@ -10,6 +11,7 @@ namespace QueueFlow.Features.Tickets.Services;
 
 public class StaffTicketService(
     QueueFlowDbContext context,
+    INotificationService notificationService,
     ILogger<StaffTicketService> logger) : IStaffTicketService
 {
     private const int MaxConcurrencyRetries = 3;
@@ -33,6 +35,7 @@ public class StaffTicketService(
             }
 
             var nextTicket = await context.QueueTickets
+                .Include(t => t.Customer)
                 .Where(t => t.QueueId == queueId && t.Status == TicketStatus.Waiting)
                 .OrderBy(t => t.TicketNumber)
                 .FirstOrDefaultAsync(cancellationToken);
@@ -56,7 +59,28 @@ public class StaffTicketService(
                     queueId,
                     employeeId);
 
-                return nextTicket.ToResponse(queue.Name, 0, queue.Service.DurationInMinutes);
+                var response = nextTicket.ToResponse(queue.Name, 0, queue.Service.DurationInMinutes);
+
+                await notificationService.SendToUserAsync(
+                    nextTicket.Customer.UserId,
+                    "It's your turn!",
+                    $"Ticket #{nextTicket.TicketNumber} has been called for {queue.Name}.",
+                    new Dictionary<string, string>
+                    {
+                        ["type"] = "TicketCalled",
+                        ["queueId"] = queueId.ToString(),
+                        ["ticketId"] = nextTicket.Id.ToString(),
+                        ["ticketNumber"] = nextTicket.TicketNumber.ToString()
+                    },
+                    cancellationToken);
+
+                await notificationService.NotifyQueueGroupAsync(
+                    queueId,
+                    "TicketCalled",
+                    response,
+                    cancellationToken);
+
+                return response;
             }
             catch (DbUpdateConcurrencyException) when (attempt < MaxConcurrencyRetries)
             {
