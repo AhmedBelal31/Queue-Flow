@@ -14,6 +14,7 @@ using QueueFlow.Features.Appointments.Services;
 using QueueFlow.Features.Auth.Entities;
 using QueueFlow.Features.Auth.Options;
 using QueueFlow.Features.Auth.Services;
+using QueueFlow.Features.Dashboard.Services;
 using QueueFlow.Features.Employees.Services;
 using QueueFlow.Features.Holidays.Services;
 using QueueFlow.Features.Notifications.Options;
@@ -72,6 +73,17 @@ public static class DependencyInjection
 
         services.AddAuthorization();
         services.AddSignalR();
+
+        services.AddCors(options =>
+        {
+            options.AddPolicy("AllowFrontend", policy =>
+            {
+                policy.SetIsOriginAllowed(_ => true)
+                    .AllowAnyHeader()
+                    .AllowAnyMethod()
+                    .AllowCredentials();
+            });
+        });
 
         services.AddValidatorsFromAssemblyContaining<CreateProviderRequestValidator>();
 
@@ -138,6 +150,7 @@ public static class DependencyInjection
         services.AddHostedService<AppointmentHoldExpirationService>();
         services.AddSingleton<IFcmPushService, FirebasePushService>();
         services.AddScoped<INotificationService, NotificationService>();
+        services.AddScoped<IDashboardService, DashboardService>();
 
         services.AddScoped<ValidationFilter>();
 
