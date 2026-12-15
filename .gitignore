@@ -54,3 +54,5 @@ artifacts/
 appsettings.Local.json
 appsettings.*.Local.json
 *.env
+*firebase*adminsdk*.json
+firebase-service-account.json
