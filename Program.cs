@@ -26,14 +26,6 @@ builder.Host.UseSerilog((context, configuration) =>
         "Logs",
         "queueflow-.log"
     );
-
-    // configuration
-    //     .MinimumLevel.Information()
-    //     .WriteTo.Console()
-    //     .WriteTo.File(
-    //         path: logPath,
-    //         rollingInterval: RollingInterval.Day
-    //     );
     configuration
         .ReadFrom.Configuration(context.Configuration)
         .Enrich.FromLogContext()
@@ -53,7 +45,7 @@ app.UseExceptionHandler();
 
 app.UseSerilogRequestLogging();
 
-// app.UseHttpsRedirection();
+app.UseHttpsRedirection();
 
 if (app.Environment.IsDevelopment())
 {
