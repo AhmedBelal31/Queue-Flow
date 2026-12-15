@@ -19,6 +19,7 @@ using QueueFlow.Features.Providers.Services;
 using QueueFlow.Features.Providers.Validators;
 using QueueFlow.Features.Queues.Services;
 using QueueFlow.Features.Services.Services;
+using QueueFlow.Features.Tickets.Services;
 using QueueFlow.Features.WorkingHours.Services;
 
 namespace QueueFlow.Common.DependencyInjection;
@@ -109,6 +110,9 @@ public static class DependencyInjection
         services.AddScoped<IWorkingHoursService, WorkingHoursService>();
         services.AddScoped<IHolidayService, HolidayService>();
         services.AddScoped<IQueueService, QueueService>();
+        services.AddScoped<ICustomerTicketService, CustomerTicketService>();
+        services.AddScoped<IStaffTicketService, StaffTicketService>();
+        services.AddHostedService<TicketExpirationService>();
 
         services.AddScoped<ValidationFilter>();
 
