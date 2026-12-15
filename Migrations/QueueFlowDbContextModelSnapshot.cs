@@ -16,7 +16,7 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261215104312_AddQueues";
+    public override string LastMigrationId => "20261215120151_AddProviderNoShowTimeout";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -228,6 +228,11 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(150)
                     .HasColumnType("nvarchar(150)");
 
+                b.Property<int>("NoShowTimeoutMinutes")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasDefaultValue(2);
+
                 b.Property<string>("PhoneNumber")
                     .IsRequired()
                     .HasMaxLength(20)
@@ -332,6 +337,55 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("ProviderId");
 
                 b.ToTable("Services");
+            });
+
+        modelBuilder.Entity("QueueFlow.Features.Tickets.Entities.QueueTicket", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTime?>("CalledAt")
+                    .HasColumnType("datetime2");
+
+                b.Property<DateTime?>("CompletedAt")
+                    .HasColumnType("datetime2");
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("datetime2");
+
+                b.Property<Guid>("CustomerId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<Guid>("QueueId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion");
+
+                b.Property<Guid?>("ServedByEmployeeId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<int>("Status")
+                    .HasColumnType("int");
+
+                b.Property<int>("TicketNumber")
+                    .HasColumnType("int");
+
+                b.HasKey("Id");
+
+                b.HasIndex("CustomerId");
+
+                b.HasIndex("ServedByEmployeeId");
+
+                b.HasIndex("QueueId", "TicketNumber")
+                    .IsUnique()
+                    .HasDatabaseName("IX_QueueTickets_QueueId_TicketNumber");
+
+                b.ToTable("QueueTickets");
             });
 
         modelBuilder.Entity("QueueFlow.Features.WorkingHours.Entities.WorkingHour", b =>
@@ -443,13 +497,13 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
         modelBuilder.Entity("QueueFlow.Features.Queues.Entities.Queue", b =>
             {
                 b.HasOne("QueueFlow.Features.Providers.Entities.Provider", "Provider")
-                    .WithMany()
+                    .WithMany("Queues")
                     .HasForeignKey("ProviderId")
                     .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired();
 
                 b.HasOne("QueueFlow.Features.Services.Entities.Service", "Service")
-                    .WithMany()
+                    .WithMany("Queues")
                     .HasForeignKey("ServiceId")
                     .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired();
@@ -470,6 +524,32 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("Provider");
             });
 
+        modelBuilder.Entity("QueueFlow.Features.Tickets.Entities.QueueTicket", b =>
+            {
+                b.HasOne("QueueFlow.Features.Customers.Entities.Customer", "Customer")
+                    .WithMany("Tickets")
+                    .HasForeignKey("CustomerId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("QueueFlow.Features.Queues.Entities.Queue", "Queue")
+                    .WithMany("Tickets")
+                    .HasForeignKey("QueueId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("QueueFlow.Features.Employees.Entities.Employee", "ServedByEmployee")
+                    .WithMany("ServedTickets")
+                    .HasForeignKey("ServedByEmployeeId")
+                    .OnDelete(DeleteBehavior.SetNull);
+
+                b.Navigation("Customer");
+
+                b.Navigation("Queue");
+
+                b.Navigation("ServedByEmployee");
+            });
+
         modelBuilder.Entity("QueueFlow.Features.WorkingHours.Entities.WorkingHour", b =>
             {
                 b.HasOne("QueueFlow.Features.Providers.Entities.Provider", "Provider")
@@ -484,11 +564,15 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
         modelBuilder.Entity("QueueFlow.Features.Customers.Entities.Customer", b =>
             {
                 b.Navigation("Appointments");
+
+                b.Navigation("Tickets");
             });
 
         modelBuilder.Entity("QueueFlow.Features.Employees.Entities.Employee", b =>
             {
                 b.Navigation("Appointments");
+
+                b.Navigation("ServedTickets");
             });
 
         modelBuilder.Entity("QueueFlow.Features.Providers.Entities.Provider", b =>
@@ -497,14 +581,23 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
 
                 b.Navigation("Holidays");
 
+                b.Navigation("Queues");
+
                 b.Navigation("Services");
 
                 b.Navigation("WorkingHours");
             });
 
+        modelBuilder.Entity("QueueFlow.Features.Queues.Entities.Queue", b =>
+            {
+                b.Navigation("Tickets");
+            });
+
         modelBuilder.Entity("QueueFlow.Features.Services.Entities.Service", b =>
             {
                 b.Navigation("Appointments");
+
+                b.Navigation("Queues");
             });
 #pragma warning restore 612, 618
     }

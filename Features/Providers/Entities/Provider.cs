@@ -24,6 +24,8 @@ public class Provider
     
     public bool IsActive { get; set; } = true;
 
+    public int NoShowTimeoutMinutes { get; set; } = 2;
+
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
     // Navigation Property

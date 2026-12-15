@@ -1,6 +1,7 @@
 using QueueFlow.Features.Appointments.Entities;
 using QueueFlow.Features.Auth.Entities;
 using QueueFlow.Features.Providers.Entities;
+using QueueFlow.Features.Tickets.Entities;
 
 namespace QueueFlow.Features.Employees.Entities;
 
@@ -25,4 +26,7 @@ public class Employee
 
     public ICollection<Appointment> Appointments { get; set; }
         = new List<Appointment>();
+
+    public ICollection<QueueTicket> ServedTickets { get; set; }
+        = new List<QueueTicket>();
 }

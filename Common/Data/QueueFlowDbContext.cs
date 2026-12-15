@@ -8,6 +8,7 @@ using QueueFlow.Features.Holidays.Entities;
 using QueueFlow.Features.Providers.Entities;
 using QueueFlow.Features.Queues.Entities;
 using QueueFlow.Features.Services.Entities;
+using QueueFlow.Features.Tickets.Entities;
 using QueueFlow.Features.WorkingHours.Entities;
 
 namespace QueueFlow.Data;
@@ -31,6 +32,8 @@ public class QueueFlowDbContext(DbContextOptions<QueueFlowDbContext> options) : 
     public DbSet<ProviderHoliday> ProviderHolidays => Set<ProviderHoliday>();
 
     public DbSet<Queue> Queues => Set<Queue>();
+
+    public DbSet<QueueTicket> QueueTickets => Set<QueueTicket>();
 
     
     public override async Task<int> SaveChangesAsync(

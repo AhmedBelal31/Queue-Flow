@@ -1,6 +1,7 @@
 using QueueFlow.Features.Providers.Entities;
 using QueueFlow.Features.Queues.Enums;
 using QueueFlow.Features.Services.Entities;
+using QueueFlow.Features.Tickets.Entities;
 
 namespace QueueFlow.Features.Queues.Entities;
 
@@ -29,4 +30,6 @@ public class Queue
     public Provider Provider { get; set; } = null!;
 
     public Service Service { get; set; } = null!;
+
+    public ICollection<QueueTicket> Tickets { get; set; } = new List<QueueTicket>();
 }

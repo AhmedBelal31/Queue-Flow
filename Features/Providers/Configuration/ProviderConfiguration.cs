@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using QueueFlow.Features.Providers.Entities;
 
@@ -32,6 +32,9 @@ public class ProviderConfiguration
 
         builder.Property(p => p.IsActive)
             .HasDefaultValue(true);
+
+        builder.Property(p => p.NoShowTimeoutMinutes)
+            .HasDefaultValue(2);
 
         // One Provider has many Services
         builder.HasMany(p => p.Services)
