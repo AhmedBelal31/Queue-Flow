@@ -5,7 +5,7 @@ import { Router } from '@angular/router';
 import { ToastService } from '../../../core/services/toast.service';
 import { StatusBadgeComponent } from '../../../shared/components/status-badge.component';
 import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
-import { ProviderItem, QueueItem, ServiceItem, WorkingHourItem } from '../../provider/models/provider.models';
+import { AvailableSlot, EmployeeItem, ProviderItem, QueueItem, ServiceItem, WorkingHourItem } from '../../provider/models/provider.models';
 import { ProviderWorkspaceService } from '../../provider/services/provider-workspace.service';
 
 @Component({
@@ -89,6 +89,65 @@ import { ProviderWorkspaceService } from '../../provider/services/provider-works
                 }
               </div>
 
+              <!-- Book Appointment (3-Minute Hold Slot Picker) -->
+              @if (services().length > 0 && employees().length > 0) {
+                <div class="space-y-3 rounded-2xl border border-[#EAE5DC] bg-[#FBF9F5] p-5">
+                  <div class="flex items-center justify-between">
+                    <h3 class="text-xs font-bold uppercase tracking-widest text-[#1B4332]">{{ 'explore.bookAppointment' | t }}</h3>
+                  </div>
+
+                  <div class="grid sm:grid-cols-3 gap-3">
+                    <div>
+                      <label class="block text-[11px] font-semibold text-[#78716C] mb-1">{{ 'explore.pickService' | t }}</label>
+                      <select [(ngModel)]="bookServiceId" class="w-full rounded-xl border border-[#EAE5DC] bg-white px-3 py-2 text-xs">
+                        @for (s of services(); track s.id) {
+                          <option [value]="s.id">{{ s.name }}</option>
+                        }
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold text-[#78716C] mb-1">{{ 'explore.pickStaff' | t }}</label>
+                      <select [(ngModel)]="bookEmployeeId" class="w-full rounded-xl border border-[#EAE5DC] bg-white px-3 py-2 text-xs">
+                        @for (e of employees(); track e.id) {
+                          <option [value]="e.id">{{ e.fullName }}</option>
+                        }
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold text-[#78716C] mb-1">{{ 'explore.pickDate' | t }}</label>
+                      <input type="date" [(ngModel)]="bookDate" class="w-full rounded-xl border border-[#EAE5DC] bg-white px-3 py-2 text-xs" />
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    (click)="loadSlots()"
+                    class="rounded-xl bg-[#1B4332] px-4 py-2 text-xs font-semibold text-[#FBF9F5] hover:bg-[#143326] transition-colors cursor-pointer"
+                  >
+                    {{ 'explore.checkSlots' | t }}
+                  </button>
+
+                  @if (slotsLoaded()) {
+                    @if (slots().length === 0) {
+                      <p class="text-xs text-[#78716C] pt-1">{{ 'explore.noSlots' | t }}</p>
+                    } @else {
+                      <p class="text-[11px] text-[#78716C]">{{ 'explore.holdSlotHint' | t }}</p>
+                      <div class="flex flex-wrap gap-2 pt-1">
+                        @for (slot of slots(); track slot.startTime) {
+                          <button
+                            type="button"
+                            (click)="holdSlot(slot)"
+                            class="rounded-xl border border-[#1B4332]/30 bg-white px-3 py-1.5 text-xs font-semibold text-[#1B4332] hover:bg-[#1B4332] hover:text-white transition-colors tabular-nums cursor-pointer"
+                          >
+                            {{ slot.startTime.slice(0, 5) }}
+                          </button>
+                        }
+                      </div>
+                    }
+                  }
+                </div>
+              }
+
               <!-- Services -->
               <div class="space-y-3">
                 <h3 class="text-xs font-bold uppercase tracking-widest text-[#1B4332]">{{ 'mgmt.services' | t }}</h3>
@@ -136,9 +195,15 @@ export class CustomerExplorePage implements OnInit {
   readonly selectedProvider = signal<ProviderItem | null>(null);
   readonly queues = signal<QueueItem[]>([]);
   readonly services = signal<ServiceItem[]>([]);
+  readonly employees = signal<EmployeeItem[]>([]);
   readonly hours = signal<WorkingHourItem[]>([]);
+  readonly slots = signal<AvailableSlot[]>([]);
+  readonly slotsLoaded = signal(false);
 
   search = '';
+  bookServiceId = '';
+  bookEmployeeId = '';
+  bookDate = new Date().toISOString().slice(0, 10);
 
   ngOnInit(): void {
     this.loadProviders();
@@ -155,9 +220,40 @@ export class CustomerExplorePage implements OnInit {
 
   selectProvider(p: ProviderItem): void {
     this.selectedProvider.set(p);
+    this.slots.set([]);
+    this.slotsLoaded.set(false);
     this.service.getQueues(p.id).subscribe((q) => this.queues.set(q));
-    this.service.getServices(p.id, true).subscribe((s) => this.services.set(s));
+    this.service.getServices(p.id, true).subscribe((s) => {
+      this.services.set(s);
+      this.bookServiceId = s[0]?.id ?? '';
+    });
+    this.service.getProviderEmployees(p.id).subscribe((e) => {
+      this.employees.set(e);
+      this.bookEmployeeId = e[0]?.id ?? '';
+    });
     this.service.getWorkingHours(p.id).subscribe((h) => this.hours.set(h));
+  }
+
+  loadSlots(): void {
+    if (!this.bookServiceId || !this.bookEmployeeId || !this.bookDate) return;
+    this.service.getAvailableSlots(this.bookServiceId, this.bookEmployeeId, this.bookDate).subscribe((list) => {
+      this.slots.set(list);
+      this.slotsLoaded.set(true);
+    });
+  }
+
+  holdSlot(slot: AvailableSlot): void {
+    const appointmentDate = `${this.bookDate}T${slot.startTime}`;
+    this.service
+      .bookAppointment({
+        serviceId: this.bookServiceId,
+        employeeId: this.bookEmployeeId,
+        appointmentDate
+      })
+      .subscribe(() => {
+        this.toast.success('Slot held for 3 minutes! Confirm it in My Appointments.');
+        void this.router.navigate(['/customer/appointments']);
+      });
   }
 
   joinQueue(queueId: string): void {

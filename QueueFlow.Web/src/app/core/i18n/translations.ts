@@ -231,6 +231,13 @@ export const TRANSLATIONS: Record<Lang, Record<string, string>> = {
     'explore.viewQueues': 'View Open Queues',
     'explore.joinQueue': 'Take Ticket',
     'explore.noOpenQueues': 'No open queues right now.',
+    'explore.bookAppointment': 'Book Appointment (3-Min Hold)',
+    'explore.pickService': 'Service',
+    'explore.pickStaff': 'Doctor / Staff',
+    'explore.pickDate': 'Date',
+    'explore.checkSlots': 'Show Available Slots',
+    'explore.noSlots': 'No available slots on this date.',
+    'explore.holdSlotHint': 'Click a time slot to hold it for 3 minutes, then confirm in My Appointments.',
 
     // Customer Tickets
     'tickets.title': 'My Queue Tickets',
@@ -483,6 +490,13 @@ export const TRANSLATIONS: Record<Lang, Record<string, string>> = {
     'explore.viewQueues': 'شوف الطوابير المفتوحة',
     'explore.joinQueue': 'احجز دورك',
     'explore.noOpenQueues': 'مفيش طوابير مفتوحة دلوقتي.',
+    'explore.bookAppointment': 'احجز ميعاد (حجز مؤقت 3 دقايق)',
+    'explore.pickService': 'الخدمة',
+    'explore.pickStaff': 'الدكتور / الموظف',
+    'explore.pickDate': 'اليوم',
+    'explore.checkSlots': 'شوف المواعيد المتاحة',
+    'explore.noSlots': 'مفيش مواعيد فاضية في اليوم ده.',
+    'explore.holdSlotHint': 'اضغط على أي ميعاد متاح عشان يتحجزلك 3 دقايق، وبعدها أكّده من مواعيدي.',
 
     // Customer Tickets
     'tickets.title': 'تذاكري في الطابور',

@@ -12,7 +12,7 @@ public static class DependencyInjection
         services
             .AddAuthConfiguration(configuration)
             .AddApiDocumentation()
-            .AddWebApiConfiguration()
+            .AddWebApiConfiguration(configuration)
             .AddFeatureServices(configuration);
 
         return services;

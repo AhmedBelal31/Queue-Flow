@@ -268,3 +268,28 @@ In `Development` mode, `DbSeeder` automatically populates realistic sample data 
 - [x] Appointments Booking & Scheduling (3-min Hold + Filtered Unique Index)
 - [x] Real-time Notifications (SignalR Hub + Firebase FCM + In-App)
 - [x] Provider Dashboard & Analytics + CORS
+- [x] Production Hardening (`/health` HealthChecks, IP Rate Limiting, Configurable CORS)
+- [x] Angular 20 + Tailwind CSS v4 Frontend (`QueueFlow.Web`) with EN/AR RTL Localization
+
+---
+
+## Frontend — `QueueFlow.Web` (Angular 20 + Tailwind CSS v4)
+
+Located in [`QueueFlow.Web/`](./QueueFlow.Web), built with **Standalone Components, Signals, `OnPush`, `inject()`**, and a **Warm Editorial** design system (`#FBF9F5` Ivory, `#1B4332` Forest Green, `#D96B43` Terracotta) with full **English & Egyptian Arabic (RTL/LTR)** switching.
+
+### Run Frontend Locally
+```bash
+cd QueueFlow.Web
+npm install
+npm start
+# Open http://localhost:4200
+```
+
+### Deployment (MonsterASP.NET + Vercel)
+1. **Backend (MonsterASP.NET):**
+   - Publish with `dotnet publish -c Release` and upload to MonsterASP.
+   - Configure `ConnectionStrings__DefaultConnection`, `Jwt__Key`, and `Cors__AllowedOrigins__0` (`https://your-app.vercel.app`) in MonsterASP environment settings.
+   - Verify health at `https://your-api.runasp.net/health`.
+2. **Frontend (Vercel):**
+   - Update `QueueFlow.Web/src/environments/environment.prod.ts` with your MonsterASP API & SignalR Hub URLs.
+   - Import the repo on **Vercel** with Root Directory set to `QueueFlow.Web` (`vercel.json` handles SPA rewrites automatically).

@@ -147,6 +147,12 @@ export class ProviderWorkspaceService {
     return this.http.patch<ApiResponse<TicketItem>>(`${this.api}/tickets/${ticketId}/cancel`, {}).pipe(map((r) => r.data));
   }
 
+  getProviderEmployees(providerId: string): Observable<EmployeeItem[]> {
+    return this.http
+      .get<ApiResponse<EmployeeItem[]>>(`${this.api}/employees/provider/${providerId}`)
+      .pipe(map((r) => r.data));
+  }
+
   getAvailableSlots(serviceId: string, employeeId: string, date: string): Observable<AvailableSlot[]> {
     const params = new HttpParams()
       .set('serviceId', serviceId)

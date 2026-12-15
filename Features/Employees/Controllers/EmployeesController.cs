@@ -45,6 +45,22 @@ public class EmployeesController(IEmployeeService employeeService) : ControllerB
     }
 
     /// <summary>
+    /// Lists all active employees for a specific provider (for customer appointment booking).
+    /// </summary>
+    [AllowAnonymous]
+    [HttpGet("provider/{providerId:guid}")]
+    [EndpointName("GetEmployeesByProvider")]
+    [EndpointSummary("List employees by provider")]
+    [ProducesResponseType<ApiResponse<List<EmployeeResponse>>>(StatusCodes.Status200OK)]
+    public async Task<ActionResult<List<EmployeeResponse>>> GetByProvider(
+        Guid providerId,
+        CancellationToken cancellationToken)
+    {
+        var result = await employeeService.GetAllByProviderAsync(providerId, cancellationToken);
+        return Ok(result);
+    }
+
+    /// <summary>
     /// Lists all employees belonging to the authenticated provider.
     /// </summary>
     [HttpGet]
