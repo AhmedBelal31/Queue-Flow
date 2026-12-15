@@ -1,0 +1,43 @@
+name: Deploy Backend to MonsterASP
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '**.cs'
+      - 'QueueFlow.csproj'
+      - 'appsettings.json'
+      - '.github/workflows/deploy-backend.yml'
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 11 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.x'
+          dotnet-quality: 'preview'
+
+      - name: Publish self-contained win-x86
+        run: dotnet publish QueueFlow.csproj -c Release -r win-x86 --self-contained true -o ./publish
+
+      - name: Deploy to MonsterASP via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.MONSTERASP_FTP_SERVER }}
+          username: ${{ secrets.MONSTERASP_FTP_USERNAME }}
+          password: ${{ secrets.MONSTERASP_FTP_PASSWORD }}
+          local-dir: ./publish/
+          server-dir: /wwwroot/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            appsettings.Production.json
+            firebase-service-account.json
+            Logs/**
