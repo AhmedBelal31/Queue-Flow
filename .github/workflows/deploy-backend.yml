@@ -27,12 +27,20 @@ jobs:
       - name: Publish self-contained win-x86
         run: dotnet publish QueueFlow.csproj -c Release -r win-x86 --self-contained true -o ./publish
 
+      - name: Put IIS app offline to unlock DLLs
+        shell: pwsh
+        run: |
+          "Updating QueueFlow..." | Out-File -FilePath app_offline.htm -Encoding utf8
+          curl.exe -sS -T app_offline.htm "ftp://${{ secrets.MONSTERASP_FTP_SERVER }}/wwwroot/app_offline.htm" --user "${{ secrets.MONSTERASP_FTP_USERNAME }}:${{ secrets.MONSTERASP_FTP_PASSWORD }}" || true
+          Start-Sleep -Seconds 3
+
       - name: Deploy to MonsterASP via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.MONSTERASP_FTP_SERVER }}
           username: ${{ secrets.MONSTERASP_FTP_USERNAME }}
           password: ${{ secrets.MONSTERASP_FTP_PASSWORD }}
+          protocol: ftp
           local-dir: ./publish/
           server-dir: /wwwroot/
           exclude: |
@@ -41,3 +49,9 @@ jobs:
             appsettings.Production.json
             firebase-service-account.json
             Logs/**
+
+      - name: Bring IIS app back online
+        if: always()
+        shell: pwsh
+        run: |
+          curl.exe -sS "ftp://${{ secrets.MONSTERASP_FTP_SERVER }}/" --user "${{ secrets.MONSTERASP_FTP_USERNAME }}:${{ secrets.MONSTERASP_FTP_PASSWORD }}" -Q "DELE /wwwroot/app_offline.htm" || true
