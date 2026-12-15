@@ -1,4 +1,4 @@
-﻿using QueueFlow.Features.Appointments.Enums;
+using QueueFlow.Features.Appointments.Enums;
 using QueueFlow.Features.Customers.Entities;
 using QueueFlow.Features.Employees.Entities;
 using QueueFlow.Features.Services.Entities;
@@ -17,6 +17,8 @@ public class Appointment
 
     public DateTime AppointmentDate { get; set; }
 
+    public DateTime EndDate { get; set; }
+
     public int TicketNumber { get; set; }
 
     public decimal PriceAtBooking { get; set; }
@@ -24,7 +26,11 @@ public class Appointment
     public AppointmentStatus Status { get; set; }
         = AppointmentStatus.Pending;
 
+    public DateTime? HoldExpiresAt { get; set; }
+
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+    public byte[] RowVersion { get; set; } = [];
 
     // Navigation Properties
     public Customer Customer { get; set; } = null!;

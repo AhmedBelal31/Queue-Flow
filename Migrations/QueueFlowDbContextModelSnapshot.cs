@@ -16,7 +16,7 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261215120151_AddProviderNoShowTimeout";
+    public override string LastMigrationId => "20261215130904_AddAppointmentHoldAndConcurrency";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -42,9 +42,21 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
                 b.Property<Guid>("CustomerId")
                     .HasColumnType("uniqueidentifier");
 
+                b.Property<DateTime>("EndDate")
+                    .HasColumnType("datetime2");
+
+                b.Property<DateTime?>("HoldExpiresAt")
+                    .HasColumnType("datetime2");
+
                 b.Property<decimal>("PriceAtBooking")
                     .HasPrecision(18, 2)
                     .HasColumnType("decimal(18,2)");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion");
 
                 b.Property<Guid?>("ServedByEmployeeId")
                     .HasColumnType("uniqueidentifier");
@@ -62,9 +74,12 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
 
                 b.HasIndex("CustomerId");
 
-                b.HasIndex("ServedByEmployeeId");
-
                 b.HasIndex("ServiceId");
+
+                b.HasIndex("ServedByEmployeeId", "AppointmentDate")
+                    .IsUnique()
+                    .HasDatabaseName("IX_Appointments_Employee_Date_Active")
+                    .HasFilter("[Status] IN (1, 2, 3) AND [ServedByEmployeeId] IS NOT NULL");
 
                 b.ToTable("Appointments");
             });

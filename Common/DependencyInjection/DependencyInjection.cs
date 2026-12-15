@@ -10,6 +10,7 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using QueueFlow.Common.Exceptions;
 using QueueFlow.Common.Filters;
+using QueueFlow.Features.Appointments.Services;
 using QueueFlow.Features.Auth.Entities;
 using QueueFlow.Features.Auth.Options;
 using QueueFlow.Features.Auth.Services;
@@ -113,6 +114,8 @@ public static class DependencyInjection
         services.AddScoped<ICustomerTicketService, CustomerTicketService>();
         services.AddScoped<IStaffTicketService, StaffTicketService>();
         services.AddHostedService<TicketExpirationService>();
+        services.AddScoped<IAppointmentService, AppointmentService>();
+        services.AddHostedService<AppointmentHoldExpirationService>();
 
         services.AddScoped<ValidationFilter>();
 

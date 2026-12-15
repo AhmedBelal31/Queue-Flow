@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using QueueFlow.Common.Exceptions;
 using QueueFlow.Data;
+using QueueFlow.Features.Appointments.Enums;
 using QueueFlow.Features.Tickets.DTOs;
 using QueueFlow.Features.Tickets.Enums;
 using QueueFlow.Features.Tickets.Mappings;
@@ -149,16 +150,22 @@ public class StaffTicketService(
             throw new NotFoundException($"Active employee with ID '{newEmployeeId}' was not found for this provider.");
         }
 
-        var isEmployeeBusy = await context.QueueTickets
+        var isEmployeeBusyWithTicket = await context.QueueTickets
             .AnyAsync(
                 t => t.ServedByEmployeeId == newEmployeeId &&
                      t.Status == TicketStatus.InProgress &&
                      t.Id != ticketId,
                 cancellationToken);
 
-        if (isEmployeeBusy)
+        var isEmployeeBusyWithAppointment = await context.Appointments
+            .AnyAsync(
+                a => a.ServedByEmployeeId == newEmployeeId &&
+                     a.Status == AppointmentStatus.InProgress,
+                cancellationToken);
+
+        if (isEmployeeBusyWithTicket || isEmployeeBusyWithAppointment)
         {
-            throw new ConflictException("The selected employee is currently serving another ticket.");
+            throw new ConflictException("The selected employee is currently busy serving another customer.");
         }
 
         ticket.ServedByEmployeeId = newEmployeeId;
