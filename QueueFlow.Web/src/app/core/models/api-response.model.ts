@@ -30,6 +30,7 @@ export interface AuthResponse {
   expiresAt: string;
   userId: string;
   actorId: string | null;
+  providerId?: string | null;
   email: string;
   role: UserRole;
 }
@@ -37,6 +38,7 @@ export interface AuthResponse {
 export interface CurrentUser {
   userId: string;
   actorId: string | null;
+  providerId?: string | null;
   email: string;
   role: UserRole;
   isActive: boolean;

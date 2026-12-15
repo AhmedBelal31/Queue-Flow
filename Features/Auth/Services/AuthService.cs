@@ -137,33 +137,34 @@ public class AuthService(
             throw new NotFoundException("User was not found.");
         }
 
-        var (actorId, displayName, phoneNumber) = user.Role switch
+        var (actorId, providerId, displayName, phoneNumber) = user.Role switch
         {
             UserRole.Customer => await context.Customers
                 .AsNoTracking()
                 .Where(c => c.UserId == user.Id)
-                .Select(c => new ValueTuple<Guid?, string?, string?>(c.Id, c.FullName, c.PhoneNumber))
+                .Select(c => new ValueTuple<Guid?, Guid?, string?, string?>(c.Id, null, c.FullName, c.PhoneNumber))
                 .FirstOrDefaultAsync(cancellationToken),
 
             UserRole.Provider => await context.Providers
                 .AsNoTracking()
                 .Where(p => p.UserId == user.Id)
-                .Select(p => new ValueTuple<Guid?, string?, string?>(p.Id, p.Name, p.PhoneNumber))
+                .Select(p => new ValueTuple<Guid?, Guid?, string?, string?>(p.Id, p.Id, p.Name, p.PhoneNumber))
                 .FirstOrDefaultAsync(cancellationToken),
 
             UserRole.Employee => await context.Employees
                 .AsNoTracking()
                 .Where(e => e.UserId == user.Id)
-                .Select(e => new ValueTuple<Guid?, string?, string?>(e.Id, e.FullName, null))
+                .Select(e => new ValueTuple<Guid?, Guid?, string?, string?>(e.Id, e.ProviderId, e.FullName, null))
                 .FirstOrDefaultAsync(cancellationToken),
 
-            _ => (null, null, null)
+            _ => (null, null, null, null)
         };
 
         return new CurrentUserResponse
         {
             UserId = user.Id,
             ActorId = actorId,
+            ProviderId = providerId,
             Email = user.Email,
             Role = user.Role.ToString(),
             IsActive = user.IsActive,

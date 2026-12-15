@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, effect, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../../core/services/auth.service';
 import { SignalRService } from '../../../core/services/signalr.service';
@@ -20,15 +20,13 @@ import { ProviderWorkspaceService } from '../services/provider-workspace.service
           <p class="text-xs font-bold uppercase tracking-widest text-[#D96B43]">{{ 'nav.queues' | t }}</p>
           <h1 class="text-3xl font-extrabold text-[#1C1917] mt-1">{{ 'queues.title' | t }}</h1>
         </div>
-        @if (auth.role() === 'Provider') {
-          <button
-            type="button"
-            (click)="toggleCreate()"
-            class="rounded-xl bg-[#1B4332] px-4 py-2.5 text-xs font-semibold text-[#FBF9F5] hover:bg-[#143326] transition-colors cursor-pointer"
-          >
-            {{ (showCreate() ? 'common.close' : 'queues.newQueue') | t }}
-          </button>
-        }
+        <button
+          type="button"
+          (click)="toggleCreate()"
+          class="btn-tactile rounded-xl bg-[#1B4332] px-4 py-2.5 text-xs font-semibold text-[#FBF9F5] hover:bg-[#143326] transition-colors cursor-pointer"
+        >
+          {{ (showCreate() ? 'common.close' : 'queues.newQueue') | t }}
+        </button>
       </div>
 
       <!-- Create Queue Form -->
@@ -182,13 +180,28 @@ export class ProviderQueuesPage implements OnInit {
   newQueueDate = new Date().toISOString().slice(0, 10);
   reassignEmployeeId = '';
 
+  private lastLoadedProviderId: string | null = null;
+
+  constructor() {
+    effect(() => {
+      const user = this.auth.currentUser();
+      const pid = user?.providerId || (user?.role === 'Provider' ? user.actorId : null);
+      if (pid && pid !== this.lastLoadedProviderId) {
+        this.lastLoadedProviderId = pid;
+        this.loadData(pid);
+      }
+    });
+  }
+
   ngOnInit(): void {
     this.loadData();
     this.signalR.queueStatusChanged$.subscribe(() => this.loadData());
   }
 
-  loadData(): void {
-    const providerId = this.auth.currentUser()?.actorId;
+  loadData(explicitProviderId?: string): void {
+    const user = this.auth.currentUser();
+    const providerId =
+      explicitProviderId || user?.providerId || (user?.role === 'Provider' ? user.actorId : null);
     if (!providerId) return;
 
     this.service.getQueues(providerId).subscribe((list) => {
@@ -196,21 +209,19 @@ export class ProviderQueuesPage implements OnInit {
       list.forEach((q) => void this.signalR.joinQueueGroup(q.id));
     });
 
-    if (this.auth.role() === 'Provider') {
-      this.service.getServices(providerId, true).subscribe((list) => {
-        this.services.set(list);
-        if (!this.newQueueServiceId && list.length > 0) {
-          this.newQueueServiceId = list[0].id;
-        }
-      });
+    this.service.getServices(providerId, true).subscribe((list) => {
+      this.services.set(list);
+      if (!this.newQueueServiceId && list.length > 0) {
+        this.newQueueServiceId = list[0].id;
+      }
+    });
 
-      this.service.getEmployees().subscribe((list) => {
-        this.employees.set(list);
-        if (!this.reassignEmployeeId && list.length > 0) {
-          this.reassignEmployeeId = list[0].id;
-        }
-      });
-    }
+    this.service.getProviderEmployees(providerId).subscribe((list) => {
+      this.employees.set(list);
+      if (!this.reassignEmployeeId && list.length > 0) {
+        this.reassignEmployeeId = list[0].id;
+      }
+    });
   }
 
   toggleCreate(): void {

@@ -26,7 +26,7 @@ public class QueuesController(
     /// <summary>
     /// Creates a new daily queue for a provider service.
     /// </summary>
-    [Authorize(Roles = "Provider")]
+    [Authorize(Roles = "Provider,Employee")]
     [HttpPost]
     [EndpointName("CreateQueue")]
     [EndpointSummary("Create a new queue")]
@@ -40,7 +40,7 @@ public class QueuesController(
         [FromBody] CreateQueueRequest request,
         CancellationToken cancellationToken)
     {
-        var providerId = User.GetActorId();
+        var providerId = await ResolveProviderIdAsync(cancellationToken);
         if (providerId is null)
         {
             return Forbid();
