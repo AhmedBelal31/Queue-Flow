@@ -3,19 +3,20 @@ import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@ang
 import { FormsModule } from '@angular/forms';
 import { DashboardSummary } from '../models/provider.models';
 import { ProviderWorkspaceService } from '../services/provider-workspace.service';
+import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 
 @Component({
   selector: 'app-provider-overview-page',
   standalone: true,
-  imports: [FormsModule, CurrencyPipe],
+  imports: [FormsModule, CurrencyPipe, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="space-y-8">
       <!-- Page Header -->
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <p class="text-xs font-bold uppercase tracking-widest text-[#D96B43]">Analytics &amp; KPIs</p>
-          <h1 class="text-3xl font-extrabold text-[#1C1917] mt-1">Provider Overview</h1>
+          <p class="text-xs font-bold uppercase tracking-widest text-[#D96B43]">{{ 'nav.overview' | t }}</p>
+          <h1 class="text-3xl font-extrabold text-[#1C1917] mt-1">{{ 'overview.title' | t }}</h1>
         </div>
 
         <div class="flex items-center gap-2.5">
@@ -24,7 +25,7 @@ import { ProviderWorkspaceService } from '../services/provider-workspace.service
             [(ngModel)]="fromDate"
             class="rounded-xl border border-[#EAE5DC] bg-[#FFFFFF] px-3 py-2 text-xs font-medium text-[#1C1917]"
           />
-          <span class="text-xs text-[#78716C]">to</span>
+          <span class="text-xs text-[#78716C]">→</span>
           <input
             type="date"
             [(ngModel)]="toDate"
@@ -35,7 +36,7 @@ import { ProviderWorkspaceService } from '../services/provider-workspace.service
             (click)="load()"
             class="rounded-xl bg-[#1B4332] px-4 py-2 text-xs font-semibold text-[#FBF9F5] hover:bg-[#143326] transition-colors cursor-pointer"
           >
-            Refresh
+            {{ 'common.refresh' | t }}
           </button>
         </div>
       </div>

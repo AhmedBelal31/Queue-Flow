@@ -4,20 +4,21 @@ import { AuthService } from '../../../core/services/auth.service';
 import { SignalRService } from '../../../core/services/signalr.service';
 import { ToastService } from '../../../core/services/toast.service';
 import { StatusBadgeComponent } from '../../../shared/components/status-badge.component';
+import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 import { EmployeeItem, QueueItem, ServiceItem, TicketItem } from '../models/provider.models';
 import { ProviderWorkspaceService } from '../services/provider-workspace.service';
 
 @Component({
   selector: 'app-provider-queues-page',
   standalone: true,
-  imports: [FormsModule, StatusBadgeComponent],
+  imports: [FormsModule, StatusBadgeComponent, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="space-y-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <p class="text-xs font-bold uppercase tracking-widest text-[#D96B43]">Real-Time Operations</p>
-          <h1 class="text-3xl font-extrabold text-[#1C1917] mt-1">Live Queue Desk</h1>
+          <p class="text-xs font-bold uppercase tracking-widest text-[#D96B43]">{{ 'nav.queues' | t }}</p>
+          <h1 class="text-3xl font-extrabold text-[#1C1917] mt-1">{{ 'queues.title' | t }}</h1>
         </div>
         @if (auth.role() === 'Provider') {
           <button
@@ -25,7 +26,7 @@ import { ProviderWorkspaceService } from '../services/provider-workspace.service
             (click)="toggleCreate()"
             class="rounded-xl bg-[#1B4332] px-4 py-2.5 text-xs font-semibold text-[#FBF9F5] hover:bg-[#143326] transition-colors cursor-pointer"
           >
-            {{ showCreate() ? 'Close Form' : '+ Open New Daily Queue' }}
+            {{ (showCreate() ? 'common.close' : 'queues.newQueue') | t }}
           </button>
         }
       </div>
@@ -139,7 +140,7 @@ import { ProviderWorkspaceService } from '../services/provider-workspace.service
 
               <div class="flex items-center justify-between rounded-xl bg-[#FBF9F5] border border-[#EAE5DC] px-4 py-3">
                 <div>
-                  <p class="text-xs text-[#78716C]">Last Issued Ticket</p>
+                  <p class="text-xs text-[#78716C]">{{ 'queues.currentTicket' | t }}</p>
                   <p class="text-2xl font-extrabold text-[#1B4332] tabular-nums">#{{ q.currentTicketNumber }}</p>
                 </div>
                 <button
@@ -148,14 +149,14 @@ import { ProviderWorkspaceService } from '../services/provider-workspace.service
                   [disabled]="q.status !== 'Open'"
                   class="rounded-xl bg-[#D96B43] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#C25832] disabled:opacity-40 transition-colors cursor-pointer"
                 >
-                  Call Next →
+                  {{ 'queues.callNext' | t }}
                 </button>
               </div>
 
               <div class="flex items-center gap-2 pt-1">
-                <button type="button" (click)="setStatus(q.id, 1)" class="rounded-lg border border-[#EAE5DC] px-3 py-1.5 text-xs font-semibold hover:border-[#1B4332] cursor-pointer">Open</button>
-                <button type="button" (click)="setStatus(q.id, 2)" class="rounded-lg border border-[#EAE5DC] px-3 py-1.5 text-xs font-semibold hover:border-[#D97706] cursor-pointer">Pause</button>
-                <button type="button" (click)="setStatus(q.id, 3)" class="rounded-lg border border-[#EAE5DC] px-3 py-1.5 text-xs font-semibold text-[#991B1B] hover:border-[#991B1B] cursor-pointer">Close</button>
+                <button type="button" (click)="setStatus(q.id, 1)" class="rounded-lg border border-[#EAE5DC] px-3 py-1.5 text-xs font-semibold hover:border-[#1B4332] cursor-pointer">{{ 'status.Open' | t }}</button>
+                <button type="button" (click)="setStatus(q.id, 2)" class="rounded-lg border border-[#EAE5DC] px-3 py-1.5 text-xs font-semibold hover:border-[#D97706] cursor-pointer">{{ 'queues.pause' | t }}</button>
+                <button type="button" (click)="setStatus(q.id, 3)" class="rounded-lg border border-[#EAE5DC] px-3 py-1.5 text-xs font-semibold text-[#991B1B] hover:border-[#991B1B] cursor-pointer">{{ 'queues.closeQueue' | t }}</button>
               </div>
             </div>
           }

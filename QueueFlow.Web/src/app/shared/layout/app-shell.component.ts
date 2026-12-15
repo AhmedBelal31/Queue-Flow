@@ -5,10 +5,13 @@ import { map } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { ApiResponse, AppNotification } from '../../core/models/api-response.model';
 import { AuthService } from '../../core/services/auth.service';
+import { I18nService } from '../../core/services/i18n.service';
 import { SignalRService } from '../../core/services/signalr.service';
+import { LangSwitcherComponent } from '../components/lang-switcher.component';
+import { TranslatePipe } from '../pipes/translate.pipe';
 
 interface NavItem {
-  label: string;
+  labelKey: string;
   path: string;
   roles: string[];
 }
@@ -16,18 +19,18 @@ interface NavItem {
 @Component({
   selector: 'app-shell',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, LangSwitcherComponent, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="min-h-screen bg-[#FBF9F5] flex">
       <!-- Warm Editorial Sidebar -->
-      <aside class="hidden md:flex md:w-64 md:flex-col border-r border-[#EAE5DC] bg-[#FFFFFF] px-4 py-6 justify-between shrink-0">
+      <aside class="hidden md:flex md:w-64 md:flex-col border-e border-[#EAE5DC] bg-[#FFFFFF] px-4 py-6 justify-between shrink-0">
         <div class="space-y-8">
           <a routerLink="/" class="flex items-center gap-2.5 px-2">
             <div class="h-9 w-9 rounded-xl bg-[#1B4332] text-[#FBF9F5] flex items-center justify-center font-bold text-lg">Q</div>
             <div>
               <p class="text-lg font-extrabold leading-none text-[#1C1917]">QueueFlow</p>
-              <p class="text-[11px] font-medium text-[#78716C] mt-0.5">{{ auth.role() }} Workspace</p>
+              <p class="text-[11px] font-medium text-[#78716C] mt-0.5">{{ ('role.' + (auth.role() || 'Customer')) | t }} · {{ 'app.workspace' | t }}</p>
             </div>
           </a>
 
@@ -39,7 +42,7 @@ interface NavItem {
                 class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#78716C] hover:bg-[#F4EFE6] hover:text-[#1C1917] transition-colors"
               >
                 <span class="h-1.5 w-1.5 rounded-full bg-current opacity-60"></span>
-                {{ item.label }}
+                {{ item.labelKey | t }}
               </a>
             }
           </nav>
@@ -47,10 +50,10 @@ interface NavItem {
 
         <div class="space-y-3 border-t border-[#EAE5DC] pt-4">
           <div class="flex items-center justify-between px-2 text-xs">
-            <span class="text-[#78716C]">Live SignalR</span>
+            <span class="text-[#78716C]">{{ 'common.liveSignalR' | t }}</span>
             <span class="inline-flex items-center gap-1.5 font-semibold" [class]="signalR.isConnected() ? 'text-[#1B4332]' : 'text-[#78716C]'">
               <span class="h-2 w-2 rounded-full" [class]="signalR.isConnected() ? 'bg-[#15803D]' : 'bg-[#A8A29E]'"></span>
-              {{ signalR.isConnected() ? 'Connected' : 'Offline' }}
+              {{ (signalR.isConnected() ? 'common.connected' : 'common.offline') | t }}
             </span>
           </div>
 
@@ -62,7 +65,7 @@ interface NavItem {
               (click)="logout()"
               class="mt-2.5 w-full rounded-lg border border-[#EAE5DC] bg-white py-1.5 text-xs font-semibold text-[#991B1B] hover:bg-[#FEE2E2]/50 transition-colors cursor-pointer"
             >
-              Sign out
+              {{ 'common.signOut' | t }}
             </button>
           </div>
         </div>
@@ -78,48 +81,52 @@ interface NavItem {
           </div>
 
           <div class="hidden md:block text-sm text-[#78716C]">
-            Signed in as <span class="font-semibold text-[#1C1917]">{{ auth.currentUser()?.displayName || auth.currentUser()?.email }}</span>
+            {{ 'common.signedInAs' | t }} <span class="font-semibold text-[#1C1917]">{{ auth.currentUser()?.displayName || auth.currentUser()?.email }}</span>
           </div>
 
-          <!-- Notifications Bell -->
-          <div class="relative">
-            <button
-              type="button"
-              (click)="toggleNotifications()"
-              class="relative rounded-xl border border-[#EAE5DC] bg-[#FFFFFF] px-3.5 py-2 text-xs font-semibold text-[#1C1917] hover:border-[#1B4332] transition-colors cursor-pointer flex items-center gap-2"
-            >
-              <span>Notifications</span>
-              @if (unreadCount() > 0) {
-                <span class="rounded-full bg-[#D96B43] px-1.5 py-0.5 text-[10px] font-bold text-white tabular-nums">
-                  {{ unreadCount() }}
-                </span>
-              }
-            </button>
+          <div class="flex items-center gap-2.5">
+            <app-lang-switcher />
 
-            @if (notifOpen()) {
-              <div class="absolute right-0 mt-2 w-80 rounded-2xl border border-[#EAE5DC] bg-[#FFFFFF] shadow-xl p-3 space-y-2 z-40">
-                <div class="flex items-center justify-between px-1">
-                  <span class="text-xs font-bold uppercase tracking-wider text-[#78716C]">Recent Alerts</span>
-                  <button type="button" (click)="notifOpen.set(false)" class="text-xs text-[#78716C] cursor-pointer">Close</button>
-                </div>
-                @if (notifications().length === 0) {
-                  <p class="py-6 text-center text-xs text-[#78716C]">No notifications yet.</p>
-                } @else {
-                  <div class="max-h-72 overflow-y-auto space-y-1.5">
-                    @for (n of notifications(); track n.id) {
-                      <div
-                        (click)="markRead(n)"
-                        class="rounded-xl p-2.5 text-xs border transition-colors cursor-pointer"
-                        [class]="n.isRead ? 'border-transparent bg-[#FBF9F5] text-[#78716C]' : 'border-[#D96B43]/30 bg-[#FCEEE8]/40 text-[#1C1917]'"
-                      >
-                        <p class="font-semibold">{{ n.title }}</p>
-                        <p class="mt-0.5 opacity-80">{{ n.message }}</p>
-                      </div>
-                    }
-                  </div>
+            <!-- Notifications Bell -->
+            <div class="relative">
+              <button
+                type="button"
+                (click)="toggleNotifications()"
+                class="relative rounded-xl border border-[#EAE5DC] bg-[#FFFFFF] px-3.5 py-2 text-xs font-semibold text-[#1C1917] hover:border-[#1B4332] transition-colors cursor-pointer flex items-center gap-2"
+              >
+                <span>{{ 'common.notifications' | t }}</span>
+                @if (unreadCount() > 0) {
+                  <span class="rounded-full bg-[#D96B43] px-1.5 py-0.5 text-[10px] font-bold text-white tabular-nums">
+                    {{ unreadCount() }}
+                  </span>
                 }
-              </div>
-            }
+              </button>
+
+              @if (notifOpen()) {
+                <div class="absolute end-0 mt-2 w-80 rounded-2xl border border-[#EAE5DC] bg-[#FFFFFF] shadow-xl p-3 space-y-2 z-40">
+                  <div class="flex items-center justify-between px-1">
+                    <span class="text-xs font-bold uppercase tracking-wider text-[#78716C]">{{ 'common.recentAlerts' | t }}</span>
+                    <button type="button" (click)="notifOpen.set(false)" class="text-xs text-[#78716C] cursor-pointer">{{ 'common.close' | t }}</button>
+                  </div>
+                  @if (notifications().length === 0) {
+                    <p class="py-6 text-center text-xs text-[#78716C]">{{ 'common.noNotifications' | t }}</p>
+                  } @else {
+                    <div class="max-h-72 overflow-y-auto space-y-1.5">
+                      @for (n of notifications(); track n.id) {
+                        <div
+                          (click)="markRead(n)"
+                          class="rounded-xl p-2.5 text-xs border transition-colors cursor-pointer"
+                          [class]="n.isRead ? 'border-transparent bg-[#FBF9F5] text-[#78716C]' : 'border-[#D96B43]/30 bg-[#FCEEE8]/40 text-[#1C1917]'"
+                        >
+                          <p class="font-semibold">{{ n.title }}</p>
+                          <p class="mt-0.5 opacity-80">{{ n.message }}</p>
+                        </div>
+                      }
+                    </div>
+                  }
+                </div>
+              }
+            </div>
           </div>
         </header>
 
@@ -134,6 +141,7 @@ interface NavItem {
 export class AppShellComponent implements OnInit, OnDestroy {
   readonly auth = inject(AuthService);
   readonly signalR = inject(SignalRService);
+  readonly i18n = inject(I18nService);
   private readonly http = inject(HttpClient);
 
   readonly notifOpen = signal(false);
@@ -141,14 +149,14 @@ export class AppShellComponent implements OnInit, OnDestroy {
   readonly unreadCount = computed(() => this.notifications().filter((n) => !n.isRead).length);
 
   private readonly navItems: NavItem[] = [
-    { label: 'Overview & KPIs', path: '/provider/overview', roles: ['Provider'] },
-    { label: 'Live Queue Desk', path: '/provider/queues', roles: ['Provider', 'Employee'] },
-    { label: 'Appointments', path: '/provider/appointments', roles: ['Provider', 'Employee'] },
-    { label: 'Services & Staff', path: '/provider/management', roles: ['Provider'] },
-    { label: 'Hours & Holidays', path: '/provider/schedule', roles: ['Provider'] },
-    { label: 'Explore Clinics', path: '/customer/explore', roles: ['Customer'] },
-    { label: 'My Tickets', path: '/customer/tickets', roles: ['Customer'] },
-    { label: 'My Appointments', path: '/customer/appointments', roles: ['Customer'] }
+    { labelKey: 'nav.overview', path: '/provider/overview', roles: ['Provider'] },
+    { labelKey: 'nav.queues', path: '/provider/queues', roles: ['Provider', 'Employee'] },
+    { labelKey: 'nav.appointments', path: '/provider/appointments', roles: ['Provider', 'Employee'] },
+    { labelKey: 'nav.management', path: '/provider/management', roles: ['Provider'] },
+    { labelKey: 'nav.schedule', path: '/provider/schedule', roles: ['Provider'] },
+    { labelKey: 'nav.explore', path: '/customer/explore', roles: ['Customer'] },
+    { labelKey: 'nav.myTickets', path: '/customer/tickets', roles: ['Customer'] },
+    { labelKey: 'nav.myAppointments', path: '/customer/appointments', roles: ['Customer'] }
   ];
 
   readonly visibleNav = computed(() => {

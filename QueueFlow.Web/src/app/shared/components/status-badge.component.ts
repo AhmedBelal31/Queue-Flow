@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { I18nService } from '../../core/services/i18n.service';
 
 @Component({
   selector: 'app-status-badge',
@@ -7,12 +8,18 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
   template: `
     <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold tracking-wide" [class]="badgeClass()">
       <span class="h-1.5 w-1.5 rounded-full" [class]="dotClass()"></span>
-      {{ status() }}
+      {{ label() }}
     </span>
   `
 })
 export class StatusBadgeComponent {
+  private readonly i18n = inject(I18nService);
   readonly status = input.required<string>();
+  readonly label = computed(() => {
+    const key = `status.${this.status()}`;
+    const translated = this.i18n.t(key);
+    return translated === key ? this.status() : translated;
+  });
 
   readonly badgeClass = computed(() => {
     switch (this.status()) {

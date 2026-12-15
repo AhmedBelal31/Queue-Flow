@@ -3,29 +3,30 @@ import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@ang
 import { SignalRService } from '../../../core/services/signalr.service';
 import { ToastService } from '../../../core/services/toast.service';
 import { StatusBadgeComponent } from '../../../shared/components/status-badge.component';
+import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 import { TicketItem } from '../../provider/models/provider.models';
 import { ProviderWorkspaceService } from '../../provider/services/provider-workspace.service';
 
 @Component({
   selector: 'app-customer-tickets-page',
   standalone: true,
-  imports: [DatePipe, StatusBadgeComponent],
+  imports: [DatePipe, StatusBadgeComponent, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="space-y-6">
       <div class="flex items-end justify-between">
         <div>
-          <p class="text-xs font-bold uppercase tracking-widest text-[#D96B43]">Live Turn Tracker</p>
-          <h1 class="text-3xl font-extrabold text-[#1C1917] mt-1">My Queue Tickets</h1>
+          <p class="text-xs font-bold uppercase tracking-widest text-[#D96B43]">{{ 'nav.myTickets' | t }}</p>
+          <h1 class="text-3xl font-extrabold text-[#1C1917] mt-1">{{ 'tickets.title' | t }}</h1>
         </div>
         <button type="button" (click)="load()" class="rounded-xl border border-[#EAE5DC] bg-white px-4 py-2 text-xs font-semibold hover:border-[#1B4332] cursor-pointer">
-          Refresh
+          {{ 'common.refresh' | t }}
         </button>
       </div>
 
       @if (tickets().length === 0) {
         <div class="rounded-2xl border border-dashed border-[#EAE5DC] bg-white p-12 text-center text-sm text-[#78716C]">
-          You haven't joined any queues yet. Visit Explore Clinics to grab a ticket.
+          {{ 'tickets.noTickets' | t }}
         </div>
       } @else {
         <div class="grid md:grid-cols-2 gap-5">
@@ -55,7 +56,7 @@ import { ProviderWorkspaceService } from '../../provider/services/provider-works
                   (click)="cancel(t.id)"
                   class="w-full rounded-xl border border-[#EAE5DC] py-2 text-xs font-semibold text-[#991B1B] hover:bg-[#FEE2E2]/40 cursor-pointer"
                 >
-                  Cancel Ticket
+                  {{ 'tickets.cancelTicket' | t }}
                 </button>
               } @else if (t.status === 'Called') {
                 <div class="rounded-2xl bg-[#FCEEE8] border border-[#D96B43]/30 p-4 text-sm font-semibold text-[#C25832]">

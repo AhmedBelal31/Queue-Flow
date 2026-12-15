@@ -1,11 +1,13 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
+import { LangSwitcherComponent } from '../../shared/components/lang-switcher.component';
+import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 
 @Component({
   selector: 'app-landing-page',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, LangSwitcherComponent, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="min-h-screen bg-[#FBF9F5] text-[#1C1917]">
@@ -24,25 +26,26 @@ import { AuthService } from '../../core/services/auth.service';
           </nav>
 
           <div class="flex items-center gap-3">
+            <app-lang-switcher />
             @if (auth.isAuthenticated()) {
               <a
                 [routerLink]="auth.getHomeRoute()"
                 class="rounded-xl bg-[#1B4332] px-4 py-2 text-sm font-semibold text-[#FBF9F5] hover:bg-[#143326] transition-colors"
               >
-                Open Workspace →
+                {{ 'landing.openDashboard' | t }}
               </a>
             } @else {
               <a
                 routerLink="/auth/login"
                 class="rounded-xl px-4 py-2 text-sm font-semibold text-[#1C1917] hover:bg-[#F4EFE6] transition-colors"
               >
-                Sign in
+                {{ 'landing.signIn' | t }}
               </a>
               <a
                 routerLink="/auth/register"
                 class="rounded-xl bg-[#1B4332] px-4 py-2 text-sm font-semibold text-[#FBF9F5] hover:bg-[#143326] transition-colors"
               >
-                Get started
+                {{ 'landing.getStarted' | t }}
               </a>
             }
           </div>
@@ -55,17 +58,17 @@ import { AuthService } from '../../core/services/auth.service';
           <div class="lg:col-span-7 space-y-6">
             <div class="inline-flex items-center gap-2 rounded-full border border-[#EAE5DC] bg-[#FFFFFF] px-3.5 py-1.5 text-xs font-semibold text-[#1B4332] shadow-xs">
               <span class="h-2 w-2 rounded-full bg-[#D96B43]"></span>
-              Real-Time Queue & Appointment Orchestration
+              {{ 'landing.badge' | t }}
             </div>
 
-            <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold leading-[1.08] text-[#1C1917]">
-              Calm, predictable waiting rooms for
-              <span class="text-[#1B4332]">modern clinics &amp; studios.</span>
+            <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold leading-[1.15] text-[#1C1917]">
+              {{ 'landing.heroTitle1' | t }}
+              <span class="text-[#1B4332]">{{ 'landing.heroTitle2' | t }}</span>
+              {{ 'landing.heroTitle3' | t }}
             </h1>
 
             <p class="text-base sm:text-lg text-[#78716C] max-w-xl leading-relaxed">
-              QueueFlow combines live FIFO walk-in queues, cinema-style 3-minute appointment holds,
-              and instant SignalR + Firebase alerts — built on ASP.NET Core &amp; Angular.
+              {{ 'landing.heroDesc' | t }}
             </p>
 
             <div class="flex flex-wrap items-center gap-3.5 pt-2">
@@ -73,13 +76,13 @@ import { AuthService } from '../../core/services/auth.service';
                 routerLink="/auth/login"
                 class="rounded-xl bg-[#D96B43] px-6 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-[#C25832] transition-all"
               >
-                Launch Live Demo
+                {{ 'landing.openDashboard' | t }}
               </a>
               <a
                 routerLink="/auth/register"
                 class="rounded-xl border border-[#EAE5DC] bg-[#FFFFFF] px-6 py-3.5 text-sm font-semibold text-[#1C1917] hover:border-[#1B4332] transition-all"
               >
-                Register Your Clinic
+                {{ 'landing.createAccount' | t }}
               </a>
             </div>
 
@@ -164,25 +167,25 @@ import { AuthService } from '../../core/services/auth.service';
           <div class="grid md:grid-cols-3 gap-6">
             <div class="rounded-2xl border border-[#EAE5DC] bg-[#FBF9F5] p-6 space-y-3">
               <div class="h-10 w-10 rounded-xl bg-[#1B4332] text-[#FBF9F5] flex items-center justify-center font-bold">01</div>
-              <h3 class="text-lg font-bold">Provider Command Center</h3>
+              <h3 class="text-lg font-bold">{{ 'landing.feature1Title' | t }}</h3>
               <p class="text-sm text-[#78716C] leading-relaxed">
-                Manage services, staff accounts, Saturday–Friday working hours, official holidays, and revenue analytics in one place.
+                {{ 'landing.feature1Desc' | t }}
               </p>
             </div>
 
             <div class="rounded-2xl border border-[#EAE5DC] bg-[#FBF9F5] p-6 space-y-3">
               <div class="h-10 w-10 rounded-xl bg-[#D96B43] text-white flex items-center justify-center font-bold">02</div>
-              <h3 class="text-lg font-bold">Staff Live Queue Desk</h3>
+              <h3 class="text-lg font-bold">{{ 'landing.feature2Title' | t }}</h3>
               <p class="text-sm text-[#78716C] leading-relaxed">
-                Call next with optimistic concurrency, start service, mark no-shows, or reassign busy tickets to available colleagues.
+                {{ 'landing.feature2Desc' | t }}
               </p>
             </div>
 
             <div class="rounded-2xl border border-[#EAE5DC] bg-[#FBF9F5] p-6 space-y-3">
               <div class="h-10 w-10 rounded-xl bg-[#1B4332] text-[#FBF9F5] flex items-center justify-center font-bold">03</div>
-              <h3 class="text-lg font-bold">Customer Self-Service</h3>
+              <h3 class="text-lg font-bold">{{ 'landing.feature3Title' | t }}</h3>
               <p class="text-sm text-[#78716C] leading-relaxed">
-                Join live walk-in queues with live wait estimates, or reserve appointment slots with a 3-minute hold countdown.
+                {{ 'landing.feature3Desc' | t }}
               </p>
             </div>
           </div>

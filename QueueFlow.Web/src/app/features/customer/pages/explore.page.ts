@@ -4,31 +4,32 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ToastService } from '../../../core/services/toast.service';
 import { StatusBadgeComponent } from '../../../shared/components/status-badge.component';
+import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 import { ProviderItem, QueueItem, ServiceItem, WorkingHourItem } from '../../provider/models/provider.models';
 import { ProviderWorkspaceService } from '../../provider/services/provider-workspace.service';
 
 @Component({
   selector: 'app-customer-explore-page',
   standalone: true,
-  imports: [FormsModule, CurrencyPipe, StatusBadgeComponent],
+  imports: [FormsModule, CurrencyPipe, StatusBadgeComponent, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="space-y-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <p class="text-xs font-bold uppercase tracking-widest text-[#D96B43]">Discover</p>
-          <h1 class="text-3xl font-extrabold text-[#1C1917] mt-1">Explore Clinics &amp; Studios</h1>
+          <p class="text-xs font-bold uppercase tracking-widest text-[#D96B43]">{{ 'nav.explore' | t }}</p>
+          <h1 class="text-3xl font-extrabold text-[#1C1917] mt-1">{{ 'explore.title' | t }}</h1>
         </div>
 
         <div class="flex items-center gap-2">
           <input
             [(ngModel)]="search"
             (keyup.enter)="loadProviders()"
-            placeholder="Search clinics, services, or city..."
+            [placeholder]="'explore.searchPlaceholder' | t"
             class="w-64 rounded-xl border border-[#EAE5DC] bg-white px-4 py-2 text-sm focus:border-[#1B4332] focus:outline-none"
           />
           <button type="button" (click)="loadProviders()" class="rounded-xl bg-[#1B4332] px-4 py-2 text-xs font-semibold text-[#FBF9F5] cursor-pointer">
-            Search
+            {{ 'common.refresh' | t }}
           </button>
         </div>
       </div>
@@ -62,9 +63,9 @@ import { ProviderWorkspaceService } from '../../provider/services/provider-works
 
               <!-- Live Queues -->
               <div class="space-y-3">
-                <h3 class="text-xs font-bold uppercase tracking-widest text-[#D96B43]">Live Queues</h3>
+                <h3 class="text-xs font-bold uppercase tracking-widest text-[#D96B43]">{{ 'nav.queues' | t }}</h3>
                 @if (queues().length === 0) {
-                  <p class="text-sm text-[#78716C] rounded-xl bg-[#FBF9F5] p-4">No open queues right now.</p>
+                  <p class="text-sm text-[#78716C] rounded-xl bg-[#FBF9F5] p-4">{{ 'explore.noOpenQueues' | t }}</p>
                 } @else {
                   @for (q of queues(); track q.id) {
                     <div class="flex items-center justify-between rounded-2xl border border-[#EAE5DC] bg-[#FBF9F5] p-4">
@@ -73,7 +74,7 @@ import { ProviderWorkspaceService } from '../../provider/services/provider-works
                           <span class="font-bold text-sm text-[#1C1917]">{{ q.name }}</span>
                           <app-status-badge [status]="q.status" />
                         </div>
-                        <p class="text-xs text-[#78716C] mt-0.5">{{ q.serviceName }} · Last ticket #{{ q.currentTicketNumber }}</p>
+                        <p class="text-xs text-[#78716C] mt-0.5">{{ q.serviceName }} · #{{ q.currentTicketNumber }}</p>
                       </div>
                       <button
                         type="button"
@@ -81,7 +82,7 @@ import { ProviderWorkspaceService } from '../../provider/services/provider-works
                         [disabled]="q.status !== 'Open'"
                         class="rounded-xl bg-[#D96B43] px-4 py-2 text-xs font-semibold text-white hover:bg-[#C25832] disabled:opacity-40 cursor-pointer"
                       >
-                        Join Queue
+                        {{ 'explore.joinQueue' | t }}
                       </button>
                     </div>
                   }
@@ -90,12 +91,12 @@ import { ProviderWorkspaceService } from '../../provider/services/provider-works
 
               <!-- Services -->
               <div class="space-y-3">
-                <h3 class="text-xs font-bold uppercase tracking-widest text-[#1B4332]">Services</h3>
+                <h3 class="text-xs font-bold uppercase tracking-widest text-[#1B4332]">{{ 'mgmt.services' | t }}</h3>
                 <div class="grid sm:grid-cols-2 gap-3">
                   @for (s of services(); track s.id) {
                     <div class="rounded-xl border border-[#EAE5DC] p-3.5">
                       <p class="text-sm font-bold text-[#1C1917]">{{ s.name }}</p>
-                      <p class="text-xs text-[#78716C] mt-0.5">{{ s.durationInMinutes }} min · {{ s.price | currency:'EGP ':'symbol':'1.0-0' }}</p>
+                      <p class="text-xs text-[#78716C] mt-0.5">{{ s.durationInMinutes }} {{ 'common.minutes' | t }} · {{ s.price | currency:'EGP ':'symbol':'1.0-0' }}</p>
                     </div>
                   }
                 </div>
@@ -104,12 +105,12 @@ import { ProviderWorkspaceService } from '../../provider/services/provider-works
               <!-- Working Hours -->
               @if (hours().length > 0) {
                 <div class="space-y-2">
-                  <h3 class="text-xs font-bold uppercase tracking-widest text-[#78716C]">Working Hours</h3>
+                  <h3 class="text-xs font-bold uppercase tracking-widest text-[#78716C]">{{ 'schedule.weeklyHours' | t }}</h3>
                   <div class="grid sm:grid-cols-2 gap-2 text-xs">
                     @for (h of hours(); track h.dayOfWeek) {
                       <div class="flex justify-between rounded-lg bg-[#FBF9F5] px-3 py-2">
-                        <span class="font-semibold text-[#1C1917]">{{ h.dayName }}</span>
-                        <span class="tabular-nums text-[#78716C]">{{ h.isClosed ? 'Closed' : h.openTime.slice(0,5) + ' – ' + h.closeTime.slice(0,5) }}</span>
+                        <span class="font-semibold text-[#1C1917]">{{ ('day.' + h.dayName) | t }}</span>
+                        <span class="tabular-nums text-[#78716C]">{{ h.isClosed ? ('common.closed' | t) : h.openTime.slice(0,5) + ' – ' + h.closeTime.slice(0,5) }}</span>
                       </div>
                     }
                   </div>

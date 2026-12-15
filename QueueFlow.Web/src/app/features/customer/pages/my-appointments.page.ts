@@ -2,29 +2,30 @@ import { CurrencyPipe, DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { ToastService } from '../../../core/services/toast.service';
 import { StatusBadgeComponent } from '../../../shared/components/status-badge.component';
+import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 import { AppointmentItem } from '../../provider/models/provider.models';
 import { ProviderWorkspaceService } from '../../provider/services/provider-workspace.service';
 
 @Component({
   selector: 'app-customer-appointments-page',
   standalone: true,
-  imports: [DatePipe, CurrencyPipe, StatusBadgeComponent],
+  imports: [DatePipe, CurrencyPipe, StatusBadgeComponent, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="space-y-6">
       <div class="flex items-end justify-between">
         <div>
-          <p class="text-xs font-bold uppercase tracking-widest text-[#D96B43]">Scheduled Visits</p>
-          <h1 class="text-3xl font-extrabold text-[#1C1917] mt-1">My Appointments</h1>
+          <p class="text-xs font-bold uppercase tracking-widest text-[#D96B43]">{{ 'nav.myAppointments' | t }}</p>
+          <h1 class="text-3xl font-extrabold text-[#1C1917] mt-1">{{ 'myAppts.title' | t }}</h1>
         </div>
         <button type="button" (click)="load()" class="rounded-xl border border-[#EAE5DC] bg-white px-4 py-2 text-xs font-semibold hover:border-[#1B4332] cursor-pointer">
-          Refresh
+          {{ 'common.refresh' | t }}
         </button>
       </div>
 
       @if (appointments().length === 0) {
         <div class="rounded-2xl border border-dashed border-[#EAE5DC] bg-white p-12 text-center text-sm text-[#78716C]">
-          No scheduled appointments yet.
+          {{ 'myAppts.noAppointments' | t }}
         </div>
       } @else {
         <div class="space-y-3">
@@ -51,12 +52,12 @@ import { ProviderWorkspaceService } from '../../provider/services/provider-works
               <div class="flex items-center gap-2">
                 @if (a.status === 'Pending') {
                   <button type="button" (click)="confirm(a.id)" class="rounded-xl bg-[#1B4332] px-4 py-2 text-xs font-semibold text-[#FBF9F5] cursor-pointer">
-                    Confirm Booking
+                    {{ 'myAppts.confirm' | t }}
                   </button>
                 }
                 @if (a.status === 'Pending' || a.status === 'Confirmed') {
                   <button type="button" (click)="cancel(a.id)" class="rounded-xl border border-[#EAE5DC] px-4 py-2 text-xs font-semibold text-[#991B1B] cursor-pointer">
-                    Cancel
+                    {{ 'myAppts.cancel' | t }}
                   </button>
                 }
               </div>

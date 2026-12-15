@@ -3,21 +3,26 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
 import { ToastService } from '../../../core/services/toast.service';
+import { LangSwitcherComponent } from '../../../shared/components/lang-switcher.component';
+import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 
 @Component({
   selector: 'app-register-page',
   standalone: true,
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, LangSwitcherComponent, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="min-h-screen bg-[#FBF9F5] flex items-center justify-center px-4 py-12">
+    <div class="min-h-screen bg-[#FBF9F5] flex items-center justify-center px-4 py-12 relative">
+      <div class="absolute top-6 end-6">
+        <app-lang-switcher />
+      </div>
       <div class="w-full max-w-lg space-y-6">
         <div class="text-center space-y-2">
           <a routerLink="/" class="inline-flex items-center gap-2.5">
             <div class="h-10 w-10 rounded-xl bg-[#1B4332] text-[#FBF9F5] flex items-center justify-center font-bold text-lg">Q</div>
             <span class="text-2xl font-extrabold text-[#1C1917]">QueueFlow</span>
           </a>
-          <p class="text-sm text-[#78716C]">Choose your account type to get started</p>
+          <p class="text-sm text-[#78716C]">{{ 'auth.createSubtitle' | t }}</p>
         </div>
 
         <div class="rounded-3xl border border-[#EAE5DC] bg-[#FFFFFF] p-8 shadow-sm space-y-6">
@@ -29,7 +34,7 @@ import { ToastService } from '../../../core/services/toast.service';
               class="rounded-xl py-2.5 text-sm font-semibold transition-all cursor-pointer"
               [class]="mode() === 'Customer' ? 'bg-[#FFFFFF] text-[#1B4332] shadow-xs' : 'text-[#78716C]'"
             >
-              Customer
+              {{ 'role.Customer' | t }}
             </button>
             <button
               type="button"
@@ -37,43 +42,43 @@ import { ToastService } from '../../../core/services/toast.service';
               class="rounded-xl py-2.5 text-sm font-semibold transition-all cursor-pointer"
               [class]="mode() === 'Provider' ? 'bg-[#FFFFFF] text-[#1B4332] shadow-xs' : 'text-[#78716C]'"
             >
-              Service Provider
+              {{ 'role.Provider' | t }}
             </button>
           </div>
 
           @if (mode() === 'Customer') {
             <form [formGroup]="customerForm" (ngSubmit)="submitCustomer()" class="space-y-4">
               <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-[#78716C] mb-1.5">Full Name</label>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-[#78716C] mb-1.5">{{ 'auth.fullName' | t }}</label>
                 <input formControlName="fullName" placeholder="Ahmed Mohamed" class="w-full rounded-xl border border-[#EAE5DC] bg-[#FBF9F5] px-4 py-2.5 text-sm focus:border-[#1B4332] focus:bg-white focus:outline-none" />
               </div>
               <div class="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label class="block text-xs font-semibold uppercase tracking-wider text-[#78716C] mb-1.5">Email</label>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-[#78716C] mb-1.5">{{ 'auth.email' | t }}</label>
                   <input type="email" formControlName="email" placeholder="you@example.com" class="w-full rounded-xl border border-[#EAE5DC] bg-[#FBF9F5] px-4 py-2.5 text-sm focus:border-[#1B4332] focus:bg-white focus:outline-none" />
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold uppercase tracking-wider text-[#78716C] mb-1.5">Phone</label>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-[#78716C] mb-1.5">{{ 'auth.phone' | t }}</label>
                   <input formControlName="phoneNumber" placeholder="01012345678" class="w-full rounded-xl border border-[#EAE5DC] bg-[#FBF9F5] px-4 py-2.5 text-sm focus:border-[#1B4332] focus:bg-white focus:outline-none" />
                 </div>
               </div>
               <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-[#78716C] mb-1.5">Password (min 8 chars)</label>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-[#78716C] mb-1.5">{{ 'auth.password' | t }}</label>
                 <input type="password" formControlName="password" placeholder="••••••••" class="w-full rounded-xl border border-[#EAE5DC] bg-[#FBF9F5] px-4 py-2.5 text-sm focus:border-[#1B4332] focus:bg-white focus:outline-none" />
               </div>
               <button type="submit" [disabled]="loading() || customerForm.invalid" class="w-full rounded-xl bg-[#1B4332] py-3 text-sm font-semibold text-[#FBF9F5] hover:bg-[#143326] disabled:opacity-50 transition-colors cursor-pointer">
-                {{ loading() ? 'Creating account...' : 'Create Customer Account' }}
+                {{ (loading() ? 'auth.creating' : 'auth.registerBtn') | t }}
               </button>
             </form>
           } @else {
             <form [formGroup]="providerForm" (ngSubmit)="submitProvider()" class="space-y-4">
               <div class="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label class="block text-xs font-semibold uppercase tracking-wider text-[#78716C] mb-1.5">Business Name</label>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-[#78716C] mb-1.5">{{ 'auth.fullName' | t }}</label>
                   <input formControlName="name" placeholder="Al-Noor Clinic" class="w-full rounded-xl border border-[#EAE5DC] bg-[#FBF9F5] px-4 py-2.5 text-sm focus:border-[#1B4332] focus:bg-white focus:outline-none" />
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold uppercase tracking-wider text-[#78716C] mb-1.5">Phone</label>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-[#78716C] mb-1.5">{{ 'auth.phone' | t }}</label>
                   <input formControlName="phoneNumber" placeholder="01012345678" class="w-full rounded-xl border border-[#EAE5DC] bg-[#FBF9F5] px-4 py-2.5 text-sm focus:border-[#1B4332] focus:bg-white focus:outline-none" />
                 </div>
               </div>
@@ -87,24 +92,24 @@ import { ToastService } from '../../../core/services/toast.service';
               </div>
               <div class="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label class="block text-xs font-semibold uppercase tracking-wider text-[#78716C] mb-1.5">Email</label>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-[#78716C] mb-1.5">{{ 'auth.email' | t }}</label>
                   <input type="email" formControlName="email" placeholder="clinic@example.com" class="w-full rounded-xl border border-[#EAE5DC] bg-[#FBF9F5] px-4 py-2.5 text-sm focus:border-[#1B4332] focus:bg-white focus:outline-none" />
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold uppercase tracking-wider text-[#78716C] mb-1.5">Password (min 8 chars)</label>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-[#78716C] mb-1.5">{{ 'auth.password' | t }}</label>
                   <input type="password" formControlName="password" placeholder="••••••••" class="w-full rounded-xl border border-[#EAE5DC] bg-[#FBF9F5] px-4 py-2.5 text-sm focus:border-[#1B4332] focus:bg-white focus:outline-none" />
                 </div>
               </div>
               <button type="submit" [disabled]="loading() || providerForm.invalid" class="w-full rounded-xl bg-[#D96B43] py-3 text-sm font-semibold text-white hover:bg-[#C25832] disabled:opacity-50 transition-colors cursor-pointer">
-                {{ loading() ? 'Creating clinic...' : 'Register Service Provider' }}
+                {{ (loading() ? 'auth.creating' : 'auth.registerBtn') | t }}
               </button>
             </form>
           }
         </div>
 
         <p class="text-center text-sm text-[#78716C]">
-          Already have an account?
-          <a routerLink="/auth/login" class="font-semibold text-[#1B4332] hover:underline">Sign in</a>
+          {{ 'auth.hasAccount' | t }}
+          <a routerLink="/auth/login" class="font-semibold text-[#1B4332] hover:underline">{{ 'auth.signInLink' | t }}</a>
         </p>
       </div>
     </div>
