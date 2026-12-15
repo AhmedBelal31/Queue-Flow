@@ -12,11 +12,11 @@ import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
   imports: [ReactiveFormsModule, RouterLink, LangSwitcherComponent, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="min-h-screen bg-[#FBF9F5] flex items-center justify-center px-4 py-12 relative">
+    <div class="min-h-screen bg-[#FBF9F5] bg-editorial-grid flex items-center justify-center px-4 py-12 relative">
       <div class="absolute top-6 end-6">
         <app-lang-switcher />
       </div>
-      <div class="w-full max-w-md space-y-6">
+      <div class="w-full max-w-md space-y-6 animate-scale-pop">
         <div class="text-center space-y-2">
           <a routerLink="/" class="inline-flex items-center gap-2.5">
             <div class="h-10 w-10 rounded-xl bg-[#1B4332] text-[#FBF9F5] flex items-center justify-center font-bold text-lg">Q</div>

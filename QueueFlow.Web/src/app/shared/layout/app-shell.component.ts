@@ -52,7 +52,7 @@ interface NavItem {
           <div class="flex items-center justify-between px-2 text-xs">
             <span class="text-[#78716C]">{{ 'common.liveSignalR' | t }}</span>
             <span class="inline-flex items-center gap-1.5 font-semibold" [class]="signalR.isConnected() ? 'text-[#1B4332]' : 'text-[#78716C]'">
-              <span class="h-2 w-2 rounded-full" [class]="signalR.isConnected() ? 'bg-[#15803D]' : 'bg-[#A8A29E]'"></span>
+              <span class="h-2 w-2 rounded-full" [class]="signalR.isConnected() ? 'live-dot bg-[#15803D] text-[#15803D]' : 'bg-[#A8A29E]'"></span>
               {{ (signalR.isConnected() ? 'common.connected' : 'common.offline') | t }}
             </span>
           </div>
@@ -131,7 +131,7 @@ interface NavItem {
         </header>
 
         <!-- Routed Content -->
-        <main class="flex-1 p-6 lg:p-8 max-w-6xl w-full mx-auto">
+        <main class="flex-1 p-6 lg:p-8 max-w-6xl w-full mx-auto animate-fade-up">
           <router-outlet />
         </main>
       </div>

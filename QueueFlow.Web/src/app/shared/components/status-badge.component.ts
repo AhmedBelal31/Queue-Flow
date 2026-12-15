@@ -6,8 +6,8 @@ import { I18nService } from '../../core/services/i18n.service';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold tracking-wide" [class]="badgeClass()">
-      <span class="h-1.5 w-1.5 rounded-full" [class]="dotClass()"></span>
+    <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold tracking-wide transition-colors" [class]="badgeClass()">
+      <span class="h-1.5 w-1.5 rounded-full" [class]="dotClass()" [class.live-dot]="status() === 'Open' || status() === 'Called' || status() === 'InProgress'"></span>
       {{ label() }}
     </span>
   `

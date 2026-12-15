@@ -40,7 +40,7 @@ import { ProviderWorkspaceService } from '../../provider/services/provider-works
           @for (p of providers(); track p.id) {
             <div
               (click)="selectProvider(p)"
-              class="rounded-2xl border p-5 transition-all cursor-pointer"
+              class="card-interactive rounded-2xl border p-5 cursor-pointer"
               [class]="selectedProvider()?.id === p.id
                 ? 'border-[#1B4332] bg-[#FFFFFF] shadow-md'
                 : 'border-[#EAE5DC] bg-[#FFFFFF] hover:border-[#1B4332]/40'"

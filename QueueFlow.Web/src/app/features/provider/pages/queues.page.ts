@@ -129,7 +129,7 @@ import { ProviderWorkspaceService } from '../services/provider-workspace.service
       } @else {
         <div class="grid md:grid-cols-2 gap-5">
           @for (q of queues(); track q.id) {
-            <div class="rounded-2xl border border-[#EAE5DC] bg-[#FFFFFF] p-6 space-y-4">
+            <div class="card-interactive animate-fade-up rounded-2xl border border-[#EAE5DC] bg-[#FFFFFF] p-6 space-y-4">
               <div class="flex items-start justify-between gap-3">
                 <div>
                   <p class="text-xs font-semibold text-[#78716C]">{{ q.serviceName }} · {{ q.queueDate }}</p>
