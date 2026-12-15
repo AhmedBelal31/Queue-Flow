@@ -205,6 +205,19 @@ stateDiagram-v2
 | **Tickets** | `PATCH` | `/api/v1/tickets/{id}/complete` | `Provider, Employee` | Complete in-progress ticket |
 | **Tickets** | `PATCH` | `/api/v1/tickets/{id}/no-show` | `Provider, Employee` | Mark ticket as NoShow |
 | **Tickets** | `PATCH` | `/api/v1/tickets/{id}/reassign` | `Provider, Employee` | Reassign ticket to free employee |
+| **Appointments** | `GET` | `/api/v1/appointments/available-slots` | Authenticated | Get available booking slots |
+| **Appointments** | `POST` | `/api/v1/appointments` | `Customer` | Hold appointment slot (3 min) |
+| **Appointments** | `PATCH` | `/api/v1/appointments/{id}/confirm` | `Customer` | Confirm held appointment |
+| **Appointments** | `PATCH` | `/api/v1/appointments/{id}/cancel` | `Customer` | Cancel own appointment |
+| **Appointments** | `GET` | `/api/v1/appointments/my` | `Customer` | List my appointments |
+| **Appointments** | `GET` | `/api/v1/appointments/provider` | `Provider, Employee` | List provider appointments |
+| **Appointments** | `PATCH` | `/api/v1/appointments/{id}/status` | `Provider, Employee` | Update appointment status |
+| **Notifications** | `GET` | `/api/v1/notifications` | Authenticated | Get my notifications |
+| **Notifications** | `PATCH` | `/api/v1/notifications/{id}/read` | Authenticated | Mark notification as read |
+| **Notifications** | `POST` | `/api/v1/notifications/device-token` | Authenticated | Register FCM device token |
+| **Notifications** | `DELETE` | `/api/v1/notifications/device-token` | Authenticated | Remove FCM device token |
+| **Notifications** | `WS` | `/hubs/queue` | Authenticated | SignalR real-time hub |
+| **Dashboard** | `GET` | `/api/v1/dashboard/summary` | `Provider` | Provider analytics & KPIs |
 
 ---
 
@@ -252,6 +265,6 @@ In `Development` mode, `DbSeeder` automatically populates realistic sample data 
 - [x] Working Hours & Official Holidays
 - [x] API Versioning (`v1`) & Scalar OpenAPI Documentation
 - [x] Daily Queue Management & Queue Tickets (Optimistic Concurrency + Auto-Expiration)
-- [ ] Appointments Booking & Scheduling
-- [ ] Real-time Notifications (SignalR / In-App)
-- [ ] Provider Dashboard & Analytics
+- [x] Appointments Booking & Scheduling (3-min Hold + Filtered Unique Index)
+- [x] Real-time Notifications (SignalR Hub + Firebase FCM + In-App)
+- [x] Provider Dashboard & Analytics + CORS
