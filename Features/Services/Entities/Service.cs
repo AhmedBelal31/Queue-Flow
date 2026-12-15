@@ -1,5 +1,6 @@
-﻿using QueueFlow.Features.Appointments.Entities;
+using QueueFlow.Features.Appointments.Entities;
 using QueueFlow.Features.Providers.Entities;
+using QueueFlow.Features.Queues.Entities;
 
 namespace QueueFlow.Features.Services.Entities;
 
@@ -24,4 +25,7 @@ public class Service
     
     public ICollection<Appointment> Appointments { get; set; }
         = new List<Appointment>();
+
+    public ICollection<Queue> Queues { get; set; }
+        = new List<Queue>();
 }

@@ -19,6 +19,8 @@ public static class DatabaseExceptionMapper
             "Working hours for this day already exist for this provider.",
         ["IX_ProviderHolidays_ProviderId_Date"] =
             "A holiday for this date already exists for this provider.",
+        ["IX_Queues_ProviderId_ServiceId_QueueDate"] =
+            "A queue for this service on this date already exists.",
 
         // Future examples:
         // ["IX_Users_Email"] = "A user with this email already exists.",

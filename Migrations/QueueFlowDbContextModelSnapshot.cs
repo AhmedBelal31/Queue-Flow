@@ -16,7 +16,7 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261214141958_AddProviderHolidays";
+    public override string LastMigrationId => "20261215104312_AddQueues";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -247,6 +247,57 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("Providers");
             });
 
+        modelBuilder.Entity("QueueFlow.Features.Queues.Entities.Queue", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("datetime2");
+
+                b.Property<int>("CurrentTicketNumber")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasDefaultValue(0);
+
+                b.Property<int?>("MaxCapacity")
+                    .HasColumnType("int");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(150)
+                    .HasColumnType("nvarchar(150)");
+
+                b.Property<Guid>("ProviderId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateOnly>("QueueDate")
+                    .HasColumnType("date");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion");
+
+                b.Property<Guid>("ServiceId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<int>("Status")
+                    .HasColumnType("int");
+
+                b.HasKey("Id");
+
+                b.HasIndex("ServiceId");
+
+                b.HasIndex("ProviderId", "ServiceId", "QueueDate")
+                    .IsUnique()
+                    .HasDatabaseName("IX_Queues_ProviderId_ServiceId_QueueDate");
+
+                b.ToTable("Queues");
+            });
+
         modelBuilder.Entity("QueueFlow.Features.Services.Entities.Service", b =>
             {
                 b.Property<Guid>("Id")
@@ -387,6 +438,25 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
                     .IsRequired();
 
                 b.Navigation("User");
+            });
+
+        modelBuilder.Entity("QueueFlow.Features.Queues.Entities.Queue", b =>
+            {
+                b.HasOne("QueueFlow.Features.Providers.Entities.Provider", "Provider")
+                    .WithMany()
+                    .HasForeignKey("ProviderId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("QueueFlow.Features.Services.Entities.Service", "Service")
+                    .WithMany()
+                    .HasForeignKey("ServiceId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("Provider");
+
+                b.Navigation("Service");
             });
 
         modelBuilder.Entity("QueueFlow.Features.Services.Entities.Service", b =>
