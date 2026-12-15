@@ -56,3 +56,8 @@ appsettings.*.Local.json
 *.env
 *firebase*adminsdk*.json
 firebase-service-account.json
+
+# Angular Frontend (QueueFlow.Web)
+node_modules/
+dist/
+.angular/
