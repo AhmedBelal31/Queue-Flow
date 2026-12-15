@@ -37,14 +37,14 @@ import { ProviderWorkspaceService } from '../../provider/services/provider-works
                   <app-status-badge [status]="a.status" />
                 </div>
                 <p class="text-xs text-[#78716C]">
-                  {{ a.employeeName || 'Assigned Specialist' }} · {{ a.priceAtBooking | currency:'EGP ':'symbol':'1.0-0' }}
+                  {{ a.employeeName || ('myAppts.assignedStaff' | t) }} · {{ a.priceAtBooking | currency:'EGP ':'symbol':'1.0-0' }}
                 </p>
                 <p class="text-xs font-semibold text-[#1B4332] tabular-nums">
                   {{ a.appointmentDate | date:'medium' }}
                 </p>
                 @if (a.status === 'Pending' && a.holdExpiresAt) {
                   <p class="text-xs font-semibold text-[#D96B43]">
-                    3-minute hold expires at {{ a.holdExpiresAt | date:'shortTime' }}
+                    {{ 'myAppts.holdExpires' | t }} {{ a.holdExpiresAt | date:'shortTime' }}
                   </p>
                 }
               </div>

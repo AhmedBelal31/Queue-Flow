@@ -43,12 +43,12 @@ import { ProviderWorkspaceService } from '../../provider/services/provider-works
               @if (t.status === 'Waiting') {
                 <div class="grid grid-cols-2 gap-3 rounded-2xl bg-[#FBF9F5] border border-[#EAE5DC] p-4">
                   <div>
-                    <p class="text-xs text-[#78716C]">People Ahead</p>
+                    <p class="text-xs text-[#78716C]">{{ 'tickets.peopleAhead' | t }}</p>
                     <p class="text-xl font-extrabold text-[#1C1917] tabular-nums">{{ t.peopleAhead }}</p>
                   </div>
                   <div>
-                    <p class="text-xs text-[#78716C]">Est. Wait</p>
-                    <p class="text-xl font-extrabold text-[#D96B43] tabular-nums">~{{ t.estimatedWaitMinutes }} min</p>
+                    <p class="text-xs text-[#78716C]">{{ 'tickets.estWait' | t }}</p>
+                    <p class="text-xl font-extrabold text-[#D96B43] tabular-nums">~{{ t.estimatedWaitMinutes }} {{ 'common.minutes' | t }}</p>
                   </div>
                 </div>
                 <button
@@ -60,11 +60,11 @@ import { ProviderWorkspaceService } from '../../provider/services/provider-works
                 </button>
               } @else if (t.status === 'Called') {
                 <div class="rounded-2xl bg-[#FCEEE8] border border-[#D96B43]/30 p-4 text-sm font-semibold text-[#C25832]">
-                  It's your turn! Please proceed to the counter now.
+                  {{ 'tickets.yourTurn' | t }}
                 </div>
               }
 
-              <p class="text-[11px] text-[#78716C]">Issued {{ t.createdAt | date:'short' }}</p>
+              <p class="text-[11px] text-[#78716C]">{{ 'tickets.issued' | t }} {{ t.createdAt | date:'short' }}</p>
             </div>
           }
         </div>

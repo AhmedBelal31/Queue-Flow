@@ -119,7 +119,7 @@ import { ProviderWorkspaceService } from '../../provider/services/provider-works
             </div>
           } @else {
             <div class="rounded-3xl border border-dashed border-[#EAE5DC] bg-[#FFFFFF] p-16 text-center text-sm text-[#78716C]">
-              Select a clinic or studio on the left to view live queues and services.
+              {{ 'explore.selectPrompt' | t }}
             </div>
           }
         </div>

@@ -51,27 +51,27 @@ import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
         <!-- KPI Cards -->
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="rounded-2xl border border-[#EAE5DC] bg-[#FFFFFF] p-5">
-            <p class="text-xs font-semibold uppercase tracking-wider text-[#78716C]">Total Tickets</p>
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#78716C]">{{ 'overview.totalTickets' | t }}</p>
             <p class="text-3xl font-extrabold text-[#1B4332] tabular-nums mt-2">{{ s.tickets.total }}</p>
-            <p class="text-xs text-[#78716C] mt-1">{{ s.tickets.completed }} completed · {{ s.tickets.waiting }} waiting</p>
+            <p class="text-xs text-[#78716C] mt-1">{{ s.tickets.completed }} {{ 'overview.completed' | t }} · {{ s.tickets.waiting }} {{ 'overview.waiting' | t }}</p>
           </div>
 
           <div class="rounded-2xl border border-[#EAE5DC] bg-[#FFFFFF] p-5">
-            <p class="text-xs font-semibold uppercase tracking-wider text-[#78716C]">Appointments</p>
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#78716C]">{{ 'overview.appointments' | t }}</p>
             <p class="text-3xl font-extrabold text-[#1C1917] tabular-nums mt-2">{{ s.appointments.total }}</p>
-            <p class="text-xs text-[#78716C] mt-1">{{ s.appointments.confirmed }} confirmed · {{ s.appointments.completed }} completed</p>
+            <p class="text-xs text-[#78716C] mt-1">{{ s.appointments.confirmed }} {{ 'overview.confirmed' | t }} · {{ s.appointments.completed }} {{ 'overview.completed' | t }}</p>
           </div>
 
           <div class="rounded-2xl border border-[#EAE5DC] bg-[#1B4332] p-5 text-[#FBF9F5]">
-            <p class="text-xs font-semibold uppercase tracking-wider text-[#FBF9F5]/70">Appointment Revenue</p>
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#FBF9F5]/70">{{ 'overview.revenue' | t }}</p>
             <p class="text-3xl font-extrabold tabular-nums mt-2">{{ s.appointments.totalRevenue | currency:'EGP ':'symbol':'1.0-0' }}</p>
             <p class="text-xs text-[#FBF9F5]/70 mt-1">{{ s.fromDate }} → {{ s.toDate }}</p>
           </div>
 
           <div class="rounded-2xl border border-[#EAE5DC] bg-[#FFFFFF] p-5">
-            <p class="text-xs font-semibold uppercase tracking-wider text-[#78716C]">No-Show Rate</p>
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#78716C]">{{ 'overview.noShowRate' | t }}</p>
             <p class="text-3xl font-extrabold text-[#D96B43] tabular-nums mt-2">{{ s.tickets.noShowRatePercent }}%</p>
-            <p class="text-xs text-[#78716C] mt-1">{{ s.tickets.noShow }} no-shows · {{ s.tickets.expired }} expired</p>
+            <p class="text-xs text-[#78716C] mt-1">{{ s.tickets.noShow }} {{ 'overview.noShows' | t }} · {{ s.tickets.expired }} {{ 'overview.expired' | t }}</p>
           </div>
         </div>
 
@@ -79,16 +79,16 @@ import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
         <div class="grid lg:grid-cols-2 gap-6">
           <!-- Employee Performance -->
           <div class="rounded-2xl border border-[#EAE5DC] bg-[#FFFFFF] p-6 space-y-4">
-            <h2 class="text-lg font-bold text-[#1C1917]">Staff Performance</h2>
+            <h2 class="text-lg font-bold text-[#1C1917]">{{ 'overview.staffPerf' | t }}</h2>
             @if (s.employeePerformance.length === 0) {
-              <p class="text-sm text-[#78716C] py-4">No staff members yet.</p>
+              <p class="text-sm text-[#78716C] py-4">{{ 'overview.noStaff' | t }}</p>
             } @else {
               <div class="space-y-3">
                 @for (emp of s.employeePerformance; track emp.employeeId) {
                   <div class="flex items-center justify-between rounded-xl border border-[#EAE5DC] bg-[#FBF9F5] px-4 py-3">
                     <div>
                       <p class="text-sm font-semibold text-[#1C1917]">{{ emp.fullName }}</p>
-                      <p class="text-xs text-[#78716C]">{{ emp.ticketsCompleted }} tickets · {{ emp.appointmentsCompleted }} appointments</p>
+                      <p class="text-xs text-[#78716C]">{{ emp.ticketsCompleted }} {{ 'overview.ticketsLabel' | t }} · {{ emp.appointmentsCompleted }} {{ 'overview.appointmentsLabel' | t }}</p>
                     </div>
                     <span class="text-sm font-bold text-[#1B4332] tabular-nums">
                       {{ emp.revenueGenerated | currency:'EGP ':'symbol':'1.0-0' }}
@@ -101,16 +101,16 @@ import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 
           <!-- Top Services -->
           <div class="rounded-2xl border border-[#EAE5DC] bg-[#FFFFFF] p-6 space-y-4">
-            <h2 class="text-lg font-bold text-[#1C1917]">Top Services</h2>
+            <h2 class="text-lg font-bold text-[#1C1917]">{{ 'overview.topServices' | t }}</h2>
             @if (s.topServices.length === 0) {
-              <p class="text-sm text-[#78716C] py-4">No services yet.</p>
+              <p class="text-sm text-[#78716C] py-4">{{ 'overview.noServices' | t }}</p>
             } @else {
               <div class="space-y-3">
                 @for (svc of s.topServices; track svc.serviceId) {
                   <div class="flex items-center justify-between rounded-xl border border-[#EAE5DC] bg-[#FBF9F5] px-4 py-3">
                     <div>
                       <p class="text-sm font-semibold text-[#1C1917]">{{ svc.serviceName }}</p>
-                      <p class="text-xs text-[#78716C]">{{ svc.totalTickets }} tickets · {{ svc.totalAppointments }} appointments</p>
+                      <p class="text-xs text-[#78716C]">{{ svc.totalTickets }} {{ 'overview.ticketsLabel' | t }} · {{ svc.totalAppointments }} {{ 'overview.appointmentsLabel' | t }}</p>
                     </div>
                     <span class="text-sm font-bold text-[#D96B43] tabular-nums">
                       {{ svc.revenueGenerated | currency:'EGP ':'symbol':'1.0-0' }}

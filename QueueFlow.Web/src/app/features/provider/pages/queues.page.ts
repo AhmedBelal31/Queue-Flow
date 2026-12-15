@@ -35,7 +35,7 @@ import { ProviderWorkspaceService } from '../services/provider-workspace.service
       @if (showCreate()) {
         <div class="rounded-2xl border border-[#EAE5DC] bg-[#FFFFFF] p-6 grid sm:grid-cols-4 gap-4 items-end">
           <div>
-            <label class="block text-xs font-semibold text-[#78716C] mb-1">Service</label>
+            <label class="block text-xs font-semibold text-[#78716C] mb-1">{{ 'queues.selectService' | t }}</label>
             <select [(ngModel)]="newQueueServiceId" class="w-full rounded-xl border border-[#EAE5DC] bg-[#FBF9F5] px-3 py-2 text-sm">
               @for (s of services(); track s.id) {
                 <option [value]="s.id">{{ s.name }}</option>
@@ -43,11 +43,11 @@ import { ProviderWorkspaceService } from '../services/provider-workspace.service
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-[#78716C] mb-1">Queue Name</label>
-            <input [(ngModel)]="newQueueName" placeholder="Morning Checkup Queue" class="w-full rounded-xl border border-[#EAE5DC] bg-[#FBF9F5] px-3 py-2 text-sm" />
+            <label class="block text-xs font-semibold text-[#78716C] mb-1">{{ 'queues.queueName' | t }}</label>
+            <input [(ngModel)]="newQueueName" [placeholder]="'queues.queueNamePlaceholder' | t" class="w-full rounded-xl border border-[#EAE5DC] bg-[#FBF9F5] px-3 py-2 text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-[#78716C] mb-1">Date</label>
+            <label class="block text-xs font-semibold text-[#78716C] mb-1">{{ 'queues.date' | t }}</label>
             <input type="date" [(ngModel)]="newQueueDate" class="w-full rounded-xl border border-[#EAE5DC] bg-[#FBF9F5] px-3 py-2 text-sm" />
           </div>
           <button
@@ -55,7 +55,7 @@ import { ProviderWorkspaceService } from '../services/provider-workspace.service
             (click)="createQueue()"
             class="rounded-xl bg-[#D96B43] py-2.5 text-sm font-semibold text-white hover:bg-[#C25832] transition-colors cursor-pointer"
           >
-            Create Queue
+            {{ 'queues.openQueueBtn' | t }}
           </button>
         </div>
       }
@@ -64,9 +64,9 @@ import { ProviderWorkspaceService } from '../services/provider-workspace.service
       @if (activeTicket(); as t) {
         <div class="rounded-3xl bg-[#1B4332] text-[#FBF9F5] p-6 shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div class="space-y-1">
-            <p class="text-xs uppercase tracking-widest text-[#FBF9F5]/70">Active Ticket · {{ t.queueName }}</p>
+            <p class="text-xs uppercase tracking-widest text-[#FBF9F5]/70">{{ 'queues.activeTicket' | t }} · {{ t.queueName }}</p>
             <div class="flex items-center gap-4">
-              <span class="text-5xl font-extrabold tabular-nums">#{{ t.ticketNumber }}</span>
+              <span class="text-5xl font-extrabold tabular-nums" dir="ltr">#{{ t.ticketNumber }}</span>
               <app-status-badge [status]="t.status" />
             </div>
           </div>
@@ -78,7 +78,7 @@ import { ProviderWorkspaceService } from '../services/provider-workspace.service
                 (click)="startTicket(t.id)"
                 class="rounded-xl bg-[#D96B43] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#C25832] cursor-pointer"
               >
-                Start Service
+                {{ 'queues.start' | t }}
               </button>
             }
             @if (t.status === 'InProgress') {
@@ -87,7 +87,7 @@ import { ProviderWorkspaceService } from '../services/provider-workspace.service
                 (click)="completeTicket(t.id)"
                 class="rounded-xl bg-[#FBF9F5] px-5 py-2.5 text-sm font-semibold text-[#1B4332] hover:bg-white cursor-pointer"
               >
-                Mark Completed
+                {{ 'queues.complete' | t }}
               </button>
 
               @if (employees().length > 0) {
@@ -102,7 +102,7 @@ import { ProviderWorkspaceService } from '../services/provider-workspace.service
                     (click)="reassignTicket(t.id)"
                     class="rounded-xl border border-[#FBF9F5]/30 px-3 py-2 text-xs font-semibold hover:bg-[#143326] cursor-pointer"
                   >
-                    Reassign
+                    {{ 'queues.reassign' | t }}
                   </button>
                 </div>
               }
@@ -113,7 +113,7 @@ import { ProviderWorkspaceService } from '../services/provider-workspace.service
                 (click)="markNoShow(t.id)"
                 class="rounded-xl border border-[#FBF9F5]/30 px-4 py-2.5 text-xs font-semibold text-[#FCA5A5] hover:bg-[#143326] cursor-pointer"
               >
-                No-Show
+                {{ 'queues.noShow' | t }}
               </button>
             }
           </div>
@@ -123,8 +123,8 @@ import { ProviderWorkspaceService } from '../services/provider-workspace.service
       <!-- Queues Grid -->
       @if (queues().length === 0) {
         <div class="rounded-2xl border border-dashed border-[#EAE5DC] bg-[#FFFFFF] p-12 text-center space-y-2">
-          <p class="text-base font-semibold text-[#1C1917]">No queues opened yet</p>
-          <p class="text-sm text-[#78716C]">Open a daily queue for one of your services to start issuing tickets.</p>
+          <p class="text-base font-semibold text-[#1C1917]">{{ 'queues.noQueues' | t }}</p>
+          <p class="text-sm text-[#78716C]">{{ 'queues.noQueuesSub' | t }}</p>
         </div>
       } @else {
         <div class="grid md:grid-cols-2 gap-5">

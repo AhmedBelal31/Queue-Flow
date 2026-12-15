@@ -26,7 +26,7 @@ import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 
           <div class="grid grid-cols-2 gap-3 rounded-xl bg-[#FBF9F5] border border-[#EAE5DC] p-4">
             <input [(ngModel)]="svcName" [placeholder]="'mgmt.serviceName' | t" class="col-span-2 rounded-lg border border-[#EAE5DC] bg-white px-3 py-2 text-sm" />
-            <input [(ngModel)]="svcDesc" placeholder="Description" class="col-span-2 rounded-lg border border-[#EAE5DC] bg-white px-3 py-2 text-sm" />
+            <input [(ngModel)]="svcDesc" [placeholder]="'mgmt.description' | t" class="col-span-2 rounded-lg border border-[#EAE5DC] bg-white px-3 py-2 text-sm" />
             <input type="number" [(ngModel)]="svcPrice" [placeholder]="'mgmt.price' | t" class="rounded-lg border border-[#EAE5DC] bg-white px-3 py-2 text-sm" />
             <input type="number" [(ngModel)]="svcDuration" [placeholder]="'mgmt.duration' | t" class="rounded-lg border border-[#EAE5DC] bg-white px-3 py-2 text-sm" />
             <button type="button" (click)="addService()" class="col-span-2 rounded-xl bg-[#1B4332] py-2 text-xs font-semibold text-[#FBF9F5] hover:bg-[#143326] cursor-pointer">
@@ -53,7 +53,7 @@ import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 
           <div class="grid grid-cols-2 gap-3 rounded-xl bg-[#FBF9F5] border border-[#EAE5DC] p-4">
             <input [(ngModel)]="empName" [placeholder]="'mgmt.employeeName' | t" class="rounded-lg border border-[#EAE5DC] bg-white px-3 py-2 text-sm" />
-            <input [(ngModel)]="empTitle" placeholder="Job title" class="rounded-lg border border-[#EAE5DC] bg-white px-3 py-2 text-sm" />
+            <input [(ngModel)]="empTitle" [placeholder]="'mgmt.jobTitle' | t" class="rounded-lg border border-[#EAE5DC] bg-white px-3 py-2 text-sm" />
             <input type="email" [(ngModel)]="empEmail" [placeholder]="'auth.email' | t" class="rounded-lg border border-[#EAE5DC] bg-white px-3 py-2 text-sm" />
             <input type="password" [(ngModel)]="empPass" [placeholder]="'auth.password' | t" class="rounded-lg border border-[#EAE5DC] bg-white px-3 py-2 text-sm" />
             <button type="button" (click)="addEmployee()" class="col-span-2 rounded-xl bg-[#D96B43] py-2 text-xs font-semibold text-white hover:bg-[#C25832] cursor-pointer">

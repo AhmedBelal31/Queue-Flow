@@ -83,11 +83,11 @@ import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
                 </div>
               </div>
               <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-[#78716C] mb-1.5">Address</label>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-[#78716C] mb-1.5">{{ 'mgmt.address' | t }}</label>
                 <input formControlName="address" placeholder="15 Tahrir St, Dokki" class="w-full rounded-xl border border-[#EAE5DC] bg-[#FBF9F5] px-4 py-2.5 text-sm focus:border-[#1B4332] focus:bg-white focus:outline-none" />
               </div>
               <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-[#78716C] mb-1.5">Description</label>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-[#78716C] mb-1.5">{{ 'mgmt.description' | t }}</label>
                 <input formControlName="description" placeholder="Dental care and checkups" class="w-full rounded-xl border border-[#EAE5DC] bg-[#FBF9F5] px-4 py-2.5 text-sm focus:border-[#1B4332] focus:bg-white focus:outline-none" />
               </div>
               <div class="grid sm:grid-cols-2 gap-4">
