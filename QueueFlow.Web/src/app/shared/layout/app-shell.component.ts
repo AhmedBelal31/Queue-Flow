@@ -1,0 +1,199 @@
+import { HttpClient } from '@angular/common/http';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { map } from 'rxjs';
+import { environment } from '../../../environments/environment';
+import { ApiResponse, AppNotification } from '../../core/models/api-response.model';
+import { AuthService } from '../../core/services/auth.service';
+import { SignalRService } from '../../core/services/signalr.service';
+
+interface NavItem {
+  label: string;
+  path: string;
+  roles: string[];
+}
+
+@Component({
+  selector: 'app-shell',
+  standalone: true,
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <div class="min-h-screen bg-[#FBF9F5] flex">
+      <!-- Warm Editorial Sidebar -->
+      <aside class="hidden md:flex md:w-64 md:flex-col border-r border-[#EAE5DC] bg-[#FFFFFF] px-4 py-6 justify-between shrink-0">
+        <div class="space-y-8">
+          <a routerLink="/" class="flex items-center gap-2.5 px-2">
+            <div class="h-9 w-9 rounded-xl bg-[#1B4332] text-[#FBF9F5] flex items-center justify-center font-bold text-lg">Q</div>
+            <div>
+              <p class="text-lg font-extrabold leading-none text-[#1C1917]">QueueFlow</p>
+              <p class="text-[11px] font-medium text-[#78716C] mt-0.5">{{ auth.role() }} Workspace</p>
+            </div>
+          </a>
+
+          <nav class="space-y-1">
+            @for (item of visibleNav(); track item.path) {
+              <a
+                [routerLink]="item.path"
+                routerLinkActive="bg-[#E9F0EC] text-[#1B4332] font-semibold"
+                class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#78716C] hover:bg-[#F4EFE6] hover:text-[#1C1917] transition-colors"
+              >
+                <span class="h-1.5 w-1.5 rounded-full bg-current opacity-60"></span>
+                {{ item.label }}
+              </a>
+            }
+          </nav>
+        </div>
+
+        <div class="space-y-3 border-t border-[#EAE5DC] pt-4">
+          <div class="flex items-center justify-between px-2 text-xs">
+            <span class="text-[#78716C]">Live SignalR</span>
+            <span class="inline-flex items-center gap-1.5 font-semibold" [class]="signalR.isConnected() ? 'text-[#1B4332]' : 'text-[#78716C]'">
+              <span class="h-2 w-2 rounded-full" [class]="signalR.isConnected() ? 'bg-[#15803D]' : 'bg-[#A8A29E]'"></span>
+              {{ signalR.isConnected() ? 'Connected' : 'Offline' }}
+            </span>
+          </div>
+
+          <div class="rounded-2xl bg-[#FBF9F5] border border-[#EAE5DC] p-3">
+            <p class="text-xs font-semibold text-[#1C1917] truncate">{{ auth.currentUser()?.displayName || auth.currentUser()?.email }}</p>
+            <p class="text-[11px] text-[#78716C] truncate">{{ auth.currentUser()?.email }}</p>
+            <button
+              type="button"
+              (click)="logout()"
+              class="mt-2.5 w-full rounded-lg border border-[#EAE5DC] bg-white py-1.5 text-xs font-semibold text-[#991B1B] hover:bg-[#FEE2E2]/50 transition-colors cursor-pointer"
+            >
+              Sign out
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Column -->
+      <div class="flex-1 flex flex-col min-w-0">
+        <!-- Top Header -->
+        <header class="h-16 border-b border-[#EAE5DC] bg-[#FBF9F5]/90 backdrop-blur-md px-6 flex items-center justify-between sticky top-0 z-20">
+          <div class="flex items-center gap-3 md:hidden">
+            <div class="h-8 w-8 rounded-lg bg-[#1B4332] text-[#FBF9F5] flex items-center justify-center font-bold">Q</div>
+            <span class="font-bold text-[#1C1917]">QueueFlow</span>
+          </div>
+
+          <div class="hidden md:block text-sm text-[#78716C]">
+            Signed in as <span class="font-semibold text-[#1C1917]">{{ auth.currentUser()?.displayName || auth.currentUser()?.email }}</span>
+          </div>
+
+          <!-- Notifications Bell -->
+          <div class="relative">
+            <button
+              type="button"
+              (click)="toggleNotifications()"
+              class="relative rounded-xl border border-[#EAE5DC] bg-[#FFFFFF] px-3.5 py-2 text-xs font-semibold text-[#1C1917] hover:border-[#1B4332] transition-colors cursor-pointer flex items-center gap-2"
+            >
+              <span>Notifications</span>
+              @if (unreadCount() > 0) {
+                <span class="rounded-full bg-[#D96B43] px-1.5 py-0.5 text-[10px] font-bold text-white tabular-nums">
+                  {{ unreadCount() }}
+                </span>
+              }
+            </button>
+
+            @if (notifOpen()) {
+              <div class="absolute right-0 mt-2 w-80 rounded-2xl border border-[#EAE5DC] bg-[#FFFFFF] shadow-xl p-3 space-y-2 z-40">
+                <div class="flex items-center justify-between px-1">
+                  <span class="text-xs font-bold uppercase tracking-wider text-[#78716C]">Recent Alerts</span>
+                  <button type="button" (click)="notifOpen.set(false)" class="text-xs text-[#78716C] cursor-pointer">Close</button>
+                </div>
+                @if (notifications().length === 0) {
+                  <p class="py-6 text-center text-xs text-[#78716C]">No notifications yet.</p>
+                } @else {
+                  <div class="max-h-72 overflow-y-auto space-y-1.5">
+                    @for (n of notifications(); track n.id) {
+                      <div
+                        (click)="markRead(n)"
+                        class="rounded-xl p-2.5 text-xs border transition-colors cursor-pointer"
+                        [class]="n.isRead ? 'border-transparent bg-[#FBF9F5] text-[#78716C]' : 'border-[#D96B43]/30 bg-[#FCEEE8]/40 text-[#1C1917]'"
+                      >
+                        <p class="font-semibold">{{ n.title }}</p>
+                        <p class="mt-0.5 opacity-80">{{ n.message }}</p>
+                      </div>
+                    }
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        </header>
+
+        <!-- Routed Content -->
+        <main class="flex-1 p-6 lg:p-8 max-w-6xl w-full mx-auto">
+          <router-outlet />
+        </main>
+      </div>
+    </div>
+  `
+})
+export class AppShellComponent implements OnInit, OnDestroy {
+  readonly auth = inject(AuthService);
+  readonly signalR = inject(SignalRService);
+  private readonly http = inject(HttpClient);
+
+  readonly notifOpen = signal(false);
+  readonly notifications = signal<AppNotification[]>([]);
+  readonly unreadCount = computed(() => this.notifications().filter((n) => !n.isRead).length);
+
+  private readonly navItems: NavItem[] = [
+    { label: 'Overview & KPIs', path: '/provider/overview', roles: ['Provider'] },
+    { label: 'Live Queue Desk', path: '/provider/queues', roles: ['Provider', 'Employee'] },
+    { label: 'Appointments', path: '/provider/appointments', roles: ['Provider', 'Employee'] },
+    { label: 'Services & Staff', path: '/provider/management', roles: ['Provider'] },
+    { label: 'Hours & Holidays', path: '/provider/schedule', roles: ['Provider'] },
+    { label: 'Explore Clinics', path: '/customer/explore', roles: ['Customer'] },
+    { label: 'My Tickets', path: '/customer/tickets', roles: ['Customer'] },
+    { label: 'My Appointments', path: '/customer/appointments', roles: ['Customer'] }
+  ];
+
+  readonly visibleNav = computed(() => {
+    const role = this.auth.role();
+    return role ? this.navItems.filter((item) => item.roles.includes(role)) : [];
+  });
+
+  ngOnInit(): void {
+    this.auth.loadMe().subscribe();
+    void this.signalR.start();
+    this.loadNotifications();
+    this.signalR.notification$.subscribe((incoming) => {
+      this.notifications.update((list) => [incoming, ...list]);
+    });
+  }
+
+  ngOnDestroy(): void {
+    void this.signalR.stop();
+  }
+
+  toggleNotifications(): void {
+    this.notifOpen.update((v) => !v);
+    if (this.notifOpen()) {
+      this.loadNotifications();
+    }
+  }
+
+  markRead(n: AppNotification): void {
+    if (n.isRead) return;
+    this.http.patch(`${environment.apiUrl}/notifications/${n.id}/read`, {}).subscribe(() => {
+      this.notifications.update((list) =>
+        list.map((item) => (item.id === n.id ? { ...item, isRead: true } : item))
+      );
+    });
+  }
+
+  logout(): void {
+    void this.signalR.stop();
+    this.auth.logout();
+  }
+
+  private loadNotifications(): void {
+    this.http
+      .get<ApiResponse<AppNotification[]>>(`${environment.apiUrl}/notifications`)
+      .pipe(map((r) => r.data))
+      .subscribe({ next: (data) => this.notifications.set(data), error: () => {} });
+  }
+}
