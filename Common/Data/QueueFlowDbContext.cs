@@ -5,6 +5,7 @@ using QueueFlow.Features.Auth.Entities;
 using QueueFlow.Features.Customers.Entities;
 using QueueFlow.Features.Employees.Entities;
 using QueueFlow.Features.Holidays.Entities;
+using QueueFlow.Features.Notifications.Entities;
 using QueueFlow.Features.Providers.Entities;
 using QueueFlow.Features.Queues.Entities;
 using QueueFlow.Features.Services.Entities;
@@ -34,6 +35,10 @@ public class QueueFlowDbContext(DbContextOptions<QueueFlowDbContext> options) : 
     public DbSet<Queue> Queues => Set<Queue>();
 
     public DbSet<QueueTicket> QueueTickets => Set<QueueTicket>();
+
+    public DbSet<Notification> Notifications => Set<Notification>();
+
+    public DbSet<UserDeviceToken> UserDeviceTokens => Set<UserDeviceToken>();
 
     
     public override async Task<int> SaveChangesAsync(

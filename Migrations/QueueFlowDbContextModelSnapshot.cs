@@ -16,7 +16,7 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261215130904_AddAppointmentHoldAndConcurrency";
+    public override string LastMigrationId => "20261215170546_AddNotificationsAndDeviceTokens";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -212,6 +212,71 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
                     .HasDatabaseName("IX_ProviderHolidays_ProviderId_Date");
 
                 b.ToTable("ProviderHolidays");
+            });
+
+        modelBuilder.Entity("QueueFlow.Features.Notifications.Entities.Notification", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("datetime2");
+
+                b.Property<bool>("IsRead")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bit")
+                    .HasDefaultValue(false);
+
+                b.Property<string>("Message")
+                    .IsRequired()
+                    .HasMaxLength(1000)
+                    .HasColumnType("nvarchar(1000)");
+
+                b.Property<string>("Title")
+                    .IsRequired()
+                    .HasMaxLength(200)
+                    .HasColumnType("nvarchar(200)");
+
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("Id");
+
+                b.HasIndex("UserId", "CreatedAt");
+
+                b.ToTable("Notifications");
+            });
+
+        modelBuilder.Entity("QueueFlow.Features.Notifications.Entities.UserDeviceToken", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("FcmToken")
+                    .IsRequired()
+                    .HasMaxLength(500)
+                    .HasColumnType("nvarchar(500)");
+
+                b.Property<string>("Platform")
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .HasColumnType("nvarchar(50)");
+
+                b.Property<DateTime>("UpdatedAt")
+                    .HasColumnType("datetime2");
+
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("Id");
+
+                b.HasIndex("UserId", "FcmToken")
+                    .IsUnique()
+                    .HasDatabaseName("IX_UserDeviceTokens_UserId_FcmToken");
+
+                b.ToTable("UserDeviceTokens");
             });
 
         modelBuilder.Entity("QueueFlow.Features.Providers.Entities.Provider", b =>
@@ -498,6 +563,28 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("Provider");
             });
 
+        modelBuilder.Entity("QueueFlow.Features.Notifications.Entities.Notification", b =>
+            {
+                b.HasOne("QueueFlow.Features.Auth.Entities.User", "User")
+                    .WithMany("Notifications")
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("User");
+            });
+
+        modelBuilder.Entity("QueueFlow.Features.Notifications.Entities.UserDeviceToken", b =>
+            {
+                b.HasOne("QueueFlow.Features.Auth.Entities.User", "User")
+                    .WithMany("DeviceTokens")
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("User");
+            });
+
         modelBuilder.Entity("QueueFlow.Features.Providers.Entities.Provider", b =>
             {
                 b.HasOne("QueueFlow.Features.Auth.Entities.User", "User")
@@ -574,6 +661,13 @@ partial class QueueFlowDbContextModelSnapshot : ModelSnapshot
                     .IsRequired();
 
                 b.Navigation("Provider");
+            });
+
+        modelBuilder.Entity("QueueFlow.Features.Auth.Entities.User", b =>
+            {
+                b.Navigation("DeviceTokens");
+
+                b.Navigation("Notifications");
             });
 
         modelBuilder.Entity("QueueFlow.Features.Customers.Entities.Customer", b =>

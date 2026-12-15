@@ -1,4 +1,5 @@
 using QueueFlow.Features.Auth.Enums;
+using QueueFlow.Features.Notifications.Entities;
 
 namespace QueueFlow.Features.Auth.Entities;
 
@@ -15,4 +16,8 @@ public class User
     public bool IsActive { get; set; } = true;
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+    public ICollection<Notification> Notifications { get; set; } = new List<Notification>();
+
+    public ICollection<UserDeviceToken> DeviceTokens { get; set; } = new List<UserDeviceToken>();
 }
