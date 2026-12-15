@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "DM Sans", "Cairo", system-ui, -apple-system, sans-serif;
-  --font-display: "Plus Jakarta Sans", "Cairo", system-ui, -apple-system, sans-serif;
-  --font-arabic: "Cairo", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", "Alexandria", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Alexandria", system-ui, -apple-system, sans-serif;
+  --font-arabic: "Alexandria", system-ui, -apple-system, sans-serif;
 
   --color-canvas: #FBF9F5;
   --color-canvas-subtle: #F4EFE6;
