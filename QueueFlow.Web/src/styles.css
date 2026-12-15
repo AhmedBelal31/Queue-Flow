@@ -46,6 +46,15 @@
     font-family: var(--font-arabic);
     letter-spacing: 0;
   }
+
+  html[dir="rtl"] h1 {
+    line-height: 1.45 !important;
+  }
+
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3 {
+    line-height: 1.4 !important;
+  }
 }
 
 .tabular-nums {

@@ -311,7 +311,7 @@ export const TRANSLATIONS: Record<Lang, Record<string, string>> = {
     'landing.stat1Label': 'تذاكر مكررة أو لخبطة أرقام',
     'landing.stat2Value': '3 دقايق',
     'landing.stat2Label': 'حجز مؤقت للميعاد قبل التأكيد',
-    'landing.stat3Value': 'أقل من ثانية',
+    'landing.stat3Value': '< 1 ثانية',
     'landing.stat3Label': 'وصول الإشعار اللايف للعميل',
     'landing.previewClinic': 'عيادة النور للأسنان',
     'landing.previewService': 'كشف أسنان عام',

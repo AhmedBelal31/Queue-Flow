@@ -88,16 +88,16 @@ import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 
             <div class="grid grid-cols-3 gap-6 pt-6 border-t border-[#EAE5DC] max-w-lg">
               <div>
-                <p class="text-2xl font-extrabold text-[#1B4332] tabular-nums">{{ 'landing.stat1Value' | t }}</p>
-                <p class="text-xs text-[#78716C] mt-0.5">{{ 'landing.stat1Label' | t }}</p>
+                <p class="text-2xl font-extrabold text-[#1B4332] tabular-nums whitespace-nowrap">{{ 'landing.stat1Value' | t }}</p>
+                <p class="text-xs text-[#78716C] mt-1.5 leading-relaxed">{{ 'landing.stat1Label' | t }}</p>
               </div>
               <div>
-                <p class="text-2xl font-extrabold text-[#1B4332] tabular-nums">{{ 'landing.stat2Value' | t }}</p>
-                <p class="text-xs text-[#78716C] mt-0.5">{{ 'landing.stat2Label' | t }}</p>
+                <p class="text-2xl font-extrabold text-[#1B4332] tabular-nums whitespace-nowrap">{{ 'landing.stat2Value' | t }}</p>
+                <p class="text-xs text-[#78716C] mt-1.5 leading-relaxed">{{ 'landing.stat2Label' | t }}</p>
               </div>
               <div>
-                <p class="text-2xl font-extrabold text-[#1B4332] tabular-nums">{{ 'landing.stat3Value' | t }}</p>
-                <p class="text-xs text-[#78716C] mt-0.5">{{ 'landing.stat3Label' | t }}</p>
+                <p class="text-2xl font-extrabold text-[#1B4332] tabular-nums whitespace-nowrap">{{ 'landing.stat3Value' | t }}</p>
+                <p class="text-xs text-[#78716C] mt-1.5 leading-relaxed">{{ 'landing.stat3Label' | t }}</p>
               </div>
             </div>
           </div>
