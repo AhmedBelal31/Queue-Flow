@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit, effect, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, computed, effect, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../../core/services/auth.service';
 import { SignalRService } from '../../../core/services/signalr.service';
@@ -60,11 +60,14 @@ import { ProviderWorkspaceService } from '../services/provider-workspace.service
 
       <!-- Active Ticket Control Panel -->
       @if (activeTicket(); as t) {
-        <div class="rounded-3xl bg-[#1B4332] text-[#FBF9F5] p-6 shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div class="space-y-1">
+        <div class="animate-scale-pop rounded-3xl bg-[#1B4332] text-[#FBF9F5] p-6 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative overflow-hidden">
+          <div class="pointer-events-none absolute -end-10 -bottom-10 h-32 w-32 rounded-full bg-[#D96B43]/20 blur-2xl"></div>
+          <div class="space-y-1 relative">
             <p class="text-xs uppercase tracking-widest text-[#FBF9F5]/70">{{ 'queues.activeTicket' | t }} · {{ t.queueName }}</p>
             <div class="flex items-center gap-4">
-              <span class="text-5xl font-extrabold tabular-nums" dir="ltr">#{{ t.ticketNumber }}</span>
+              @for (num of [t.ticketNumber]; track num) {
+                <span class="animate-ticket-flip text-5xl font-extrabold tabular-nums" dir="ltr">#{{ num }}</span>
+              }
               <app-status-badge [status]="t.status" />
             </div>
           </div>
@@ -126,7 +129,7 @@ import { ProviderWorkspaceService } from '../services/provider-workspace.service
         </div>
       } @else {
         <div class="grid md:grid-cols-2 gap-5">
-          @for (q of queues(); track q.id) {
+          @for (q of sortedQueues(); track q.id) {
             <div class="card-interactive animate-fade-up rounded-2xl border border-[#EAE5DC] bg-[#FFFFFF] p-6 space-y-4">
               <div class="flex items-start justify-between gap-3">
                 <div>
@@ -136,25 +139,56 @@ import { ProviderWorkspaceService } from '../services/provider-workspace.service
                 <app-status-badge [status]="q.status" />
               </div>
 
-              <div class="flex items-center justify-between rounded-xl bg-[#FBF9F5] border border-[#EAE5DC] px-4 py-3">
-                <div>
-                  <p class="text-xs text-[#78716C]">{{ 'queues.currentTicket' | t }}</p>
-                  <p class="text-2xl font-extrabold text-[#1B4332] tabular-nums">#{{ q.currentTicketNumber }}</p>
+              @if (isDrained(q.id)) {
+                <div class="animate-scale-pop flex items-center justify-between rounded-xl bg-[#E9F0EC]/70 border border-[#1B4332]/20 px-4 py-3">
+                  <p class="text-xs font-semibold text-[#1B4332]">{{ 'queues.allCaughtUp' | t }}</p>
+                  <button
+                    type="button"
+                    (click)="refreshQueue(q.id)"
+                    class="btn-tactile rounded-lg bg-[#1B4332] px-3 py-1.5 text-xs font-semibold text-[#FBF9F5] cursor-pointer"
+                  >
+                    {{ 'queues.checkAgain' | t }}
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  (click)="callNext(q.id)"
-                  [disabled]="q.status !== 'Open'"
-                  class="rounded-xl bg-[#D96B43] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#C25832] disabled:opacity-40 transition-colors cursor-pointer"
-                >
-                  {{ 'queues.callNext' | t }}
-                </button>
-              </div>
+              } @else {
+                <div class="flex items-center justify-between rounded-xl bg-[#FBF9F5] border border-[#EAE5DC] px-4 py-3">
+                  <div>
+                    <p class="text-xs text-[#78716C]">{{ 'queues.currentTicket' | t }}</p>
+                    <p class="text-2xl font-extrabold text-[#1B4332] tabular-nums" dir="ltr">#{{ q.currentTicketNumber }}</p>
+                  </div>
+                  <button
+                    type="button"
+                    (click)="callNext(q.id)"
+                    [disabled]="q.status !== 'Open'"
+                    class="btn-tactile rounded-xl bg-[#D96B43] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#C25832] disabled:opacity-40 cursor-pointer"
+                  >
+                    {{ 'queues.callNext' | t }}
+                  </button>
+                </div>
+              }
 
               <div class="flex items-center gap-2 pt-1">
-                <button type="button" (click)="setStatus(q.id, 1)" class="rounded-lg border border-[#EAE5DC] px-3 py-1.5 text-xs font-semibold hover:border-[#1B4332] cursor-pointer">{{ 'status.Open' | t }}</button>
-                <button type="button" (click)="setStatus(q.id, 2)" class="rounded-lg border border-[#EAE5DC] px-3 py-1.5 text-xs font-semibold hover:border-[#D97706] cursor-pointer">{{ 'queues.pause' | t }}</button>
-                <button type="button" (click)="setStatus(q.id, 3)" class="rounded-lg border border-[#EAE5DC] px-3 py-1.5 text-xs font-semibold text-[#991B1B] hover:border-[#991B1B] cursor-pointer">{{ 'queues.closeQueue' | t }}</button>
+                <button
+                  type="button"
+                  (click)="setStatus(q.id, 1)"
+                  [disabled]="q.status === 'Open'"
+                  class="btn-tactile rounded-lg border px-3 py-1.5 text-xs font-semibold cursor-pointer disabled:opacity-50"
+                  [class]="q.status === 'Open' ? 'border-[#1B4332] bg-[#E9F0EC] text-[#1B4332]' : 'border-[#EAE5DC] hover:border-[#1B4332]'"
+                >{{ 'status.Open' | t }}</button>
+                <button
+                  type="button"
+                  (click)="setStatus(q.id, 2)"
+                  [disabled]="q.status === 'Paused'"
+                  class="btn-tactile rounded-lg border px-3 py-1.5 text-xs font-semibold cursor-pointer disabled:opacity-50"
+                  [class]="q.status === 'Paused' ? 'border-[#D97706] bg-[#FEF3C7] text-[#92400E]' : 'border-[#EAE5DC] hover:border-[#D97706]'"
+                >{{ 'queues.pause' | t }}</button>
+                <button
+                  type="button"
+                  (click)="setStatus(q.id, 3)"
+                  [disabled]="q.status === 'Closed'"
+                  class="btn-tactile rounded-lg border px-3 py-1.5 text-xs font-semibold cursor-pointer disabled:opacity-50"
+                  [class]="q.status === 'Closed' ? 'border-[#991B1B] bg-[#FEE2E2] text-[#991B1B]' : 'border-[#EAE5DC] text-[#991B1B] hover:border-[#991B1B]'"
+                >{{ 'queues.closeQueue' | t }}</button>
               </div>
             </div>
           }
@@ -170,6 +204,15 @@ export class ProviderQueuesPage implements OnInit {
   private readonly toast = inject(ToastService);
 
   readonly queues = signal<QueueItem[]>([]);
+  readonly drainedIds = signal<string[]>([]);
+  readonly sortedQueues = computed(() => {
+    const rank: Record<string, number> = { Open: 0, Paused: 1, Closed: 2 };
+    return [...this.queues()].sort((a, b) => {
+      const rDiff = (rank[a.status] ?? 3) - (rank[b.status] ?? 3);
+      if (rDiff !== 0) return rDiff;
+      return b.queueDate.localeCompare(a.queueDate);
+    });
+  });
   readonly services = signal<ServiceItem[]>([]);
   readonly employees = signal<EmployeeItem[]>([]);
   readonly activeTicket = signal<TicketItem | null>(null);
@@ -252,10 +295,27 @@ export class ProviderQueuesPage implements OnInit {
     });
   }
 
+  isDrained(queueId: string): boolean {
+    return this.drainedIds().includes(queueId);
+  }
+
+  refreshQueue(queueId: string): void {
+    this.drainedIds.update((ids) => ids.filter((id) => id !== queueId));
+    this.loadData();
+  }
+
   callNext(queueId: string): void {
-    this.service.callNextTicket(queueId).subscribe((ticket) => {
-      this.activeTicket.set(ticket);
-      this.toast.success(`Called Ticket #${ticket.ticketNumber}`);
+    this.service.callNextTicket(queueId).subscribe({
+      next: (ticket) => {
+        this.drainedIds.update((ids) => ids.filter((id) => id !== queueId));
+        this.activeTicket.set(ticket);
+        this.toast.success(`#${ticket.ticketNumber}`);
+      },
+      error: (err) => {
+        if (err?.status === 404) {
+          this.drainedIds.update((ids) => (ids.includes(queueId) ? ids : [...ids, queueId]));
+        }
+      }
     });
   }
 

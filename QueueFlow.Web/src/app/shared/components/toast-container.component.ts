@@ -6,10 +6,10 @@ import { ToastService } from '../../core/services/toast.service';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none">
+    <div class="fixed bottom-5 end-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none">
       @for (toast of toastService.toasts(); track toast.id) {
         <div
-          class="pointer-events-auto rounded-2xl border px-4 py-3 shadow-lg backdrop-blur-sm transition-all flex items-start justify-between gap-3"
+          class="animate-scale-pop pointer-events-auto rounded-2xl border px-4 py-3 shadow-xl backdrop-blur-md transition-all flex items-start justify-between gap-3"
           [class]="toast.type === 'success'
             ? 'bg-[#FFFFFF] border-[#1B4332]/25 text-[#1C1917]'
             : toast.type === 'error'

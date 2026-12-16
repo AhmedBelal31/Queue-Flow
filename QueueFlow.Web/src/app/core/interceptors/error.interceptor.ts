@@ -43,6 +43,14 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
       }
 
       const problem = err.error as ProblemDetails | null;
+      if (problem?.detail?.toLowerCase().includes('no waiting tickets')) {
+        toast.info(
+          isAr ? 'الطابور فاضي حالياً 🎉' : 'Queue is All Caught Up 🎉',
+          isAr ? 'كل العملاء خلصوا، مفيش حد مستني في الطابور ده دلوقتي.' : 'No waiting customers left in this queue.'
+        );
+        return throwError(() => err);
+      }
+
       let title = problem?.title || (isAr ? 'حصلت مشكلة' : 'Request Failed');
       let message =
         problem?.detail ||
