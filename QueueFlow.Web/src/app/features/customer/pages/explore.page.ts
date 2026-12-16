@@ -201,7 +201,7 @@ import { ProviderWorkspaceService } from '../../provider/services/provider-works
                           </div>
                           <button
                             type="button"
-                            (click)="holdSlot(first)"
+                            (click)="openConfirmModal(first)"
                             class="btn-tactile btn-shimmer rounded-xl bg-[#1B4332] px-5 py-2.5 text-xs font-semibold text-[#FBF9F5] cursor-pointer"
                           >
                             {{ i18n.isRtl() ? 'احجز أقرب ميعاد فوراً' : 'Book Earliest Slot' }}
@@ -215,7 +215,7 @@ import { ProviderWorkspaceService } from '../../provider/services/provider-works
                           @for (slot of slots(); track slot.startTime) {
                             <button
                               type="button"
-                              (click)="holdSlot(slot)"
+                              (click)="openConfirmModal(slot)"
                               class="btn-tactile rounded-xl border border-[#EAE5DC] bg-[#FBF9F5] py-2.5 text-xs font-bold text-[#1B4332] hover:border-[#1B4332] hover:bg-[#1B4332] hover:text-white transition-all tabular-nums cursor-pointer"
                               dir="ltr"
                             >
@@ -302,6 +302,84 @@ import { ProviderWorkspaceService } from '../../provider/services/provider-works
           }
         </div>
       </div>
+      <!-- Booking Confirmation Dialog -->
+      @if (pendingSlot(); as slot) {
+        <div
+          class="fixed inset-0 z-50 flex items-center justify-center bg-[#1C1917]/50 backdrop-blur-xs p-4"
+          (click)="closeConfirmModal()"
+        >
+          <div
+            class="animate-scale-pop w-full max-w-md rounded-3xl border border-[#EAE5DC] bg-[#FFFFFF] p-6 shadow-2xl space-y-5"
+            (click)="$event.stopPropagation()"
+          >
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-widest text-[#D96B43]">
+                  {{ i18n.isRtl() ? 'مراجعة وتأكيد الحجز' : 'Review & Confirm Booking' }}
+                </p>
+                <h3 class="text-xl font-extrabold text-[#1C1917] mt-0.5">{{ selectedProvider()?.name }}</h3>
+              </div>
+              <button
+                type="button"
+                (click)="closeConfirmModal()"
+                class="rounded-lg p-1.5 text-xs text-[#78716C] hover:bg-[#F4EFE6] cursor-pointer"
+              >✕</button>
+            </div>
+
+            <div class="rounded-2xl border border-[#EAE5DC] bg-[#FBF9F5] p-4 space-y-3 text-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-[#78716C]">{{ 'explore.pickService' | t }}</span>
+                <span class="font-bold text-[#1C1917]">{{ selectedService()?.name }}</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-[#78716C]">{{ 'explore.pickStaff' | t }}</span>
+                <span class="font-semibold text-[#1C1917]">{{ selectedEmployee()?.fullName }}</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-[#78716C]">{{ 'appts.time' | t }}</span>
+                <span class="font-bold text-[#1B4332] tabular-nums" dir="ltr">
+                  {{ bookDate }} · {{ slot.startTime | date:'shortTime' }}
+                </span>
+              </div>
+              <div class="flex items-center justify-between border-t border-[#EAE5DC] pt-2.5">
+                <span class="text-xs text-[#78716C]">{{ 'mgmt.price' | t }}</span>
+                <span class="text-base font-extrabold text-[#D96B43] tabular-nums">
+                  {{ selectedService()?.price | currency:'EGP ':'symbol':'1.0-0' }}
+                </span>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <button
+                type="button"
+                [disabled]="bookingBusy()"
+                (click)="confirmBooking(true)"
+                class="btn-tactile btn-shimmer w-full rounded-xl bg-[#1B4332] py-3 text-sm font-semibold text-[#FBF9F5] hover:bg-[#143326] disabled:opacity-50 cursor-pointer"
+              >
+                {{ bookingBusy() ? ('common.saving' | t) : (i18n.isRtl() ? 'تأكيد الحجز فوراً ✓' : 'Confirm Booking Now ✓') }}
+              </button>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  [disabled]="bookingBusy()"
+                  (click)="confirmBooking(false)"
+                  class="btn-tactile rounded-xl border border-[#1B4332]/25 bg-[#E9F0EC]/60 py-2.5 text-xs font-semibold text-[#1B4332] hover:bg-[#E9F0EC] disabled:opacity-50 cursor-pointer"
+                >
+                  {{ i18n.isRtl() ? 'حجز مؤقت (3 دقايق)' : 'Hold for 3 Minutes' }}
+                </button>
+                <button
+                  type="button"
+                  (click)="closeConfirmModal()"
+                  class="btn-tactile rounded-xl border border-[#EAE5DC] bg-white py-2.5 text-xs font-semibold text-[#78716C] hover:text-[#1C1917] cursor-pointer"
+                >
+                  {{ 'common.cancel' | t }}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
     </div>
   `
 })
@@ -322,6 +400,11 @@ export class CustomerExplorePage implements OnInit {
   readonly slots = signal<AvailableSlot[]>([]);
   readonly loadingSlots = signal(false);
   readonly earliestSlot = computed(() => this.slots()[0] ?? null);
+  readonly pendingSlot = signal<AvailableSlot | null>(null);
+  readonly bookingBusy = signal(false);
+
+  readonly selectedService = computed(() => this.services().find((s) => s.id === this.bookServiceId) ?? null);
+  readonly selectedEmployee = computed(() => this.employees().find((e) => e.id === this.bookEmployeeId) ?? null);
 
   readonly quickDates = [
     { iso: this.offsetDate(0), labelEn: 'Today', labelAr: 'النهاردة' },
@@ -386,7 +469,20 @@ export class CustomerExplorePage implements OnInit {
     });
   }
 
-  holdSlot(slot: AvailableSlot): void {
+  openConfirmModal(slot: AvailableSlot): void {
+    this.pendingSlot.set(slot);
+  }
+
+  closeConfirmModal(): void {
+    if (this.bookingBusy()) return;
+    this.pendingSlot.set(null);
+  }
+
+  confirmBooking(instantConfirm: boolean): void {
+    const slot = this.pendingSlot();
+    if (!slot || this.bookingBusy()) return;
+
+    this.bookingBusy.set(true);
     const appointmentDate = slot.startTime.includes('T')
       ? slot.startTime
       : `${this.bookDate}T${slot.startTime}`;
@@ -397,12 +493,37 @@ export class CustomerExplorePage implements OnInit {
         employeeId: this.bookEmployeeId,
         appointmentDate
       })
-      .subscribe(() => {
-        this.toast.success(
-          this.i18n.isRtl() ? 'اتحجزلك الميعاد 3 دقايق! 🎉' : 'Slot held for 3 minutes! 🎉',
-          this.i18n.isRtl() ? 'أكّده دلوقتي من مواعيدي.' : 'Confirm it now in My Appointments.'
-        );
-        void this.router.navigate(['/customer/appointments']);
+      .subscribe({
+        next: (created) => {
+          if (instantConfirm) {
+            this.service.confirmAppointment(created.id).subscribe({
+              next: () => {
+                this.bookingBusy.set(false);
+                this.pendingSlot.set(null);
+                this.toast.success(
+                  this.i18n.isRtl() ? 'تم تأكيد ميعادك بنجاح! 🎉' : 'Appointment confirmed! 🎉'
+                );
+                void this.router.navigate(['/customer/appointments']);
+              },
+              error: () => {
+                this.bookingBusy.set(false);
+                this.pendingSlot.set(null);
+                void this.router.navigate(['/customer/appointments']);
+              }
+            });
+          } else {
+            this.bookingBusy.set(false);
+            this.pendingSlot.set(null);
+            this.toast.success(
+              this.i18n.isRtl() ? 'اتحجزلك الميعاد 3 دقايق! ⏳' : 'Slot held for 3 minutes! ⏳',
+              this.i18n.isRtl() ? 'أكّده دلوقتي من مواعيدي.' : 'Confirm it now in My Appointments.'
+            );
+            void this.router.navigate(['/customer/appointments']);
+          }
+        },
+        error: () => {
+          this.bookingBusy.set(false);
+        }
       });
   }
 
