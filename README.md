@@ -1,6 +1,6 @@
 # QueueFlow API
 
-> **Live Demo:** [queue-flow-eg.vercel.app](https://queue-flow-eg.vercel.app) (Angular 20 + EN/AR RTL) · **Live API Health:** [queueflow-api.runasp.net/health](https://queueflow-api.runasp.net/health) (.NET + SQL Server)
+> **Live Web App (Vercel):** [queue-flow-eg.vercel.app](https://queue-flow-eg.vercel.app) · **Live API Docs (Scalar):** [queueflow-api.runasp.net/scalar/v1](https://queueflow-api.runasp.net/scalar/v1) · **Health:** [queueflow-api.runasp.net/health](https://queueflow-api.runasp.net/health)
 
 ![.NET](https://img.shields.io/badge/.NET-11.0-512BD4?logo=dotnet&logoColor=white)
 ![ASP.NET Core](https://img.shields.io/badge/ASP.NET%20Core-Web%20API-512BD4)

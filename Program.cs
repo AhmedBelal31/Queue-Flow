@@ -50,12 +50,13 @@ app.UseHttpsRedirection();
 if (app.Environment.IsDevelopment())
 {
     await DbSeeder.SeedAsync(app.Services);
-    app.MapOpenApi();
-    app.MapScalarApiReference(options =>
-    {
-        options.WithTitle("QueueFlow API");
-    });
 }
+
+app.MapOpenApi();
+app.MapScalarApiReference(options =>
+{
+    options.WithTitle("QueueFlow API");
+});
 
 app.UseCors("AllowFrontend");
 
