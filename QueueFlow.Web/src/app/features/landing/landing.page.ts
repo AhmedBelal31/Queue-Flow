@@ -2,7 +2,9 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 import { I18nService } from '../../core/services/i18n.service';
+import { BrandLogoComponent } from '../../shared/components/brand-logo.component';
 import { LangSwitcherComponent } from '../../shared/components/lang-switcher.component';
+import { ScrollRevealDirective } from '../../shared/directives/scroll-reveal.directive';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 
 interface DemoTicket {
@@ -23,16 +25,15 @@ const DEMO_NAMES: Array<{ en: string; ar: string }> = [
 @Component({
   selector: 'app-landing-page',
   standalone: true,
-  imports: [RouterLink, LangSwitcherComponent, TranslatePipe],
+  imports: [RouterLink, BrandLogoComponent, LangSwitcherComponent, ScrollRevealDirective, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="min-h-screen bg-[#FBF9F5] text-[#1C1917] relative overflow-x-hidden">
       <!-- Top Editorial Nav -->
       <header class="border-b border-[#EAE5DC]/80 bg-[#FBF9F5]/85 backdrop-blur-md sticky top-0 z-30">
         <div class="mx-auto max-w-6xl px-6 h-16 flex items-center justify-between">
-          <a routerLink="/" class="flex items-center gap-2.5 group">
-            <div class="h-9 w-9 rounded-xl bg-[#1B4332] text-[#FBF9F5] flex items-center justify-center font-bold text-lg transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3">Q</div>
-            <span class="text-xl font-bold tracking-tight text-[#1C1917]">QueueFlow</span>
+          <a routerLink="/">
+            <app-brand-logo [size]="36" />
           </a>
 
           <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-[#78716C]">
@@ -204,8 +205,26 @@ const DEMO_NAMES: Array<{ en: string; ar: string }> = [
         </div>
       </section>
 
+      <!-- Continuous Infinite Marquee Strip -->
+      <div class="border-t border-[#EAE5DC] bg-[#1B4332] text-[#FBF9F5] py-3.5 overflow-hidden" dir="ltr">
+        <div class="marquee-track gap-10 text-xs font-semibold tracking-wide">
+          @for (item of marqueeItems; track $index) {
+            <span class="inline-flex items-center gap-3 whitespace-nowrap opacity-90">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#D96B43]"></span>
+              {{ i18n.isRtl() ? item.ar : item.en }}
+            </span>
+          }
+          @for (item of marqueeItems; track $index) {
+            <span class="inline-flex items-center gap-3 whitespace-nowrap opacity-90">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#D96B43]"></span>
+              {{ i18n.isRtl() ? item.ar : item.en }}
+            </span>
+          }
+        </div>
+      </div>
+
       <!-- Features Section -->
-      <section id="features" class="scroll-mt-20 border-t border-[#EAE5DC] bg-[#FFFFFF] py-20">
+      <section id="features" appReveal class="scroll-mt-20 border-t border-[#EAE5DC] bg-[#FFFFFF] py-20">
         <div class="mx-auto max-w-6xl px-6">
           <div class="max-w-2xl mb-12">
             <p class="text-xs font-bold uppercase tracking-widest text-[#D96B43]">{{ 'landing.featuresKicker' | t }}</p>
@@ -235,7 +254,7 @@ const DEMO_NAMES: Array<{ en: string; ar: string }> = [
       </section>
 
       <!-- Workflow Section -->
-      <section id="workflow" class="scroll-mt-20 border-t border-[#EAE5DC] bg-[#FBF9F5] py-20">
+      <section id="workflow" appReveal class="scroll-mt-20 border-t border-[#EAE5DC] bg-[#FBF9F5] py-20">
         <div class="mx-auto max-w-6xl px-6">
           <div class="max-w-2xl mb-12">
             <p class="text-xs font-bold uppercase tracking-widest text-[#1B4332]">{{ 'landing.workflowKicker' | t }}</p>
@@ -265,7 +284,7 @@ const DEMO_NAMES: Array<{ en: string; ar: string }> = [
       </section>
 
       <!-- Architecture Section -->
-      <section id="architecture" class="scroll-mt-20 border-t border-[#EAE5DC] bg-[#FFFFFF] py-20">
+      <section id="architecture" appReveal class="scroll-mt-20 border-t border-[#EAE5DC] bg-[#FFFFFF] py-20">
         <div class="mx-auto max-w-6xl px-6">
           <div class="max-w-2xl mb-12">
             <p class="text-xs font-bold uppercase tracking-widest text-[#D96B43]">{{ 'landing.archKicker' | t }}</p>
@@ -312,6 +331,17 @@ export class LandingPage {
   readonly nowServing = signal(14);
   private nextTicketNum = 17;
   private nameIdx = 0;
+
+  readonly marqueeItems = [
+    { en: 'Dental Clinics', ar: 'عيادات الأسنان' },
+    { en: 'Medical Centers', ar: 'المراكز الطبية' },
+    { en: 'Barbershops & Salons', ar: 'صالونات الحلاقة والتجميل' },
+    { en: 'Skincare & Laser Studios', ar: 'مراكز الجلدية والليزر' },
+    { en: 'Auto Care Centers', ar: 'مراكز صيانة السيارات' },
+    { en: 'Diagnostic Labs', ar: 'معامل التحاليل والأشعة' },
+    { en: 'SignalR Live Updates', ar: 'تحديثات لايف عبر SignalR' },
+    { en: '3-Min Slot Holds', ar: 'حجز مؤقت لمدة 3 دقايق' }
+  ];
 
   readonly demoQueue = signal<DemoTicket[]>([
     { num: 15, nameEn: 'Ahmed Mohamed', nameAr: 'أحمد محمد', status: 'Called' },

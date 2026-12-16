@@ -20,5 +20,7 @@ public class QueueResponse
 
     public int CurrentTicketNumber { get; set; }
 
+    public int WaitingCount { get; set; }
+
     public DateTime CreatedAt { get; set; }
 }

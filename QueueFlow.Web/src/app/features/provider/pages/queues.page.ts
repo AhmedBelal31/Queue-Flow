@@ -139,7 +139,7 @@ import { ProviderWorkspaceService } from '../services/provider-workspace.service
                 <app-status-badge [status]="q.status" />
               </div>
 
-              @if (isDrained(q.id)) {
+              @if (q.status === 'Open' && (q.waitingCount === 0 || isDrained(q.id))) {
                 <div class="animate-scale-pop flex items-center justify-between rounded-xl bg-[#E9F0EC]/70 border border-[#1B4332]/20 px-4 py-3">
                   <p class="text-xs font-semibold text-[#1B4332]">{{ 'queues.allCaughtUp' | t }}</p>
                   <button
@@ -152,15 +152,23 @@ import { ProviderWorkspaceService } from '../services/provider-workspace.service
                 </div>
               } @else {
                 <div class="flex items-center justify-between rounded-xl bg-[#FBF9F5] border border-[#EAE5DC] px-4 py-3">
-                  <div>
-                    <p class="text-xs text-[#78716C]">{{ 'queues.currentTicket' | t }}</p>
-                    <p class="text-2xl font-extrabold text-[#1B4332] tabular-nums" dir="ltr">#{{ q.currentTicketNumber }}</p>
+                  <div class="flex items-center gap-4">
+                    <div>
+                      <p class="text-xs text-[#78716C]">{{ 'queues.currentTicket' | t }}</p>
+                      <p class="text-2xl font-extrabold text-[#1B4332] tabular-nums" dir="ltr">#{{ q.currentTicketNumber }}</p>
+                    </div>
+                    @if (q.waitingCount !== undefined) {
+                      <div class="border-s border-[#EAE5DC] ps-4">
+                        <p class="text-xs text-[#78716C]">{{ 'queues.waiting' | t }}</p>
+                        <p class="text-2xl font-extrabold text-[#D96B43] tabular-nums">{{ q.waitingCount }}</p>
+                      </div>
+                    }
                   </div>
                   <button
                     type="button"
                     (click)="callNext(q.id)"
-                    [disabled]="q.status !== 'Open'"
-                    class="btn-tactile rounded-xl bg-[#D96B43] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#C25832] disabled:opacity-40 cursor-pointer"
+                    [disabled]="q.status !== 'Open' || q.waitingCount === 0"
+                    class="btn-tactile btn-shimmer rounded-xl bg-[#D96B43] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#C25832] disabled:opacity-40 cursor-pointer"
                   >
                     {{ 'queues.callNext' | t }}
                   </button>

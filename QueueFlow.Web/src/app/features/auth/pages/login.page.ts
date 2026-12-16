@@ -3,13 +3,14 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
 import { ToastService } from '../../../core/services/toast.service';
+import { BrandLogoComponent } from '../../../shared/components/brand-logo.component';
 import { LangSwitcherComponent } from '../../../shared/components/lang-switcher.component';
 import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 
 @Component({
   selector: 'app-login-page',
   standalone: true,
-  imports: [ReactiveFormsModule, RouterLink, LangSwitcherComponent, TranslatePipe],
+  imports: [ReactiveFormsModule, RouterLink, BrandLogoComponent, LangSwitcherComponent, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="min-h-screen bg-[#FBF9F5] bg-editorial-grid flex items-center justify-center px-4 py-12 relative">
@@ -18,9 +19,8 @@ import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
       </div>
       <div class="w-full max-w-md space-y-6 animate-scale-pop">
         <div class="text-center space-y-2">
-          <a routerLink="/" class="inline-flex items-center gap-2.5">
-            <div class="h-10 w-10 rounded-xl bg-[#1B4332] text-[#FBF9F5] flex items-center justify-center font-bold text-lg">Q</div>
-            <span class="text-2xl font-extrabold text-[#1C1917]">QueueFlow</span>
+          <a routerLink="/" class="inline-flex items-center justify-center">
+            <app-brand-logo [size]="42" />
           </a>
           <p class="text-sm text-[#78716C]">{{ 'auth.signInSubtitle' | t }}</p>
         </div>

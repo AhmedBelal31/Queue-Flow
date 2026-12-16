@@ -5,6 +5,7 @@ using QueueFlow.Features.Notifications.Services;
 using QueueFlow.Features.Queues.DTOs;
 using QueueFlow.Features.Queues.Entities;
 using QueueFlow.Features.Queues.Enums;
+using QueueFlow.Features.Tickets.Enums;
 
 namespace QueueFlow.Features.Queues.Services;
 
@@ -114,6 +115,7 @@ public class QueueService(
                 Status = q.Status.ToString(),
                 MaxCapacity = q.MaxCapacity,
                 CurrentTicketNumber = q.CurrentTicketNumber,
+                WaitingCount = q.Tickets.Count(t => t.Status == TicketStatus.Waiting),
                 CreatedAt = q.CreatedAt
             })
             .ToListAsync(cancellationToken);

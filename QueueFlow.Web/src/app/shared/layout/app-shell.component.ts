@@ -7,6 +7,7 @@ import { ApiResponse, AppNotification } from '../../core/models/api-response.mod
 import { AuthService } from '../../core/services/auth.service';
 import { I18nService } from '../../core/services/i18n.service';
 import { SignalRService } from '../../core/services/signalr.service';
+import { BrandLogoComponent } from '../components/brand-logo.component';
 import { LangSwitcherComponent } from '../components/lang-switcher.component';
 import { TranslatePipe } from '../pipes/translate.pipe';
 
@@ -19,7 +20,7 @@ interface NavItem {
 @Component({
   selector: 'app-shell',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, LangSwitcherComponent, TranslatePipe],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, BrandLogoComponent, LangSwitcherComponent, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="min-h-screen bg-[#FBF9F5] flex">
@@ -27,9 +28,9 @@ interface NavItem {
       <aside class="hidden md:flex md:w-64 md:flex-col border-e border-[#EAE5DC] bg-[#FFFFFF] px-4 py-6 justify-between shrink-0">
         <div class="space-y-8">
           <a routerLink="/" class="flex items-center gap-2.5 px-2">
-            <div class="h-9 w-9 rounded-xl bg-[#1B4332] text-[#FBF9F5] flex items-center justify-center font-bold text-lg">Q</div>
+            <app-brand-logo [size]="36" [showWordmark]="false" />
             <div>
-              <p class="text-lg font-extrabold leading-none text-[#1C1917]">QueueFlow</p>
+              <p class="text-lg font-extrabold leading-none text-[#1C1917]">Queue<span class="text-[#1B4332]">Flow</span></p>
               <p class="text-[11px] font-medium text-[#78716C] mt-0.5">{{ ('role.' + (auth.role() || 'Customer')) | t }} · {{ 'app.workspace' | t }}</p>
             </div>
           </a>

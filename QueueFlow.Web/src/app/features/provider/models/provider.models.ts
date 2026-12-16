@@ -93,6 +93,7 @@ export interface QueueItem {
   status: string;
   maxCapacity: number | null;
   currentTicketNumber: number;
+  waitingCount?: number;
   createdAt: string;
 }
 
