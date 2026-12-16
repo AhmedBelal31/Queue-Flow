@@ -2,6 +2,7 @@ import { CurrencyPipe, DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { forkJoin } from 'rxjs';
 import { I18nService } from '../../../core/services/i18n.service';
 import { ToastService } from '../../../core/services/toast.service';
 import { StatusBadgeComponent } from '../../../shared/components/status-badge.component';
@@ -432,19 +433,20 @@ export class CustomerExplorePage implements OnInit {
 
   selectProvider(p: ProviderItem): void {
     this.selectedProvider.set(p);
+    this.bookServiceId = '';
+    this.bookEmployeeId = '';
     this.slots.set([]);
     this.service.getQueues(p.id).subscribe((q) => this.queues.set(q));
     this.service.getWorkingHours(p.id).subscribe((h) => this.hours.set(h));
 
-    this.service.getServices(p.id, true).subscribe((s) => {
-      this.services.set(s);
-      this.bookServiceId = s[0]?.id ?? '';
-      this.tryAutoLoadSlots();
-    });
-
-    this.service.getProviderEmployees(p.id).subscribe((e) => {
-      this.employees.set(e);
-      this.bookEmployeeId = e[0]?.id ?? '';
+    forkJoin({
+      services: this.service.getServices(p.id, true),
+      employees: this.service.getProviderEmployees(p.id)
+    }).subscribe(({ services, employees }) => {
+      this.services.set(services);
+      this.employees.set(employees);
+      this.bookServiceId = services[0]?.id ?? '';
+      this.bookEmployeeId = employees[0]?.id ?? '';
       this.tryAutoLoadSlots();
     });
   }
