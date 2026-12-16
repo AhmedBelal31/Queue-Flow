@@ -85,14 +85,22 @@ import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
             } @else {
               <div class="space-y-3">
                 @for (emp of s.employeePerformance; track emp.employeeId) {
-                  <div class="flex items-center justify-between rounded-xl border border-[#EAE5DC] bg-[#FBF9F5] px-4 py-3">
-                    <div>
-                      <p class="text-sm font-semibold text-[#1C1917]">{{ emp.fullName }}</p>
-                      <p class="text-xs text-[#78716C]">{{ emp.ticketsCompleted }} {{ 'overview.ticketsLabel' | t }} · {{ emp.appointmentsCompleted }} {{ 'overview.appointmentsLabel' | t }}</p>
+                  <div class="card-interactive rounded-xl border border-[#EAE5DC] bg-[#FBF9F5] px-4 py-3 space-y-2">
+                    <div class="flex items-center justify-between">
+                      <div>
+                        <p class="text-sm font-semibold text-[#1C1917]">{{ emp.fullName }}</p>
+                        <p class="text-xs text-[#78716C]">{{ emp.ticketsCompleted }} {{ 'overview.ticketsLabel' | t }} · {{ emp.appointmentsCompleted }} {{ 'overview.appointmentsLabel' | t }}</p>
+                      </div>
+                      <span class="text-sm font-bold text-[#1B4332] tabular-nums">
+                        {{ emp.revenueGenerated | currency:'EGP ':'symbol':'1.0-0' }}
+                      </span>
                     </div>
-                    <span class="text-sm font-bold text-[#1B4332] tabular-nums">
-                      {{ emp.revenueGenerated | currency:'EGP ':'symbol':'1.0-0' }}
-                    </span>
+                    <div class="h-1.5 w-full rounded-full bg-[#EAE5DC] overflow-hidden">
+                      <div
+                        class="animate-bar h-full rounded-full bg-[#1B4332]"
+                        [style.width.%]="Math.min(100, Math.max(12, (emp.ticketsCompleted + emp.appointmentsCompleted) * 18))"
+                      ></div>
+                    </div>
                   </div>
                 }
               </div>
@@ -127,6 +135,7 @@ import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 })
 export class ProviderOverviewPage implements OnInit {
   private readonly service = inject(ProviderWorkspaceService);
+  readonly Math = Math;
 
   readonly loading = signal(true);
   readonly summary = signal<DashboardSummary | null>(null);

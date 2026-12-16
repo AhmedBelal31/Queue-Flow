@@ -131,9 +131,22 @@ interface NavItem {
         </header>
 
         <!-- Routed Content -->
-        <main class="flex-1 p-6 lg:p-8 max-w-6xl w-full mx-auto animate-fade-up">
+        <main class="flex-1 p-6 lg:p-8 pb-24 md:pb-8 max-w-6xl w-full mx-auto animate-fade-up">
           <router-outlet />
         </main>
+
+        <!-- Frosted Mobile Bottom Navigation -->
+        <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 border-t border-[#EAE5DC] bg-[#FFFFFF]/90 backdrop-blur-lg px-2 py-2 flex items-center justify-around">
+          @for (item of visibleNav(); track item.path) {
+            <a
+              [routerLink]="item.path"
+              routerLinkActive="text-[#1B4332] bg-[#E9F0EC] font-bold"
+              class="flex flex-col items-center rounded-xl px-2.5 py-1.5 text-[11px] font-medium text-[#78716C] transition-all"
+            >
+              {{ item.labelKey | t }}
+            </a>
+          }
+        </nav>
       </div>
     </div>
   `

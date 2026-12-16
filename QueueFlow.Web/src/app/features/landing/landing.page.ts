@@ -70,8 +70,8 @@ const DEMO_NAMES: Array<{ en: string; ar: string }> = [
 
       <!-- Hero Section with Subtle Editorial Grid & Ambient Glow -->
       <section class="relative bg-editorial-grid">
-        <div class="pointer-events-none absolute -top-24 start-1/4 h-72 w-72 rounded-full bg-[#1B4332]/6 blur-3xl"></div>
-        <div class="pointer-events-none absolute top-32 end-12 h-64 w-64 rounded-full bg-[#D96B43]/10 blur-3xl"></div>
+        <div class="animate-orb pointer-events-none absolute -top-24 start-1/4 h-72 w-72 rounded-full bg-[#1B4332]/8 blur-3xl"></div>
+        <div class="animate-orb delay-300 pointer-events-none absolute top-32 end-12 h-64 w-64 rounded-full bg-[#D96B43]/12 blur-3xl"></div>
 
         <div class="relative mx-auto max-w-6xl px-6 pt-16 pb-20 lg:pt-24 lg:pb-28">
           <div class="grid lg:grid-cols-12 gap-12 items-center">
@@ -94,7 +94,7 @@ const DEMO_NAMES: Array<{ en: string; ar: string }> = [
               <div class="animate-fade-up delay-300 flex flex-wrap items-center gap-3.5 pt-2">
                 <a
                   [routerLink]="auth.isAuthenticated() ? auth.getHomeRoute() : '/auth/login'"
-                  class="btn-tactile rounded-xl bg-[#D96B43] px-6 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-[#C25832]"
+                  class="btn-tactile btn-shimmer rounded-xl bg-[#D96B43] px-6 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-[#C25832]"
                 >
                   {{ 'landing.openDashboard' | t }}
                 </a>

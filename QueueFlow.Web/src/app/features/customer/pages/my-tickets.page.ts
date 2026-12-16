@@ -31,7 +31,10 @@ import { ProviderWorkspaceService } from '../../provider/services/provider-works
       } @else {
         <div class="grid md:grid-cols-2 gap-5">
           @for (t of tickets(); track t.id) {
-            <div class="rounded-3xl border border-[#EAE5DC] bg-[#FFFFFF] p-6 space-y-4">
+            <div
+              class="card-interactive animate-scale-pop rounded-3xl border bg-[#FFFFFF] p-6 space-y-4"
+              [class]="t.status === 'Called' ? 'border-[#D96B43] ring-2 ring-[#D96B43]/25 shadow-lg' : 'border-[#EAE5DC]'"
+            >
               <div class="flex items-start justify-between">
                 <div>
                   <p class="text-xs font-semibold text-[#78716C]">{{ t.queueName }}</p>
